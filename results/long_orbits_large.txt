@@ -1,0 +1,15 @@
+n=9 m=4 ell=1 N=126 d=5 R=630 min=(4,4) radius=4 induced=126 sufficient_bound=False programs=True
+first orbit [((1, 2, 3, 4), (5, 7, 8, 9)), ((1, 2, 5, 9), (3, 4, 7, 8)), ((5, 7, 8, 9), (1, 2, 3, 4)), ((1, 3, 5, 8), (4, 6, 7, 9)), ((1, 6, 8, 9), (2, 3, 5, 7))]
+physical n=9 L=1024 k=147456 live=92897280/92897280 hits=660602880 off_support_canceled=1981808640 nonzero_frequency_paths_per_interval_pair=28733856
+n=11 m=5 ell=1 N=462 d=6 R=2772 min=(4,4) radius=5 induced=462 sufficient_bound=False programs=True
+n=13 m=6 ell=1 N=1716 d=7 R=12012 min=(4,4) radius=6 induced=1716 sufficient_bound=True programs=True
+n=13 m=6 ell=1 N=1716 d=7 R=12012 min=(6,6) radius=6 induced=1716 sufficient_bound=False programs=True
+n=15 m=7 ell=1 N=6435 d=8 R=51480 min=(6,6) radius=7 induced=6435 sufficient_bound=False programs=True
+n=14 m=6 ell=2 N=3003 d=28 R=84084 min=(4,4) radius=6 induced=3003 sufficient_bound=False programs=True
+n=18 m=8 ell=2 N=43758 d=45 R=1969110 min=(6,6) radius=8 induced=43758 sufficient_bound=False programs=False
+cover: projected pivot counts <= rank sums for 8^6 arrays
+t=2^-20 ell=64 clean d-edge cover forces log2(k)>=434
+t=2^-40 ell=64 clean d-edge cover forces log2(k)>=1074
+t=2^-80 ell=64 clean d-edge cover forces log2(k)>=2354
+t=2^-160 ell=64 clean d-edge cover forces log2(k)>=4914
+PASS
