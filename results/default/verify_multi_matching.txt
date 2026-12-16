@@ -1,0 +1,15 @@
+cycle (4,1) mix=1/2 tags=8 wrong=0 ker=1 (AE identity omitted)
+cycle (5,2) mix=1/2 tags=8 wrong=0 ker=1 (AE identity omitted)
+line (6,2) mix=1/2 tags=8 wrong=0 ker=1 (AE identity omitted)
+cycle (4,1) mix=0/2 tags=8 wrong=0 ker=4 (AE identity omitted)
+line (3,1) mix=1/2 tags=2 wrong=0 ker=1 (AE identity omitted)
+line (5,1) mix=1/2 tags=4 wrong=0 ker=1 (AE identity omitted)
+cycle (5,1) mix=1/2 tags=4 wrong=40 ker=1 (AE identity omitted)
+cycle (4,1) mix=1/2 tags=3 wrong=4 ker=0 (AE identity omitted)
+cycle (4,1) mix=1/2 tags=1 wrong=0 ker=8 (AE identity omitted)
+one branch n=6 m=2: 6 permutations, 56 x 56, outputs 282240 gain 147/128 wrong=0
+optional spare-port response: 90 inputs, rank 89, wrong at M=0
+dual heads: C ports 86400 head terms 729000 flags 90 widths 48 120 gain 135/64 correct 518400 off-rank=89 wrong=0
+packed headers: n=8 m=3 padding 18 raw paths 51840 correct 2240 wrong=0
+n=4000000 ell=40000 r=12240 log2(k)<281508 log2(d)>=283452 (capacity only)
+PASS

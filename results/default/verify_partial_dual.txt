@@ -1,0 +1,25 @@
+cardinal-polynomial tests h=1..10 PASS
+private-colour identities 9520
+basis groups 121 candidate headers 3388000 active 3600 input edges used 841 flags 900 widths 16 16 correct 230400 wrong=0 per-flag kernel=1
+basis choices by path {(0, 0): 1024, (0, 1): 896, (1, 0): 896, (1, 1): 784}
+active components 64 largest 16 kernel on fixed padding including unused 15855
+interpolate groups 121 candidate headers 3388000 active 8100 input edges used 1296 flags 900 widths 16 16 correct 230400 wrong=0 per-flag kernel=1
+active components 16 largest 100 kernel on fixed padding including unused 15352
+all colours: shuffled False flags 2970 candidates per flag 560 controlled basis pairs 121 max trials visited 15 allocated 40 width 88 input edges used 16043 correct 22999680 by factorisation
+active components 1 largest 16043 kernel on fixed padding including unused 590
+all colours: shuffled True flags 2970 candidates per flag 560 controlled basis pairs 121 max trials visited 15 allocated 40 width 88 input edges used 16632 correct 22999680 by factorisation
+active components 1 largest 16632 kernel on fixed padding including unused 1
+pool selectors: n=16 accepted 254016 flags 2016 (local rules only)
+pool capacity only n 100000 ell 1000 r 348 pool size 10000 log2(headers)< 3734 log2(k)< 8109 log2(d)>= 7080
+pool capacity only n 1000000 ell 10000 r 3475 pool size 100000 log2(headers)< 36735 log2(k)< 65379 log2(d)>= 70857
+fixed-pad global certificate n 1000000 ell 10000 r 3475 log2(k)< 60681 log2(d)>= 70857 Hall and coverage inequalities PASS (capacity only)
+exact fixed-s rate at t=.01, s=.003475 in (.0509,.0510)
+linear term 0.65569808257447909997
+t=1e-2 s/t=0.3474778520 old=0.059414677985 partial=0.05335495279 all=0.050937897369 linear=0.6645522771
+t=1e-3 s/t=0.3432275460 old=0.0081786608664 partial=0.0075536739059 all=0.0073064278336 linear=0.6625716438
+t=1e-4 s/t=0.3409671853 old=0.0010404762055 partial=0.00097697654997 all=0.00095195011576 linear=0.6610262379
+t=1e-6 s/t=0.3385757325 old=1.4845727861e-05 partial=1.4200436518e-05 all=1.3947024826e-05 linear=0.6593124463
+t=1e-10 s/t=0.3365560048 old=2.3713796025e-09 partial=2.3060077407e-09 all=2.2804078926e-09 linear=0.6578916270
+t=1e-20 s/t=0.3349747122 old=4.586730147e-19 partial=4.5207154098e-19 all=4.4949178613e-19 linear=0.6568040149
+t=1e-40 s/t=0.3341617137 old=9.0163373949e-39 partial=8.9499978108e-39 all=8.9241002506e-39 linear=0.6562533086
+PASS

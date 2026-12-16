@@ -1,0 +1,26 @@
+moments 3 1 assignments 64 success 23/32
+moments 4 1 assignments 256 success 221/256
+moments 5 1 assignments 1024 success 144289/262144
+moments 5 2 assignments 1048576 success 206452102891/274877906944
+fixed support, coverage, candidate and union checks 20200
+linear 0.655698082574479099977592361574211
+t=1e-2 s/t=0.3474778520 U/t-2B/3=0.664552277070 B*shift=0.093974148 B*remainder=0.058825995 poolcost/t^1.5=6.55428488
+t=1e-6 s/t=0.3385757325 U/t-2B/3=0.659312446257 B*shift=0.104489238 B*remainder=0.072039938 poolcost/t^1.5=5.94102185
+t=1e-10 s/t=0.3365560048 U/t-2B/3=0.657891626967 B*shift=0.107054828 B*remainder=0.072867967 poolcost/t^1.5=5.93424270
+t=1e-20 s/t=0.3349747122 U/t-2B/3=0.656804014864 B*shift=0.109050854 B*remainder=0.073476551 poolcost/t^1.5=5.93266217
+t=1e-40 s/t=0.3341617137 U/t-2B/3=0.656253308599 B*shift=0.110072797 B*remainder=0.073776837 poolcost/t^1.5=5.93187734
+t=1e-80 s/t=0.3337494693 U/t-2B/3=0.655976256324 B*shift=0.110589888 B*remainder=0.073925855 poolcost/t^1.5=5.93148010
+t=1e-120 s/t=0.3336111920 U/t-2B/3=0.655883655908 B*shift=0.110763168 B*remainder=0.073975352 poolcost/t^1.5=5.93134697
+head 3 entries 81 offdiag contributions by padding 0
+swap records 10080 max fiber, explicit / erased 1 16
+entropy full records 772 mu 1 1 nu 1 1 1
+entropy shared records 864 mu 1 1 nu 2 2 2
+entropy coarse records 892 mu 4 6 nu 1 1 1
+cross cap 0 records 980 fibers [1, 1] B 2
+cross cap 1 records 3500 fibers [1, 1] B 3
+cross cap 2 records 9800 fibers [2, 2] B 4
+cross cap 6 records 19600 fibers [3, 3] B 8
+pool paths 3240 pad pairs 36 selected 256 trials used 5 width per side 128 residual port tests 28672
+head 16 entries 65536 offdiag contributions by padding 36
+pool capacity n 1000000 log2(h) 26099 pad count bits 21761 log2(k) 64088 floor log2(d) 70857
+PASS

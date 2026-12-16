@@ -1,0 +1,21 @@
+random witness tables (cross, fixed, one swap) {0: 48, 1: 48, 2: 48}
+projection ambiguity controls passed
+private candidate entropy counts 29155
+B=24 w/ell=0.062500 rate/(tB)=0.84757902 ambiguity/(tB)>=0.04733571
+B=24 w/ell=0.125000 rate/(tB)=0.85758422 ambiguity/(tB)>=0.12082074
+B=100 w/ell=0.062500 rate/(tB)=0.74175230 ambiguity/(tB)>=0.05886057
+B=100 w/ell=0.100000 rate/(tB)=0.76438719 ambiguity/(tB)>=0.09749972
+B=200 w/ell=0.062500 rate/(tB)=0.72504282 ambiguity/(tB)>=0.06068029
+B=200 w/ell=0.070711 rate/(tB)=0.73042653 ambiguity/(tB)>=0.06899010
+B=400 w/ell=0.062500 rate/(tB)=0.71668807 ambiguity/(tB)>=0.06159014
+B=400 w/ell=0.050000 rate/(tB)=0.70833809 ambiguity/(tB)>=0.04902460
+opposite fibers 1 1 loss in bits 0.0
+rows 900 head 1 mu_max 3 3 ambiguity bits 1.12581 1.12581 I total 10.31676 nu bits 0.0
+fixed cell 900 candidates 3600 correct diagonal coordinates 57600
+all flags 34650 cells 457 cover multiplicity 1 30 full k 479199232
+integer example 1000000 495000 3750 log2(k) upper 84954 floor log2 d 70857 ambiguity per side at least 7264 bits
+t=1e-4 normalized rate 0.944321554 ambiguity lower 0.117450491
+t=1e-10 normalized rate 0.827726585 ambiguity lower 0.121980603
+t=1e-40 normalized rate 0.769431646 ambiguity lower 0.124245151
+t=1e-120 normalized rate 0.756477215 ambiguity lower 0.124748384
+PASS

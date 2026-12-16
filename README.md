@@ -1,10 +1,10 @@
 # Spectral Geometry of Tensor Transactions
 
-This repository archives 44 research scripts and their computational results. The experiments cover tensor prices, three-party benchmarks, Walsh interference and exact five-party recovery.
+This repository archives 50 research scripts and their computational results through R52. The experiments cover tensor prices, three-party benchmarks, Walsh interference and exact five-party recovery.
 
 ## Results
 
-All 44 scripts exited successfully on a fresh checkout with the pinned dependencies. The regenerated benchmark JSON, orbit CSV and all 44 standard-output transcripts matched the archive byte for byte.
+All 50 scripts exited successfully on a fresh checkout with the pinned dependencies. The regenerated benchmark JSON, orbit CSV and all 50 standard-output transcripts matched the archive byte for byte.
 
 | Material | Contents |
 | --- | --- |
@@ -13,8 +13,22 @@ All 44 scripts exited successfully on a fresh checkout with the pinned dependenc
 | [Benchmark data](spectral_transactions/results.json) | GHZ × 2, EPR triangle, placements, two-cell comparison and transaction midpoints |
 | [Orbit table](spectral_transactions/orbits_n9_m4.csv) | All 630 directed edges for n = 9 and m = 4, in 126 groups of five |
 | [Extended orbit run](results/long_orbits_large.txt) | Includes the n = 18, m = 8 partition check |
+| [Extended inter-orbit run](results/interorbit_walsh_large.txt) | Adds the n = 15, m = 7 Walsh calculation |
 | [Source manifest](spectral_transactions/sources/manifest.json) | URLs, file sizes and SHA-256 hashes for ten reference PDFs, which remain external |
 | [SHA-256 manifest](SHA256SUMS) | Checksums for the archived scripts, data, transcripts, helpers and configuration |
+
+## Five-party recovery through R52
+
+| Stage | Script | Recorded output |
+| --- | --- | --- |
+| R47 | [Walsh interference across orbits](spectral_transactions/verify_interorbit_walsh.py) | [Overlapping windows and the extra branch](results/default/verify_interorbit_walsh.txt) |
+| R48 | [Branch absorption](spectral_transactions/verify_branch_absorption.py) | [Cyclic mixing and interval packing](results/default/verify_branch_absorption.txt) |
+| R49 | [Simultaneous matchings](spectral_transactions/verify_multi_matching.py) | [Recovery and negative controls](results/default/verify_multi_matching.txt) |
+| R50 | [Partial words and dual bases](spectral_transactions/verify_partial_dual.py) | [Fixed padding and the rate estimate](results/default/verify_partial_dual.txt) |
+| R51 | [Variable padding](spectral_transactions/verify_variable_padding.py) | [Interference across 36 padding pairs and entropy checks](results/default/verify_variable_padding.txt) |
+| R52 | [Recovery with local ambiguity](spectral_transactions/verify_ambiguous_recovery.py) | [Entropy inequalities and the complete flag cover](results/default/verify_ambiguous_recovery.txt) |
+
+For R52 at n = 12 and m = 4, one cell recovers 900 ordered pairs of disjoint output words (flags). The check covers all 34,650 flags with 457 coordinate permutations, verifies the overlap weights using rational arithmetic, and checks the wire partition separately. The large examples estimate port capacity. The leading coefficient of 2/3 remains an open target for unrestricted local linear maps.
 
 ## Reproduce the archive
 
@@ -27,14 +41,15 @@ python -m pip install -r requirements.txt
 python -B tools/run_checks.py --jobs 3
 ```
 
-The runner copies the original scripts into a temporary directory. It checks all 44 exit codes and compares the regenerated JSON and orbit CSV byte for byte with the archived versions. To capture a fresh run, add `--output local-run` and use a directory that does not yet exist. The default job count is one.
+The runner copies the original scripts into a temporary directory. It checks all 50 exit codes and compares the regenerated JSON and orbit CSV byte for byte with the archived versions. To capture a fresh run, add `--output local-run` and use a directory that does not yet exist. Compare the transcripts and summary with `diff -r results/default local-run`. The default job count is one.
 
 Running [experiment.py](spectral_transactions/experiment.py) directly writes `results.json` next to that file. Its archived standard output is empty. NumPy version, numerical libraries and Python version can affect byte-level comparisons.
 
-For the extended combinatorial test and a standalone CSV comparison, only the Python standard library is needed.
+The extended combinatorial tests and the standalone CSV comparison use only the Python standard library.
 
 ```sh
 python -B spectral_transactions/verify_long_orbits.py --large
+python -B spectral_transactions/verify_interorbit_walsh.py --large
 python -B tools/reproduce_orbits.py | cmp - spectral_transactions/orbits_n9_m4.csv
 ```
 

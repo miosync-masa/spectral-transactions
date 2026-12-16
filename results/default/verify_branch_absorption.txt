@@ -1,0 +1,21 @@
+physical n=3 L=16: all 1536 correct amplitudes; no off-support residue
+b=8 sufficient size test inconclusive
+packing n=156 old blocks per new branch >= 2^5
+packing n=272 old blocks per new branch >= 2^8
+packing n=1056 old blocks per new branch >= 2^18
+packing n=4160 old blocks per new branch >= 2^38
+packing n=16512 old blocks per new branch >= 2^78
+extra n=3 m=1 lambda=0 rank=3/6
+extra n=3 m=1 lambda=1 rank=5/6
+extra n=4 m=1 lambda=1 rank=11/12
+extra n=5 m=2 lambda=1 rank=29/30
+extra n=5 m=2 lambda=3/5 rank=29/30
+extra n=6 m=2 lambda=1 rank=89/90
+extra n=7 m=3 lambda=1 rank=139/140
+merge n=4 m=1 N=4 L=32 size=8 shift=False r=4 k=48->45 all=12 ker=4 physical_tag_paths=128 raw_test=True
+merge n=5 m=2 N=10 L=64 size=8 shift=False r=4 k=96->93 all=24 ker=10 physical_tag_paths=976 raw_test=True
+merge n=8 m=3 N=56 L=512 size=32 shift=False r=16 k=2560->2545 all=160 ker=56 physical_tag_paths=192768 raw_test=False
+merge n=4 m=1 N=4 L=32 size=8 shift=True r=4 k=48->45 all=12 ker=1 physical_tag_paths=128 raw_test=True
+merge n=5 m=2 N=10 L=64 size=8 shift=True r=4 k=96->93 all=24 ker=1 physical_tag_paths=976 raw_test=True
+merge n=8 m=3 N=56 L=512 size=32 shift=True r=16 k=2560->2545 all=160 ker=1 physical_tag_paths=192768 raw_test=False
+PASS

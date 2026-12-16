@@ -1,0 +1,10 @@
+n=13 m=6 ell=1 N=1716 d=7 R=12012 min=(6,6) radius=6 induced=1716 sufficient_bound=False programs=False
+Walsh n=13 N=1716 d=7 R=12012 conflict_degree=517 ker=1 off_rank=12011 flags_per_edge=16 energies=240/256,192/256
+matching sum n=3 m=1 off_diagonal_rank=5/6, kernel=1
+matching sum n=4 m=1 off_diagonal_rank=11/12, kernel=1
+matching sum n=5 m=2 off_diagonal_rank=29/30, kernel=1
+matching sum n=6 m=2 off_diagonal_rank=89/90, kernel=1
+matching sum n=7 m=3 off_diagonal_rank=139/140, kernel=1
+matching sum n=8 m=3 off_diagonal_rank=559/560, kernel=1
+R46 plus one branch n=9 all 630x630=396900 edge-to-correct-flag coefficients nonzero; full recovery exact
+PASS
