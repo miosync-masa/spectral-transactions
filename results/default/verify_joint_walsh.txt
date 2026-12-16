@@ -1,0 +1,22 @@
+tilt 3 1 d 2 a 4 branches 4 E 17 BD 17/2 both 17/4 C rank after both 2 AE blocks [8, 8]
+tilt 4 1 d 3 a 4 branches 16 E 35/3 BD 35/12 both 665/768 C rank after both 3 AE blocks [10, 10, 10, 2]
+tilt 5 1 d 4 a 4 branches 16 E 17 BD 17/4 both 17/16 C rank after both 4 AE blocks [16, 16, 16, 16]
+tilt 5 2 d 3 a 4 branches 16 E 35/3 BD 35/12 both 35/48 C rank after both 3 AE blocks [16, 16, 16, 16]
+tilt 6 2 d 6 a 4 branches 40 E 17 BD 17/8 both 901/2048 C rank after both 6 AE blocks [28, 28, 28, 28, 16]
+tilt 7 2 d 10 a 4 branches 128 E 17 BD 17/16 both 17/128 C rank after both 10 AE blocks [32, 32, 32, 32, 32, 32, 32, 32]
+tilt 7 3 d 4 a 4 branches 32 E 17 BD 17/4 both 17/32 C rank after both 4 AE blocks [32, 32, 32, 32, 32, 32, 32, 32]
+matched/off 1/2 3/2
+(3, 1, 'mobius') N,d,L 3 2 16 k 4 E 2 all C ranks 2
+(4, 1, 'mobius') N,d,L 4 3 32 k 12 E 7/3 all C ranks 3
+matched/off 1 0
+(4, 2, 'mobius') N,d,L 6 1 32 k 4 E 1 all C ranks 1
+matched/off 1/4 15/4
+(5, 1, 'mobius') N,d,L 5 4 64 k 16 E 4 all C ranks 4
+(5, 2, 'mobius') N,d,L 10 3 64 k 12 E 7/3 all C ranks 3
+(6, 2, 'mobius') N,d,L 15 6 128 k 30 E 14/3 all C ranks 6
+matched/off 1/4 9/4
+(5, 1, 'paper') N,d,L 5 4 64 k 16 E 5/2 all C ranks 4
+matched/off 1/4 3/4
+(5, 1, 'basis') N,d,L 5 4 64 k 16 E 1 all C ranks 4
+total nonzero target entries certified via AE and BD factors 1863168
+PASS

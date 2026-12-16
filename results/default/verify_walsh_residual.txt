@@ -1,0 +1,19 @@
+n=4 m=1 d=3 blocks=4 frequencies=[1, 5, 11] layer_counts/BD={0: 384, 1: 608, 2: 80} squared_leak/BD=['688', '152', '0'] target=12288 k=44 E=871/3072 kE=9581/768
+local n=4 m=1 N=4 d=3 off_pairs=[12, 0] leakage_rank=3 k=15 E=17/6 post_sum_off_energy=5/2 kE=85/2
+n=5 m=2 d=3 blocks=6 frequencies=[1, 6] layer_counts/BD={0: 1920, 1: 3490} squared_leak/BD=['3490', '0'] target=122880 k=36 E=541/512 kE=4869/128
+local n=5 m=2 N=10 d=3 off_pairs=[90, 30, 0] leakage_rank=9 k=18 E=59/24 post_sum_off_energy=17/8 kE=177/4
+n=6 m=2 d=6 blocks=8 frequencies=[1, 7, 16] layer_counts/BD={0: 11520, 1: 39200, 2: 18848} squared_leak/BD=['58048', '9800', '0'] target=1474560 k=128 E=1087/2880 kE=2174/45
+local n=6 m=2 N=15 d=6 off_pairs=[210, 90, 0] leakage_rank=14 k=48 E=1121/180 post_sum_off_energy=1091/180 kE=4484/15
+n=7 m=2 d=10 blocks=8 frequencies=[1, 8, 29, 64] layer_counts/BD={0: 53760, 1: 206560, 2: 190784, 3: 30656} squared_leak/BD=['428000', '339008/3', '206560/9', '0'] target=13762560 k=512 E=3011/21504 kE=3011/42
+local n=7 m=2 N=21 d=10 off_pairs=[420, 210, 0] leakage_rank=20 k=90 E=27813/2240 post_sum_off_energy=27589/2240 kE=250317/224
+n=8 m=3 d=10 blocks=14 frequencies=[1, 8, 37] layer_counts/BD={0: 286720, 1: 1293564, 2: 1090732} squared_leak/BD=['2384296', '323391', '0'] target=146800640 k=518 E=6343663/2293760 kE=234715531/163840
+local n=8 m=3 N=56 d=10 off_pairs=[3080, 2240, 560, 0] leakage_rank=55 k=140 E=1158121/107520 post_sum_off_energy=1147369/107520 kE=1158121/768
+n=9 m=3 d=20 blocks=16 frequencies=[1, 10, 46, 130] layer_counts/BD={0: 1720320, 1: 10482880, 2: 17326144, 3: 5908992} squared_leak/BD=['33718016', '59257664/9', '10482880/9', '0'] target=1761607680 k=2080 E=138431/172032 kE=8998015/5376
+local n=9 m=3 N=84 d=20 off_pairs=[6972, 5460, 1680, 0] leakage_rank=83 k=340 E=8179051/268800 post_sum_off_energy=8165611/268800 kE=139043867/13440
+complex projection tests=96, heavy=14, nonzero cross=12
+t=2^-8 normalized c-g, sigma=3t 0.16006163, sigma=sqrt(t) 0.00733666
+t=2^-16 normalized c-g, sigma=3t 0.32945725, sigma=sqrt(t) 0.12522068
+t=2^-32 normalized c-g, sigma=3t 0.41472751, sigma=sqrt(t) 0.18750043
+t=2^-64 normalized c-g, sigma=3t 0.45736375, sigma=sqrt(t) 0.21875000
+t=2^-128 normalized c-g, sigma=3t 0.47868188, sigma=sqrt(t) 0.23437500
+PASS

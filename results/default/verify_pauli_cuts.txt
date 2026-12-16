@@ -1,0 +1,12 @@
+B-block ranks for one branch PASS
+one surviving input z on each routed slice PASS
+complex conditional cuts 54
+n m d q min_colors max_load certified_min_rank 6 2 6 8 5 2 2
+probe neighborhoods 45 eigenvector obstruction PASS
+edgewise correction, n m branches corrected_edges 6 2 720 11520
+n m d q min_colors max_load certified_min_rank 7 2 10 16 8 2 2
+n m d q min_colors max_load certified_min_rank 8 2 15 16 10 3 3
+n m d q min_colors max_load certified_min_rank 9 3 20 32 13 3 3
+n m d q min_colors max_load certified_min_rank 10 3 35 64 25 4 5
+n m d q min_colors max_load certified_min_rank 11 3 56 64 35 5 8
+PASS

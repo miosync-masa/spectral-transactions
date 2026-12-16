@@ -1,0 +1,17 @@
+n=6 m=2 L=128 N=15 d=6 P=9 filters={9: 5, 6: 4} batches=12 k=864 Aminor=256 Bminor=256 projected=2,2
+  template=6 correct=96 residual=0 phase_off_wrong=168
+  template=9 correct=144 residual=0 phase_off_wrong=340
+n=7 m=2 L=256 N=21 d=10 P=12 filters={12: 5, 9: 5} batches=20 k=1600 Aminor=768 Bminor=512 projected=3,2
+  template=9 correct=144 residual=0 phase_off_wrong=358
+  template=12 correct=192 residual=0 phase_off_wrong=600
+n=8 m=2 L=512 N=28 d=15 P=16 filters={16: 5, 12: 5} batches=30 k=2400 Aminor=1536 Bminor=1536 projected=3,3
+  template=12 correct=192 residual=0 phase_off_wrong=600
+  template=16 correct=256 residual=0 phase_off_wrong=1040
+n=10 m=4 L=2048 N=210 d=15 P=100 filters={100: 9, 10: 5} batches=45 k=22080 Aminor=6144 Bminor=6144 projected=3,3
+n=12 m=4 L=8192 N=495 d=70 P=225 filters={225: 9, 45: 7} batches=210 k=112000 Aminor=49152 Bminor=49152 projected=6,6
+  unequal digits B=2 H=4 K=5 projected rank 4
+  width check 256 K upper 612903 k/d upper 26967732
+  width check 1024 K upper 29767795 k/d upper 2500494780
+  width check 4096 K upper 1567138167 k/d upper 257010659388
+  width check 16384 K upper 84670711023 k/d upper 27433310371452
+PASS

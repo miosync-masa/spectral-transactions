@@ -1,0 +1,4 @@
+entropy inequalities, lambda choices, quantum examples [10000, 10000, 100]
+support, copying and degeneration terms 3279
+exact trapezoid geometry identities 240
+PASS

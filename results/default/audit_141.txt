@@ -1,0 +1,9 @@
+141 grid 6 ratio in (98190119, 98190754) / 100000000
+141 grid 12 ratio in (97340394, 97341025) / 100000000
+1 continuum ratio in (150000000, 150000000) / 100000000
+6 continuum ratio in (371051963, 371051990) / 100000000
+7 continuum ratio in (416624313, 416624356) / 100000000
+139 continuum ratio in (105305562, 105306124) / 100000000
+140 continuum ratio in (101053149, 101053693) / 100000000
+141 continuum ratio in (96968410, 96968932) / 100000000
+Certified: the first n giving a contradiction with this scalar sum is 141.

@@ -1,0 +1,11 @@
+  forced color nodes 59 full 59 full with forced error 58
+  witness (b,color) (0, 0) heads and multiplicities [((0, 5), 2, -1), ((1, 0), 3, -2), ((2, 15), 1, 0), ((3, 7), 1, 0), ((10, 9), 1, 0), ((15, 11), 3, -2)]
+n,m 6 2 live routes 360 common-sector size 4 off-diagonal contributions before cancellation 1408
+  independent graph cycles 45 common root and chord indices ((0, 0, 0), 285, 140)
+  projectively noncommuting in all four SL(2) factors
+  forced color nodes 105 full 105 full with forced error 101
+  witness (b,color) (0, 2) heads and multiplicities [((7, 18), 1, 0), ((8, 7), 2, -1), ((10, 6), 1, 0), ((14, 15), 4, -3), ((15, 20), 1, 0), ((20, 2), 1, 0)]
+n,m 7 2 live routes 630 common-sector size 4 off-diagonal contributions before cancellation 3104
+  independent graph cycles 46 common root and chord indices ((0, 0, 0), 276, 18)
+  projectively noncommuting in all four SL(2) factors
+PASS

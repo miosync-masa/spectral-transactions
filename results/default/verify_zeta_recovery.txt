@@ -1,0 +1,7 @@
+erasure: n=6, t=4, k=2, good=6/15
+erasure: n=12, t=8, k=5, good=447/495
+erasure: n=15, t=10, k=7, good=2717/3003
+n=1, vertical 7 -> 8, 31/31 cuts, parity rank 2 vs 2
+n=2, vertical 53 -> 64, 31/31 cuts, parity rank 2 vs 4
+n=3, vertical 409 -> 512, 31/31 cuts, parity rank 2 vs 8
+Integer Walsh factorization and parity inversion through n=8 passed.

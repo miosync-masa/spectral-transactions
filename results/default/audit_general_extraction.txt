@@ -1,0 +1,2 @@
+palettes=2223 regular=45 signed_coefficients=10512 interpolation=15
+PASS

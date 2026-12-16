@@ -1,0 +1,5 @@
+KKT/channel tests including zero probabilities 2401
+types, n=1..7 119
+P entries x masks, n=1..7 2396744
+geometry interior/boundary samples 999
+PASS

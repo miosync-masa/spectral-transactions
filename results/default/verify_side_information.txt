@@ -1,0 +1,10 @@
+balanced cell targets 144 batches 12 M 2 H 32 F 64 local flag paths 2592 AP size 12
+exact coverage ratios 11375
+integer powers: t=.01, new feasible bound < .05942 < .05991 < old bound
+t=0.01 old=0.060024601451 separate=0.059414677985
+t=0.001 old=0.0082353316521 separate=0.0081786608664
+t=0.0001 old=0.0010458872991 separate=0.0010404762055
+t=1e-06 old=1.4897186933e-05 separate=1.4845727861e-05
+t=1e-10 old=2.3763119138e-09 separate=2.37137957e-09
+linear term, separate = 1.582348082894993
+PASS

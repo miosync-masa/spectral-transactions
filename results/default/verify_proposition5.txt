@@ -1,0 +1,13 @@
+product (1, 1, 1) projective orbit 4 centroid dim 1
+AB (2, 2, 1) projective orbit 5 centroid dim 1
+AC (2, 1, 2) projective orbit 6 centroid dim 1
+BC (1, 2, 2) projective orbit 6 centroid dim 1
+W (2, 2, 2) projective orbit 8 centroid dim 2
+GHZ (2, 2, 2) projective orbit 9 centroid dim 2
+S (2, 2, 3) projective orbit 10 centroid dim 1
+P (2, 2, 3) projective orbit 11 centroid dim 1
+T (2, 3, 3) projective orbit 13 centroid dim 2
+T centroid = span(identity, square-zero generator): OK
+pencil, interpolation m=1..32, strict price gap: OK
+tight supports, marginal distributions and S upper certificate: OK
+thin triangle: word counts n=1..8 and exact strict inequality OK

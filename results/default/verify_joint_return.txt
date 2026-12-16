@@ -1,0 +1,10 @@
+n=4 branches=2 active=24/24 C-program rank=32/32 head Gram diagonal= [16.0, 16.0, 16.0, 16.0, 4, 4]
+full contraction: 24576 paths, 12288 target coordinates, 6144 off coordinates canceled
+readout 1 modes, each wire 32 target entries 12288
+readout 2 modes, each wire 16 target entries 3072
+readout 4 modes, each wire 8 target entries 768
+n=4 m=1 k=2 d=3 rP=3 rZ=3 rank(O)=6 clean=6 phase_modes=4
+n=8 m=1 k=4 d=7 rP=7 rZ=7 rank(O)=42 clean=14 phase_modes=8
+n=16 m=1 k=8 d=15 rP=15 rZ=15 rank(O)=210 clean=30 phase_modes=16
+n=32 m=1 k=16 d=31 rP=31 rZ=31 rank(O)=930 clean=62 phase_modes=32
+PASS

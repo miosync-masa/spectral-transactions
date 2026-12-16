@@ -1,0 +1,12 @@
+Exact labelled-placement identities 132
+Crossed ranks: cases, actual entries 41 39467
+Outward-rounded constants OK
+Scalar copy-gradient samples 15939
+k, bound at r=h^(3/2), scalar J0-Jr at r=h/log2(1/h)
+8 [2.952795 +/- 3.26e-7] [0.50049400 +/- 3.28e-9]
+16 [0.3406781 +/- 1.44e-8] [0.50000095 +/- 3.77e-9]
+32 [0.002551475 +/- 1.47e-10] [0.50000000 +/- 7.4e-12]
+64 [7.618532e-8 +/- 4.05e-15] [0.50000000 +/- 1e-13]
+128 [3.508551e-17 +/- 2.80e-24] [0.50000000 +/- 1e-13]
+256 [3.782780e-36 +/- 4.22e-43] [0.50000000 +/- 1e-13]
+PASS

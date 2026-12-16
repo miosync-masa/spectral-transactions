@@ -1,0 +1,10 @@
+wire lift n=6 k=864 AC=BC=128 N=15 sigma_full=36 old_bound=9 exact_local_ratios=576
+exact interpolation entries 144
+n=4 m=1 N=4 d=3 L=32 sigma=k=12 phase_rank=12 AB_rank=12288 aligned_rank=1024
+exact interpolation entries 900
+n=5 m=2 N=10 d=3 L=64 sigma=k=30 phase_rank=30 AB_rank=122880 aligned_rank=4096
+exact interpolation entries 8100
+n=6 m=2 N=15 d=6 L=128 sigma=k=90 phase_rank=90 AB_rank=1474560 aligned_rank=16384
+n=7 m=2 N=21 d=10 L=256 sigma=k=210 phase_rank=210 AB_rank=13762560 aligned_rank=65536
+n=8 m=2 N=28 d=15 L=512 sigma=k=420 phase_rank=420 AB_rank=110100480 aligned_rank=262144
+PASS

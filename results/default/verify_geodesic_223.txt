@@ -1,0 +1,5 @@
+tight labels and uniform marginals, n=1..5
+moving-node coefficients, n=1..3: 4044
+ordered triples on 4x4 grid: 4096
+equilateral gap > 33/100100 bits, exact integer certificate
+PASS

@@ -1,0 +1,12 @@
+n=5 m=2 N=10 d=3 L=64 K=3 V=4 J=1 k=160 z/x=9 energy=4/3 phase_off_squared_relative_error=3 coefficients=432
+n=7 m=3 N=35 d=4 L=256 K=6 V=8 J=1 k=1120 z/x=24 energy=4/3 phase_off_squared_relative_error=7 coefficients=4096
+n=9 m=4 N=126 d=5 L=1024 K=6 V=8 J=4 k=4096 z/x=30 energy=4/3 phase_off_squared_relative_error=7 coefficients=72000
+rectangles n=8 m=3 size=4x4 cover=62 multiplicity_max=2 edges=560 k=7936 z/edge/rectangle=48
+rectangles n=10 m=4 size=5x5 cover=228 multiplicity_max=2 edges=3150 k=58368 z/edge/rectangle=150
+n=256 D=10 ceil_log2(k/d)=153 AC_capacity_ok=True
+n=1024 D=26 ceil_log2(k/d)=310 AC_capacity_ok=True
+n=4096 D=58 ceil_log2(k/d)=621 AC_capacity_ok=True
+n=16384 D=122 ceil_log2(k/d)=1225 AC_capacity_ok=True
+incidence charts 738
+pencils complex128: edges=140 max_relative_error=1.02e-15 selected_eigenrow_rank=3 d=4
+PASS

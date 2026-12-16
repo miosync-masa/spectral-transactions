@@ -1,0 +1,10 @@
+Walsh N, wires, gate energy, ordinary encoding 4 17 5/2 4
+Walsh N, wires, gate energy, ordinary encoding 16 184 371/32 16
+Walsh N, wires, gate energy, ordinary encoding 64 1324 277/16 64
+integer codegrees 2600
+t=0.01 200 log2(d)/n, log2(d/F)/4n 0.06151034 0.01218239
+t=0.01 1000 log2(d)/n, log2(d/F)/4n 0.06788096 0.01263255
+t=0.01 10000 log2(d)/n, log2(d/F)/4n 0.07040183 0.01274035
+t=0.01 100000 log2(d)/n, log2(d/F)/4n 0.07080233 0.01275126
+projected blocks 50
+PASS

@@ -1,0 +1,3 @@
+path, triangle, coarse: 2.4472608147714756 2.3811015779522995 2.080083823051904
+{'scalar dual certificates': 2800, 'type and shared word pairs': 540630, 'exact reconstructions': 399, 'signed coefficients': 10224}
+PASS

@@ -1,0 +1,13 @@
+n=6 m=2 N=15 d=6 k=4 L=128 h=8 t=16
+  AC,BC used 120 CD,CE allocated [120, 120, 120, 120]
+  cover multiplicities [(1, 168), (2, 72), (3, 16)] retained heads [90, 76, 50, 40]
+  wire contributions [5760, 4864, 3200, 2560] sum 16384
+  exact target terms 1474560 bad terms=0 duplicates=0 nonedges excluded 135
+  common kernel unit: row (0,0), column (0, 8)
+n=7 m=2 N=21 d=10 k=5 L=256 h=12 t=22
+  AC,BC used 252 CD,CE allocated [252, 252, 252, 252, 252]
+  cover multiplicities [(1, 351), (2, 121), (3, 11), (4, 1)] retained heads [126, 106, 102, 81, 69]
+  wire contributions [16896, 14304, 13632, 11376, 9328] sum 65536
+  exact target terms 13762560 bad terms=0 duplicates=0 nonedges excluded 231
+  common kernel unit: row (0,0), column (0, 12)
+PASS

@@ -1,0 +1,23 @@
+rational N certificate passed, display only: 0.2717647957435865
+hash 5 2 decoded/total 20 30
+hash 8 3 decoded/total 386 560
+hash 10 4 decoded/total 1959 3150
+hash 11 5 decoded/total 1846 2772
+circuit 1 fixed pieces, gates, active wires, raw wires: 2 4 8 8
+circuit 2 fixed pieces, gates, active wires, raw wires: 4 16 32 32
+circuit 3 fixed pieces, gates, active wires, raw wires: 4 40 112 128
+circuit 4 fixed pieces, gates, active wires, raw wires: 4 80 256 256
+circuit 5 fixed pieces, gates, active wires, raw wires: 8 288 960 1024
+circuit 6 fixed pieces, gates, active wires, raw wires: 8 520 2960 4096
+circuit 7 fixed pieces, gates, active wires, raw wires: 8 1376 7872 8192
+circuit 8 fixed pieces, gates, active wires, raw wires: 16 4608 28544 32768
+circuit 9 fixed pieces, gates, active wires, raw wires: 12 7128 75008 98304
+circuit 10 fixed pieces, gates, active wires, raw wires: 16 20576 228096 262144
+circuit 6 adaptive pieces, gates, active wires, raw wires: 8 520 2960 4096
+circuit 6 mixed pieces, gates, active wires, raw wires: 7 934 5346 6328
+circuit 8 adaptive pieces, gates, active wires, raw wires: 16 4608 28544 32768
+circuit 8 mixed pieces, gates, active wires, raw wires: 9 2873 28904 34848
+circuit 9 adaptive pieces, gates, active wires, raw wires: 12 7128 75008 98304
+circuit 9 mixed pieces, gates, active wires, raw wires: 12 11147 143210 180480
+circuit 10 adaptive pieces, gates, active wires, raw wires: 16 20576 228096 262144
+circuit 10 mixed pieces, gates, active wires, raw wires: 12 15233 278928 370176

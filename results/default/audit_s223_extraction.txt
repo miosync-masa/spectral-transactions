@@ -1,0 +1,7 @@
+t, certified lower margin 3/50 0.0005051136115912645
+t, certified lower margin 433/5000 0.0018530694225475433
+no-rectangle gap, Jensen lower 0.00021643672846323174 7.515406796821151e-05
+gap lower, Jensen lower, E upper 0.0018055237387251113 0.0004332636871603479 0.018801555607331637
+negative controls: first-owner collision, C zero count alone: detected
+slot divisor 1 {'collisions': 9006, 'A': 125, 'nontrivial A': 125, 'rounds': 15, 'output coefficients': 70336, 'B': 1038, 'nontrivial B': 468}
+slot divisor 2 {'collisions': 604, 'A': 125, 'nontrivial A': 72, 'rounds': 8, 'output coefficients': 36148, 'B': 1038, 'nontrivial B': 139}

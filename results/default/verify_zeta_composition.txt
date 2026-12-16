@@ -1,0 +1,14 @@
+GL2 products: 246016 [((2, 2, 2), 1024), ((2, 3, 3), 16384), ((2, 4, 4), 13312), ((3, 3, 2), 6144), ((3, 3, 3), 32768), ((3, 3, 4), 26624), ((3, 4, 3), 38912), ((3, 4, 4), 67584), ((4, 4, 2), 3456), ((4, 4, 3), 24064), ((4, 4, 4), 15744)]
+n, rank cap, required: 1 7 8
+n, rank cap, required: 2 53 64
+n, rank cap, required: 3 409 512
+n, rank cap, required: 4 3185 4096
+n, rank cap, required: 5 24937 32768
+n, rank cap, required: 6 195953 262144
+n, rank cap, required: 7 1543801 2097152
+n, rank cap, required: 8 12186689 16777216
+n, cap ratio: 16 0.6779063630951931
+n, cap ratio: 64 0.6000082235141454
+n, cap ratio: 256 0.5520797177615706
+n, cap ratio: 1024 0.5263411498413326
+merged-site comparisons: 3750

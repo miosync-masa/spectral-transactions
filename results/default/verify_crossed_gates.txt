@@ -1,0 +1,19 @@
+rational inverse matrices 24
+complex projections 60
+exact 3 1 16 basis d 2 gates 2 k 4 energy 1
+exact 3 1 16 mobius d 2 gates 2 k 4 energy 2
+exact 4 2 32 basis d 1 gates 1 k 4 energy 1
+exact 4 2 32 mobius d 1 gates 1 k 4 energy 1
+exact 5 1 64 basis d 4 gates 4 k 16 energy 1
+exact 5 1 64 mobius d 4 gates 4 k 16 energy 4
+exact 5 2 16 basis d 3 gates 3 k 12 energy 1
+exact 5 2 16 mobius d 3 gates 3 k 12 energy 7/3
+exact 6 2 22 basis d 6 gates 6 k 36 energy 1
+exact 6 2 22 mobius d 6 gates 6 k 36 energy 14/3
+exact 5 1 64 paper d 4 gates 4 k 16 energy 5/2
+recovered entries incl. BD 363600
+t,old coarse,new,c 0.01 0.012716317962562396 0.015523260135966638 0.07086527185024959
+t,old coarse,new,c 0.001 0.002102119771275459 0.003205141678282478 0.010408479085101835
+t,old coarse,new,c 0.0001 0.00029326018545085394 0.00048652938819667617 0.0013730407418034159
+t,old coarse,new,c 1e-06 4.593565902551192e-06 8.187132706779108e-06 2.037426361020477e-05
+PASS

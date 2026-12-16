@@ -1,0 +1,12 @@
+n=3 m=1 R=6 L=16 M=3 blocks=2x4 k=24 live=144/144 hits=1536 errors canceled=1536 other paths killed by character sum=15744 J=3 radius=1
+n=4 m=1 R=12 L=32 M=6 blocks=4x5 k=120 live=1440/1440 hits=12288 errors canceled=12288 other paths killed by character sum=371680 J=6 radius=1
+n=5 m=2 R=30 L=64 M=5 blocks=4x8 k=160 live=4800/4800 hits=122880 errors canceled=122880 other paths killed by character sum=3269632 J=15 radius=2
+n=6 m=2 R=90 L=128 M=15 blocks=5x8 k=600 live=54000/54000 hits=1474560 errors canceled=1474560 other paths killed by character sum=231449856 J=45 radius=2
+mask n=4 m=1: rank=2 two ranks/L^2=12,16 k>=8 one-side rank=3, paired span=6
+mask n=5 m=2: rank=6 two ranks/L^2=30,40 k>=7 one-side rank=9, paired span=15
+mask n=6 m=2: rank=6 two ranks/L^2=90,105 k>=18 one-side rank=14, paired span=45
+mask n=7 m=3: rank=20 two ranks/L^2=140,175 k>=9 one-side rank=34, paired span=70
+mask n=8 m=3: rank=20 two ranks/L^2=560,616 k>=31 one-side rank=55, paired span=280
+mask n=9 m=4: rank=70 two ranks/L^2=630,756 k>=11 one-side rank=125, paired span=315
+mask n=10 m=4: rank=70 two ranks/L^2=3150,3360 k>=48 one-side rank=209, paired span=1575
+PASS

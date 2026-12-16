@@ -1,0 +1,14 @@
+Support checks, P tightness and exact old witness: OK
+Rational expansion test: OK
+Old sufficient endpoint: [0.5066903723929275827917 +/- 1.33e-23]
+Direct sum root in (0.51785281481790036, 0.51785281481790037)
+Old witness new guaranteed log gap: [0.0150721006015309993 +/- 9.72e-21]
+Crofton minus cover at 0.50000000000000000000 [0.01760364854323375 +/- 2.94e-18]
+Crofton minus cover at [0.51785548351301781000 +/- 1e-25] [3.998438049473855e-18 +/- 2.57e-35]
+dual [0.51785548351301782000 +/- 3e-25] leaves 106 max depth 41
+dual [0.57000000000000000000 +/- 1e-25] leaves 5 max depth 4
+dual [0.57000000000000000000 +/- 1e-25] leaves 5 max depth 3
+dual [0.62000000000000000000 +/- 1e-25] leaves 6 max depth 4
+dual [0.62000000000000000000 +/- 1e-25] leaves 3 max depth 2
+dual [0.66666666666666666667 +/- 3.34e-21] leaves 2 max depth 1
+No rectangle cover with cost below Crofton on [0.51785548351301782,2/3].

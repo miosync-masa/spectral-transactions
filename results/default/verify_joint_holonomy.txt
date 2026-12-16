@@ -1,0 +1,25 @@
+slots 21 first q not excluded by codimension 365 last successful (D,cost) (180054, 60060)
+slots 10 first q not excluded by codimension 394 last successful (D,cost) (185769, 61996)
+grid: total ranks <=364 excluded, one-star <=393 excluded, projective upper 419 (arithmetic only)
+sufficient grid 7 2 k 9 d 10 k<d True
+sufficient grid 8 3 k 9 d 10 k<d True
+sufficient grid 9 2 k 9 d 21 k<d True
+sufficient grid 10 2 k 9 d 28 k<d True
+sufficient grid 11 3 k 15 d 56 k<d True
+sufficient grid 12 4 k 27 d 70 k<d True
+sufficient grid 24 11 k 36 d 78 k<d True
+3x3 grid: direct products = two successive pair actions, sample stack rank 210
+nongeneric finite-difference witness: 768 equations, 770 coefficients
+n=5 m=1 N=5 d=4 L=64 R=20: three sum>=16, max>=6, k=3 sum>=16
+n=6 m=2 N=15 d=6 L=128 R=90: three sum>=49, max>=17, k=5 sum>=103
+n=7 m=2 N=21 d=10 L=256 R=210: three sum>=74, max>=25, k=9 sum>=311
+n=8 m=2 N=28 d=15 L=512 R=420: three sum>=103, max>=35, k=14 sum>=696
+n=8 m=3 N=56 d=10 L=512 R=560: three sum>=192, max>=64, k=9 sum>=822
+n=10 m=3 N=120 d=35 L=2048 R=4200: three sum>=451, max>=151, k=34 sum>=7774
+n=12 m=4 N=495 d=70 L=8192 R=34650: three sum>=1878, max>=626, k=69 sum>=66700
+endpoint and all integer s checks at 90 subset sizes, k=3,5: PASS
+same readout: each side 15, joint 90. two aligned branches 15,15
+different readout on same operations: star ranks [89, 89, 89, 89, 89] sum 445 stack 89
+exact recovery k=R=90, reduced system (360, 360) verified blocks 8100 passive identity dimension 8192
+leading covers: 9999 exhaustive line assignments, 60 larger samples
+PASS

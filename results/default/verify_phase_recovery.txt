@@ -1,0 +1,21 @@
+conditional A minors/full ranks [(8, 14), (8, 14), (8, 13), (6, 10)] B isolated pivots per p 96
+full Walsh alpha 0 incorrect coefficients 2944
+full Walsh alpha 1 incorrect coefficients 0
+full Cauchy alpha 0 incorrect coefficients 5120
+full Cauchy alpha 1 incorrect coefficients 0
+Walsh 2 1 r,s,d 1 1 1 nonzero A forms 1 edge tests 16
+Walsh 3 1 r,s,d 1 4 2 nonzero A forms 8 edge tests 96
+Walsh 4 1 r,s,d 5 5 3 nonzero A forms 23 edge tests 384
+Walsh 5 1 r,s,d 6 12 4 nonzero A forms 34 edge tests 1280
+Walsh 5 2 r,s,d 1 6 3 nonzero A forms 18 edge tests 1920
+Walsh 6 2 r,s,d 7 7 6 nonzero A forms 150 edge tests 11520
+Walsh edges total 15216
+Cauchy 2 1 k 4 target coordinate energy bound 4.0
+Cauchy 3 1 k 8 target coordinate energy bound 4.0
+Cauchy 4 1 k 24 target coordinate energy bound 5.333333
+Cauchy 5 1 k 32 target coordinate energy bound 8.0
+Cauchy 5 2 k 24 target coordinate energy bound 10.666667
+Cauchy 6 2 k 60 target coordinate energy bound 10.666667
+Cauchy 7 3 k 64 target coordinate energy bound 32.0
+Cauchy target entries via factorization 10868352
+PASS

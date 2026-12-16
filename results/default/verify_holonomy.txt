@@ -1,0 +1,15 @@
+noncommuting tests=30 (both bounds + contractions), partial transpose 1 -> 4
+closed walks checked 225 including projective vs scalar discrepancy
+toy diagonal reduction: GL_2(F_3) normalized choices 2304
+n=3 m=1 N=3 R=6 tree=5 gap=18 3-branch lower=4 full-span sufficient=False
+n=4 m=1 N=4 R=12 tree=7 gap=66 3-branch lower=5 full-span sufficient=False
+n=5 m=1 N=5 R=20 tree=9 gap=204 3-branch lower=7 full-span sufficient=False
+n=5 m=2 N=10 R=30 tree=19 gap=324 3-branch lower=12 full-span sufficient=False
+n=6 m=2 N=15 R=90 tree=29 gap=1190 3-branch lower=19 full-span sufficient=False
+n=7 m=2 N=21 R=210 tree=41 gap=3900 3-branch lower=27 full-span sufficient=False
+n=8 m=2 N=28 R=420 tree=55 gap=11610 3-branch lower=36 full-span sufficient=False
+n=8 m=3 N=56 R=560 tree=111 gap=19030 3-branch lower=69 full-span sufficient=False
+n=14 m=1 N=14 R=182 tree=27 gap=425464 3-branch lower=19 full-span sufficient=True
+minimal determinant supports 6820
+exact finite-field recovery n=3 R=k=6 systems=65536 coefficients=2359296
+PASS
