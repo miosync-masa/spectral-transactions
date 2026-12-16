@@ -1,0 +1,65 @@
+[
+  {
+    "name": "euclidean",
+    "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+    "bytes": 861799,
+    "sha256": "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5"
+  },
+  {
+    "name": "universal",
+    "url": "https://arxiv.org/pdf/1709.07851",
+    "bytes": 935202,
+    "sha256": "80da2b563058bfc7d478fc0f47a510692192e0381ab546a09f723801342daf5c"
+  },
+  {
+    "name": "irreversibility",
+    "url": "https://theoryofcomputing.org/articles/v017a002/v017a002.pdf",
+    "bytes": 350243,
+    "sha256": "2bb6105927d722f4bfa5b546563c6ab3d3147d1ae193e8be4f20f66663710066"
+  },
+  {
+    "name": "stabilizer",
+    "url": "https://arxiv.org/pdf/quant-ph/0504208",
+    "bytes": 277206,
+    "sha256": "ca02787d150268b888705be29b9b767067231ad41f9b9bea68cbbc7f37b8e6d1"
+  },
+  {
+    "name": "happy",
+    "url": "https://arxiv.org/pdf/1503.06237",
+    "bytes": 4496178,
+    "sha256": "55572e7133514f4adc54f5bfb025111fc3fcb911c87ca22bae0a9e30955d1e05"
+  },
+  {
+    "name": "rtn",
+    "url": "https://arxiv.org/pdf/1601.01694",
+    "bytes": 2418820,
+    "sha256": "8ad6b8f676b267006d40c709d7ac86f2565b872009d814ddc0d3acebb1bb59ee"
+  },
+  {
+    "name": "crofton",
+    "url": "https://arxiv.org/pdf/1505.05515",
+    "bytes": 2691143,
+    "sha256": "52c84fe9738e3b2c671585574dd996bfe488d477eba3abbf1bac0c8d921d6dd0"
+  },
+  {
+    "name": "strassen1988",
+    "url": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0384/LOG_0008.pdf",
+    "section": "Archive cover sheet followed by printed pages 102–152",
+    "bytes": 3941658,
+    "sha256": "872b87403807a6f045d773e3367e86960300af121fc6ed58b634ebd98ef6927e"
+  },
+  {
+    "name": "strassen1991",
+    "url": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0413/LOG_0010.pdf",
+    "section": "Archive cover sheet followed by printed pages 127–180. Theorem 5.5 on pp. 158–159.",
+    "bytes": 4641510,
+    "sha256": "de1ec024dd1a39847210b3aeb7a0705bffcf6d8c47df2f0564cebaa285a22b20"
+  },
+  {
+    "name": "jensen2019",
+    "url": "https://www.math.ku.dk/bibliotek/arkivet/phd-theses/phd19akj.pdf",
+    "section": "Theorem 3.2.7, equations (3.34)–(3.35), Theorem 3.4.1 and Lemma 3.4.2.",
+    "bytes": 963745,
+    "sha256": "d074b67c2cee7905479ea5baefefc1c2e16e54e5616a6937379f5a9acb7d52df"
+  }
+]
