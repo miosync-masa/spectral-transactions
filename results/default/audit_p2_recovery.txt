@@ -1,0 +1,12 @@
+old odd endpoint counts: 512 / 1024; repaired cases 3072
+P=10 binary interpolation grid 14641 points, all 11 polarizations exact
+P=2: 27456 flag/suffix signatures; errors per signature: {'': 0, 'sign': 292, 'copy': 6568, 'tie': 240}
+pre-node routing paths 3788928 AP fault detected
+formal leaves 541 (depth 1: 35, depth 2: 506), history weight 4285
+grouped coefficient check, 128 -> 200 -> 128, exact
+padding: cancelled wrong decoded/guessed contributions 370
+external ell,r,edges,heads-per-wire after mirror 4 2 6 3
+external ell,r,edges,heads-per-wire after mirror 5 2 30 10
+external ell,r,edges,heads-per-wire after mirror 6 2 90 24
+external ell,r,edges,heads-per-wire after mirror 7 2 210 55
+PASS R67 local

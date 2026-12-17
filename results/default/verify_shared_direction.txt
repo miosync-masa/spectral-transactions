@@ -1,0 +1,11 @@
+two digits: repeated DE rank 4 -> 3, output width 16 x 15, exact entries 240
+integer splitting tests passed
+node groups 1198 single slot bad fraction [4.3820690990948e-6 +/- 4.02e-21]
+block 17179869184 mode 741 z 0.000976562500
+zero allowance reference: 0.658352911850 < root < 0.658352911860
+beta 0 log moments [-2.4008182117e-9 +/- 3.74e-20] [-59.992860052 +/- 2.18e-10] log2 block bounds [-15.33948862 +/- 1.39e-9] [-2.061338975e+12 +/- 1.91e+2]
+beta .27 log moments [-0.47535785937 +/- 3.64e-12] [-19.455320851 +/- 2.28e-10] log2 block bounds [-1.633317161e+10 +/- 0.758] [-6.684797342e+11 +/- 26.4]
+beta .39 log moments [-0.24222638323 +/- 3.98e-12] [-8.4685107981 +/- 4.79e-11] log2 block bounds [-8.322835081e+9 +/- 0.424] [-2.909758152e+11 +/- 44.5]
+beta .48 log moments [-0.38484734415 +/- 1.31e-12] [-3.9222443763 +/- 8.3e-14] log2 block bounds [-1.322325398e+10 +/- 0.0330] [-1.347672904e+11 +/- 38.5]
+beta .53 log moments [-0.033582835642 +/- 1.71e-13] [-2.0279666414 +/- 1.26e-11] log2 block bounds [-1.153897368e+9 +/- 0.256] [-6.968040307e+10 +/- 0.611]
+PASS R64

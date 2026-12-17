@@ -1,10 +1,16 @@
 # Spectral Geometry of Tensor Transactions
 
-This repository archives 58 research scripts and their computational results through R60. The experiments cover tensor prices, three-party benchmarks, Walsh interference and exact five-party recovery.
+This repository archives 64 research scripts and their computational results through R67. The experiments cover tensor prices, three-party benchmarks, Walsh interference and exact five-party recovery.
+
+## Manuscript
+
+[Exact five-party tensor recovery by asymmetric crossing decompositions, v0.2](paper/exact-five-party-recovery-v0.2.md) is the English research draft with its technical appendices and references. Section 4 proves the coefficient 2/3 for a class with two explicit restrictions. Theorems 1 and 6 give upper bounds below 2/3 for unrestricted local linear maps. The comparison in Theorem 7 concerns rate bounds at fixed density after taking the upper limit in the ground-set size.
+
+Appendix C lists the five verification programs for the paper. From the repository root, run `(cd spectral_transactions && shasum -a 256 -c v0.2-sources.sha256)` to verify their [source hashes](spectral_transactions/v0.2-sources.sha256). The separate R64 calculation is archived for reproducibility.
 
 ## Results
 
-All 58 scripts exited successfully on a fresh checkout with the pinned dependencies. The regenerated benchmark JSON, orbit CSV and all 58 standard-output transcripts matched the archive byte for byte.
+All 64 scripts exited successfully with the pinned dependencies. The regenerated benchmark JSON, orbit CSV and all 64 standard-output transcripts matched the archive byte for byte.
 
 | Material | Contents |
 | --- | --- |
@@ -15,9 +21,9 @@ All 58 scripts exited successfully on a fresh checkout with the pinned dependenc
 | [Extended orbit run](results/long_orbits_large.txt) | Includes the n = 18, m = 8 partition check |
 | [Extended inter-orbit run](results/interorbit_walsh_large.txt) | Adds the n = 15, m = 7 Walsh calculation |
 | [Source manifest](spectral_transactions/sources/manifest.json) | URLs, file sizes and SHA-256 hashes for ten reference PDFs, which remain external |
-| [SHA-256 manifest](SHA256SUMS) | Checksums for the archived scripts, data, transcripts, helpers and configuration |
+| [SHA-256 manifest](SHA256SUMS) | Checksums for the manuscript, archived scripts, data, transcripts, helpers and configuration |
 
-## Five-party recovery through R60
+## Five-party recovery through R67
 
 | Stage | Script | Recorded output |
 | --- | --- | --- |
@@ -35,10 +41,18 @@ All 58 scripts exited successfully on a fresh checkout with the pinned dependenc
 | R58 | [Rectangular interpolation](spectral_transactions/verify_rectangular_recovery.py) | [Conditional ranks and minrank masks](results/default/verify_rectangular_recovery.txt) |
 | R59 | [Variable padding positions](spectral_transactions/verify_padding_columns.py) | [Disjointness matrix inverses and rate estimates](results/default/verify_padding_columns.txt) |
 | R60 | [Coupling two input histories](spectral_transactions/verify_history_coupling.py) | [Walsh cancellation, crossing cuts and an independent R59 check](results/default/verify_history_coupling.txt) |
+| R61 | [Asymmetric crossing](spectral_transactions/verify_asymmetric_crossing.py) | [Digit identities and the 38 and 26 stopping weights](results/default/verify_asymmetric_crossing.txt) |
+| R62 | [Independent degree-one audit](spectral_transactions/audit_asymmetric_crossing.py) | [Five local maps, negative controls and the root interval](results/default/audit_asymmetric_crossing.txt) |
+| R63 | [Symmetric powers](spectral_transactions/verify_symmetric_power_crossing.py) | [Interpolation and the fixed-density comparison](results/default/verify_symmetric_power_crossing.txt) |
+| R64 | [Shared directions across digits](spectral_transactions/verify_shared_direction.py) | [Exploratory calculation outside the manuscript](results/default/verify_shared_direction.txt) |
+| R65 | [Independent rate certificates](spectral_transactions/audit_recovery_rates.py) | [Rational intervals and finite counting identities](results/default/audit_recovery_rates.txt) |
+| R67 | [Degree-two audit, revised for v0.2](spectral_transactions/audit_p2_recovery.py) | [Formal leaf census, weighted sum and projected identity](results/default/audit_p2_recovery.txt) |
 
-For R52 at n = 12 and m = 4, one cell recovers 900 ordered pairs of disjoint output words (flags). The check covers all 34,650 flags with 457 coordinate permutations, verifies the overlap weights using rational arithmetic, and checks the wire partition separately. The large examples estimate port capacity. The leading coefficient of 2/3 remains an open target for unrestricted local linear maps.
+For R52 at n = 12 and m = 4, one cell recovers 900 ordered pairs of disjoint output words (flags). The check covers all 34,650 flags with 457 coordinate permutations, verifies the overlap weights using rational arithmetic, and checks the wire partition separately. The large examples estimate port capacity.
 
 For R60 at n = 85 and m = 38, the script contracts the two position regions and additional wire indices separately from the exterior interpolation. It checks 7,168 signed contributions, leaving 1,792 correct entries and cancelling 1,792 incorrect entries. The factor 16/7 compares the number of flags times the added wire dimension within this cell. The full five-party tensor at this size is outside the scope of the computation.
+
+The revised degree-two audit counts 35 depth-one leaves and 506 depth-two leaves. The 541 formal leaves have total history weight 4,285. The audit checks the projected tensor identity separately after grouping the nodes of each type. The v0.2 manuscript explains the distinction between formal leaves and direct-sum branches.
 
 ## Reproduce the archive
 
@@ -51,7 +65,7 @@ python -m pip install -r requirements.txt
 python -B tools/run_checks.py --jobs 3
 ```
 
-The runner copies the original scripts into a temporary directory. It checks all 58 exit codes and compares the regenerated JSON and orbit CSV byte for byte with the archived versions. To capture a fresh run, add `--output local-run` and use a directory that does not yet exist. Compare the transcripts and summary with `diff -r results/default local-run`. The default job count is one.
+The runner copies the original scripts into a temporary directory. It checks all 64 exit codes and compares the regenerated JSON and orbit CSV byte for byte with the archived versions. To capture a fresh run, add `--output local-run` and use a directory that does not yet exist. Compare the transcripts and summary with `diff -r results/default local-run`. The default job count is one.
 
 Running [experiment.py](spectral_transactions/experiment.py) directly writes `results.json` next to that file. Its archived standard output is empty. NumPy version, numerical libraries and Python version can affect byte-level comparisons.
 
@@ -77,6 +91,8 @@ On macOS run `shasum -a 256 -c SHA256SUMS`. On Linux run `sha256sum -c SHA256SUM
 
 | Snapshot file | SHA-256 |
 | --- | --- |
+| `exact-five-party-recovery-v0.2.md` | `d7ada4d21162c307bdcb2dfce476102a345f13644570578ba4ea6df1c420b471` |
+| `audit_p2_recovery.py` | `2772c97303bc507fb76cc13bc05d1870f8a7450f3c1c04cf59dc2c7d79366e89` |
 | `verify_long_orbits.py` | `c5fd33d8474189099c8e6874f645250834b2a27a0a43698f6428be4e1eefa23f` |
 | `orbits_n9_m4.csv` | `96e8515b7601aef445ab35174866248fc4f4b6b0959ba420bf88748b85953b06` |
 | `results.json` | `3b1a7a940326f497f41c2da9a804bb2b7f487482b4699a162451133321906a9c` |

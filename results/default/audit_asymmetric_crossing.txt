@@ -1,0 +1,21 @@
+15 equality classes cover 4503599627370496 entries. h=4 adaptive 21 leaves, 65536 entries, 0 errors
+errors without second bit choice, with sign reversed, with histories tied: [696, 448, 240]
+cell X=1 Y=0 suffix=3x3 C-columns=15840 paths=15840 rejected-blocks=28160
+cell X=1 Y=1 suffix=3x3 C-columns=15840 paths=253440 rejected-blocks=450560
+cell X=0 Y=2 suffix=3x3 C-columns=7920 paths=2027520 rejected-blocks=3604480
+cell X=1 Y=0 suffix=3x1 C-columns=5280 paths=5280 rejected-blocks=3520
+cell X=1 Y=1 suffix=3x1 C-columns=5280 paths=84480 rejected-blocks=56320
+cell X=0 Y=2 suffix=3x1 C-columns=2640 paths=675840 rejected-blocks=450560
+cell X=1 Y=0 suffix=1x3 C-columns=5280 paths=5280 rejected-blocks=3520
+cell X=1 Y=1 suffix=1x3 C-columns=5280 paths=84480 rejected-blocks=56320
+cell X=0 Y=2 suffix=1x3 C-columns=2640 paths=675840 rejected-blocks=450560
+cell X=1 Y=0 suffix=1x1 C-columns=1760 paths=1760 rejected-blocks=0
+cell X=1 Y=1 suffix=1x1 C-columns=1760 paths=28160 rejected-blocks=0
+cell X=0 Y=2 suffix=1x1 C-columns=880 paths=225280 rejected-blocks=0
+routing paths: 4083200 signed contraction OK, AP alias detected in control
+cell X=2 Y=0 suffix=3x3 C-columns=31680 paths=31680 rejected-blocks=56320
+7214 admissible allocation types at bin edges, including ell=17
+weighted stopping times 1..2048 agree with the generating series
+certified 0.660081544367153091207124 < alpha < 0.660081544367153091207125
+fixed-depth factor < 0.844, exponent in (0.660366544851413, 0.660366544851414)
+PASS R62

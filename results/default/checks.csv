@@ -1,9 +1,12 @@
 script,exit_code,stdout_bytes,stderr_bytes
 audit_141.py,0,522,0
+audit_asymmetric_crossing.py,0,1502,0
 audit_general_extraction.py,0,73,0
 audit_liu_rectangles.py,0,1533,0
 audit_lmn_walsh.py,0,1531,0
+audit_p2_recovery.py,0,710,0
 audit_recombination.py,0,729,0
+audit_recovery_rates.py,0,1128,0
 audit_s223_extraction.py,0,638,0
 audit_separation.py,0,2081,0
 audit_trapezoid_uniformity.py,0,528,0
@@ -12,6 +15,7 @@ experiment.py,0,0,0
 review_o_walsh.py,0,80,0
 verify_F_223.py,0,165,0
 verify_ambiguous_recovery.py,0,1326,0
+verify_asymmetric_crossing.py,0,612,0
 verify_branch_absorption.py,0,1251,0
 verify_cross_branch.py,0,1171,0
 verify_crossed_gates.py,0,953,0
@@ -46,8 +50,10 @@ verify_rectangular_recovery.py,0,930,0
 verify_s223_curvature.py,0,783,0
 verify_s223_midpoint.py,0,993,0
 verify_s223_path.py,0,903,0
+verify_shared_direction.py,0,1078,0
 verify_side_information.py,0,496,0
 verify_swap_orbits.py,0,1162,0
+verify_symmetric_power_crossing.py,0,3218,0
 verify_tag_interference.py,0,1332,0
 verify_trace_rates.py,0,748,0
 verify_transverse_223.py,0,840,0

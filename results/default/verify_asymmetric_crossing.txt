@@ -1,0 +1,11 @@
+crossing, full entries and individual X ranks h=2..12 PASS
+local color layer, tested routes, wrong-color terms removed, flags 24300 2054 27
+n=23 canonical exterior completion, tested slot pairs, full cell flags 10080 1944
+head recovery fixed leaves 16 entries remaining 16
+head recovery stop-X leaves 7 entries remaining 16
+head recovery stop-Y leaves 13 entries remaining 16
+n=12 all flags, independent cover sizes, entries per flag 34650 [13622, 13621, 13622, 13621] 16
+integer allocation checks 8241
+adaptive recurrence, integer certificate p=66009/100000 PASS
+root (for information only) 0.660081544367
+PASS
