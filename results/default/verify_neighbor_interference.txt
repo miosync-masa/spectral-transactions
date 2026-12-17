@@ -1,0 +1,25 @@
+R55 exact interpolation cases, nonzero cofactors 200 5568
+grouped partitions, exact rank counts 295
+ground, bit, order, nonzero inverse entries 7 0 21 441
+ground, bit, order, nonzero inverse entries 7 1 21 441
+ground, bit, order, nonzero inverse entries 8 0 56 3136
+ground, bit, order, nonzero inverse entries 8 1 56 3136
+all edges, full cell slots, y per x 12012 72072 56
+controls 0 0 flags 56, nonzero C terms, signed paths 65856 2370816
+controls 0 1 flags 56, nonzero C terms, signed paths 65856 2370816
+controls 1 0 flags 56, nonzero C terms, signed paths 65856 2370816
+controls 1 1 flags 56, nonzero C terms, signed paths 65856 2370816
+replicated heads, bit, order, nonzero inverse entries 2 0 30 900
+replicated heads, bit, order, nonzero inverse entries 2 1 30 900
+replicated heads, bit, order, nonzero inverse entries 3 0 105 11025
+replicated heads, bit, order, nonzero inverse entries 3 1 105 11025
+nonintegral slots exact flags with both heads and both controls 24
+two-cut equality with missing flags and rotated DE 65
+R55 exact second moment 4
+B, log2|Yp|, log2|Yx|, log2 k upper (all per ntB) 6 0.7783234 1.0712547 1.1146208
+B, log2|Yp|, log2|Yx|, log2 k upper (all per ntB) 12 0.7237392 1.0368717 0.8904287
+B, log2|Yp|, log2|Yx|, log2 k upper (all per ntB) 24 0.6952127 1.0184456 0.778546
+B, log2|Yp|, log2|Yx|, log2 k upper (all per ntB) 48 0.6809397 1.0092228 0.7226064
+B, log2|Yp|, log2|Yx|, log2 k upper (all per ntB) 96 0.6738032 1.0046114 0.6946365
+B, log2|Yp|, log2|Yx|, log2 k upper (all per ntB) 192 0.6702349 1.0023057 0.6806516
+PASS

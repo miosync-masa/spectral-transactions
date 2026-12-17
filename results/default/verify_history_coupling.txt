@@ -1,0 +1,15 @@
+R59 projected rank / frequency (independent factors) {1920: 140} wrong paths 24
+R59 projected rank / frequency (independent factors) {3840: 525} wrong paths 744
+Gamma raw, wrong colors reaching C, active, signed terms 176400 54150 3584 7168
+Gamma good and cancelled entries 1792 1792 CD slots 30912 AC slots 46376 relative flag-times-head count 16/7
+crossing cuts AD and DE, T X Y (9, 9) (9, 6) (1, 9)
+local rank and mask inequalities, random exact trials 16
+finite bound checks 3240
+B rho linear next log2(lambda)/(ntB) old_linear_c
+12 0.3417142000 -0.0067561237 0.0505495251 0.2156324361 0.6556980826
+24 0.3377322459 -0.0159027855 -0.1184208349 0.2478068729 0.6556980826
+48 0.3355891255 -0.0137454643 -0.1332902497 0.2769394026 0.6556980826
+96 0.3344758176 -0.0124340570 -0.1406853981 0.2982824822 0.6556980826
+192 0.3339082854 -0.0117207099 -0.1444081481 0.3123647219 0.6556980826
+384 0.3336217447 -0.0113495111 -0.1462759703 0.3211217440 0.6556980826
+PASS

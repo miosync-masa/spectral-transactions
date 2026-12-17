@@ -1,0 +1,20 @@
+signed five-map tests / equality / rank below column count 63 27 31
+R54 exact symmetric types 833
+K / independent samples / target coordinates checked 2 4 32
+K / independent samples / target coordinates checked 3 8 108
+K / independent samples / target coordinates checked 4 12 256
+K / independent samples / target coordinates checked 5 16 500
+K / independent samples / target coordinates checked 7 24 1372
+n=14 K=4: flags / output entries / core terms / max slot allocation 120 1920 69120 5460
+per core y: singleton rank sum / grouped rank 240 60
+conditional rank of final response (sum, grouped) 1920 1920
+freeze A or B bit: wrong coordinates including amplitude errors 15360 15360
+neighborhood grouping tests 198
+capacity only n / g / log head / log V / floor lower log(F_B/sqrt(rho)) / upper log k / floor log d 1000000 66000 7904 967652 64059 56992 70857
+B / next root term / next lower-bound term / R50 gap scale
+12 -0.0290310252 0.2941725994 0.2239469145
+32 -0.0285642777 0.2955647523 0.2227435541
+80 -0.0282033111 0.2960207932 0.2224421110
+160 -0.0280814315 0.2961614070 0.2223339600
+320 -0.0280202075 0.2962295680 0.2222785296
+PASS

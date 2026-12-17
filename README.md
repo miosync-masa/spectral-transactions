@@ -1,10 +1,10 @@
 # Spectral Geometry of Tensor Transactions
 
-This repository archives 50 research scripts and their computational results through R52. The experiments cover tensor prices, three-party benchmarks, Walsh interference and exact five-party recovery.
+This repository archives 58 research scripts and their computational results through R60. The experiments cover tensor prices, three-party benchmarks, Walsh interference and exact five-party recovery.
 
 ## Results
 
-All 50 scripts exited successfully on a fresh checkout with the pinned dependencies. The regenerated benchmark JSON, orbit CSV and all 50 standard-output transcripts matched the archive byte for byte.
+All 58 scripts exited successfully on a fresh checkout with the pinned dependencies. The regenerated benchmark JSON, orbit CSV and all 58 standard-output transcripts matched the archive byte for byte.
 
 | Material | Contents |
 | --- | --- |
@@ -17,7 +17,7 @@ All 50 scripts exited successfully on a fresh checkout with the pinned dependenc
 | [Source manifest](spectral_transactions/sources/manifest.json) | URLs, file sizes and SHA-256 hashes for ten reference PDFs, which remain external |
 | [SHA-256 manifest](SHA256SUMS) | Checksums for the archived scripts, data, transcripts, helpers and configuration |
 
-## Five-party recovery through R52
+## Five-party recovery through R60
 
 | Stage | Script | Recorded output |
 | --- | --- | --- |
@@ -27,8 +27,18 @@ All 50 scripts exited successfully on a fresh checkout with the pinned dependenc
 | R50 | [Partial words and dual bases](spectral_transactions/verify_partial_dual.py) | [Fixed padding and the rate estimate](results/default/verify_partial_dual.txt) |
 | R51 | [Variable padding](spectral_transactions/verify_variable_padding.py) | [Interference across 36 padding pairs and entropy checks](results/default/verify_variable_padding.txt) |
 | R52 | [Recovery with local ambiguity](spectral_transactions/verify_ambiguous_recovery.py) | [Entropy inequalities and the complete flag cover](results/default/verify_ambiguous_recovery.txt) |
+| R53 | [Interference between mismatched tags](spectral_transactions/verify_tag_interference.py) | [Cancellation, shared columns and coverage](results/default/verify_tag_interference.txt) |
+| R54 | [Joint tag and wire recovery](spectral_transactions/verify_joint_tag_wire.py) | [Two-word recovery and conditional cuts](results/default/verify_joint_tag_wire.txt) |
+| R55 | [Generating words from wire indices](spectral_transactions/verify_wire_word.py) | [Interpolation and grouped output words](results/default/verify_wire_word.txt) |
+| R56 | [Two-stage neighborhood inversion](spectral_transactions/verify_neighbor_interference.py) | [Basis checks and two cuts](results/default/verify_neighbor_interference.txt) |
+| R57 | [Hole identification](spectral_transactions/verify_hole_interference.py) | [Endpoint dimensions and wire alignment](results/default/verify_hole_interference.txt) |
+| R58 | [Rectangular interpolation](spectral_transactions/verify_rectangular_recovery.py) | [Conditional ranks and minrank masks](results/default/verify_rectangular_recovery.txt) |
+| R59 | [Variable padding positions](spectral_transactions/verify_padding_columns.py) | [Disjointness matrix inverses and rate estimates](results/default/verify_padding_columns.txt) |
+| R60 | [Coupling two input histories](spectral_transactions/verify_history_coupling.py) | [Walsh cancellation, crossing cuts and an independent R59 check](results/default/verify_history_coupling.txt) |
 
 For R52 at n = 12 and m = 4, one cell recovers 900 ordered pairs of disjoint output words (flags). The check covers all 34,650 flags with 457 coordinate permutations, verifies the overlap weights using rational arithmetic, and checks the wire partition separately. The large examples estimate port capacity. The leading coefficient of 2/3 remains an open target for unrestricted local linear maps.
+
+For R60 at n = 85 and m = 38, the script contracts the two position regions and additional wire indices separately from the exterior interpolation. It checks 7,168 signed contributions, leaving 1,792 correct entries and cancelling 1,792 incorrect entries. The factor 16/7 compares the number of flags times the added wire dimension within this cell. The full five-party tensor at this size is outside the scope of the computation.
 
 ## Reproduce the archive
 
@@ -41,7 +51,7 @@ python -m pip install -r requirements.txt
 python -B tools/run_checks.py --jobs 3
 ```
 
-The runner copies the original scripts into a temporary directory. It checks all 50 exit codes and compares the regenerated JSON and orbit CSV byte for byte with the archived versions. To capture a fresh run, add `--output local-run` and use a directory that does not yet exist. Compare the transcripts and summary with `diff -r results/default local-run`. The default job count is one.
+The runner copies the original scripts into a temporary directory. It checks all 58 exit codes and compares the regenerated JSON and orbit CSV byte for byte with the archived versions. To capture a fresh run, add `--output local-run` and use a directory that does not yet exist. Compare the transcripts and summary with `diff -r results/default local-run`. The default job count is one.
 
 Running [experiment.py](spectral_transactions/experiment.py) directly writes `results.json` next to that file. Its archived standard output is empty. NumPy version, numerical libraries and Python version can affect byte-level comparisons.
 

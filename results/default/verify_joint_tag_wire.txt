@@ -1,0 +1,15 @@
+local identities on (P,H): 46714
+even and odd cell counts, probabilities and entropy ratios 1120
+conditional target ranks, rectangular capacity PASS
+R53 n,m 15 5 ports CD,CE 945 11664 flags/target 300 1200 nonzero routes/bad 13824000 11520000 contracted/bad 460800 384000 wrong final 0 control off 4072 shared columns 2176 energy 52817/9600
+R54 n,m 12 4 ports CD,CE 6075 4752 flags/target 540 2160 nonzero routes/bad 7464960 7050240 contracted/bad 622080 587520 wrong final 0 control off 9750 shared columns 1776 energy 2787749/60
+R54 drop tag off support 8066 relative squared error 15059/864
+R54 drop wire off support 6480 relative squared error 3
+R54 all witnesses: A*,B* >= 2/3 bit each; simultaneous minima attained
+conditioned disjointness rank on two-seed cells: 5
+B ; s ; (rate/t-2B/3-c)*B for split lower and R50 upper ; gap * B/t
+12 0.3423905136 0.2940169435 0.0702256849 0.2237912586
+32 0.3367776608 0.2955647519 0.0728211981 0.2227435538
+80 0.3347178155 0.2960207932 0.0735786822 0.2224421110
+160 0.3340266808 0.2961614070 0.0738274469 0.2223339600
+280 0.3337298012 0.2962199184 0.0739334160 0.2222865024

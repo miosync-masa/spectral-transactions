@@ -1,0 +1,23 @@
+disjointness rank 5 1 1 5
+disjointness rank 6 2 1 6
+disjointness rank 7 3 2 21
+disjointness rank 8 3 3 56
+cell flags 300 target entries 1200 residual width 2
+seed paths after internal sum 460800 mismatched 384000 diagonal wire mismatches 96000
+wrong paths after seed summation 0
+dense form: all raw terms nonzero 19353600 mismatched 16128000
+one layer: all raw terms nonzero 13824000 mismatched 11520000
+identical C inputs on correct and mismatched paths 2176 ports, 2304 mismatched uses
+sign mask 0 off-support 5624 relative squared error 311897/2400
+sign mask 1 off-support 4072 relative squared error 4229/2400
+sign mask 2 off-support 3600 relative squared error 3
+sign mask 3 off-support 0 relative squared error 0
+seed tensors jointly independent; rank 4
+cell energy grouped by z 52817/9600 mismatched part alone 50417/9600
+first witness entropies and maximum fibers A*,B* [(0.7169925001442312, 3), (1.0, 2)]
+one layer, witnesses with R1=H1 and R2=H2 [(0.0, 1), (0.0, 1)]
+unit-vector version, mismatched guesses admitting an exact C-column collision 6000
+n=15 cover by symmetry, split count 30 cells 40950 flags 756756 k for width 2 43969727692800
+capacity only n 1000000 r 3624 log2(V) 969860 log2(k) upper 67785 floor log2 d 70857
+entropy lower bounds in bits 3821 3812 floor lower bound on log2 mismatch energy 1940824
+PASS

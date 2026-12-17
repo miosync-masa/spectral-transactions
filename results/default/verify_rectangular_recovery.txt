@@ -1,0 +1,20 @@
+q,c,K^2,KW,W^2 1 1 4 6 9
+q,c,K^2,KW,W^2 2 1 9 15 25
+q,c,K^2,KW,W^2 1 2 9 18 36
+q,c,K^2,KW,W^2 2 2 36 90 225
+q,c,K^2,KW,W^2 3 1 16 28 49
+q,c,K^2,KW,W^2 3 2 100 280 784
+q,c,K^2,KW,W^2 2 3 100 350 1225
+exact determinant and scalar-selector tests 2856 8938
+feasible support sets by size {15: 1024, 16: 1280, 17: 640, 18: 160, 19: 20, 20: 1}
+all flags, head checks, wrong heads cancelled, terms 42 1512 1260 30240
+available residual widths and total output widths 4 8 12 16
+cut, before/after head projection and mask cells per input (1, 4) Counter({(10, 30, 18): 21})
+cut, before/after head projection and mask cells per input (0, 3) Counter({(15, 30, 36): 21})
+signed local tensor products, fixed-input cuts 32 192
+two-color and fully coupled masks 4
+ell, log2 lambda upper / ell 30 -0.1471419
+ell, log2 lambda upper / ell 120 -0.10645746
+ell, log2 lambda upper / ell 480 -0.0899797
+ell, log2 lambda upper / ell 1920 -0.08429413
+PASS

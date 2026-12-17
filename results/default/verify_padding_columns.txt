@@ -1,0 +1,19 @@
+Kneser exact square tests 5, overlap classes 2079
+raw correct and false terms surviving local tag readout 48 180
+cross-prefix terms cancelled, false terms if source retained 744 6504
+double pool label matrix, raw terms, retained diagonal 2304 16
+exterior n,m,r, flags, checked nonzero grouped coefficients 7 1 1 42 210
+exterior n,m,r, flags, checked nonzero grouped coefficients 9 2 2 756 7560
+n=17 pool input edges, effective labels x edges, flags 90720 10080 12096
+both projected ranks per fixed input, residual 4x4 4800
+checked all directed four-label masks 4096
+finite counts 448
+C50,C59 0.65569808257448 -0.01096858409219
+B   r/ell    (U-2tB/3)/t   next coeff    log2(lambda)/(ntB)
+12 0.3417142000 -0.0067561237 0.0505495251 0.2156324361
+24 0.3377322459 -0.0159027855 -0.1184208349 0.2478068729
+48 0.3355891255 -0.0137454643 -0.1332902497 0.2769394026
+96 0.3344758176 -0.0124340570 -0.1406853981 0.2982824822
+192 0.3339082854 -0.0117207099 -0.1444081481 0.3123647219
+384 0.3336217447 -0.0113495111 -0.1462759703 0.3211217440
+PASS

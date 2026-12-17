@@ -1,0 +1,29 @@
+half a,c,K,W, endpoint dimensions (old,new) 1 1 2 3 9 6
+half a,c,K,W, endpoint dimensions (old,new) 1 2 3 6 36 18
+half a,c,K,W, endpoint dimensions (old,new) 2 1 3 5 25 15
+half a,c,K,W, endpoint dimensions (old,new) 2 2 6 15 225 90
+half a,c,K,W, endpoint dimensions (old,new) 3 1 4 7 49 28
+half a,c,K,W, endpoint dimensions (old,new) 3 2 10 28 784 280
+half a,c,K,W, endpoint dimensions (old,new) 2 3 10 35 1225 350
+Laplace contractions 2856
+good, cancelled, raw, AP-only false accepts (one wire) 900 7200 72900 36
+one-half total word matrix, control, nonzero inverse 60 0 2160
+one-half total word matrix, control, nonzero inverse 60 1 2160
+two orders of inversion compared, entries 7200
+rotated three-cut error checks 935
+xor good,wrong, AD rank before/after equality projection 1536 7680 256 512
+c, log2 saving per endpoint, per total holes 1 0.9992792 0.4996396
+c, log2 saving per endpoint, per total holes 2 1.9989187 0.4997297
+c, log2 saving per endpoint, per total holes 4 3.9981976 0.4997747
+c, log2 saving per endpoint, per total holes 8 7.9967557 0.4997972
+c, log2 saving per endpoint, per total holes 16 15.9938717 0.4998085
+c, log2 saving per endpoint, per total holes 32 31.9881038 0.4998141
+c, log2 saving per endpoint, per total holes 64 63.976568 0.4998169
+linear coefficients R50,R56,R57 0.6556980826 1.2678953053 1.1567841942
+B, fixed-s saving/t, root bounds after leading term per t 12 0.33331376 0.66155022 1.3129797 1.21568987
+B, fixed-s saving/t, root bounds after leading term per t 30 0.33333333 0.65812262 1.28626789 1.18071414
+B, fixed-s saving/t, root bounds after leading term per t 60 0.33333333 0.65692161 1.2771267 1.16879731
+B, fixed-s saving/t, root bounds after leading term per t 120 0.33333333 0.65631262 1.27252132 1.16280165
+B, fixed-s saving/t, root bounds after leading term per t 240 0.33333333 0.65600604 1.27021077 1.1597955
+B, fixed-s saving/t, root bounds after leading term per t 480 0.33333333 0.65585223 1.26905363 1.15829047
+PASS
