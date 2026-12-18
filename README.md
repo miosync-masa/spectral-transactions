@@ -4,9 +4,11 @@ This repository archives 64 research scripts and their computational results thr
 
 ## Manuscript
 
-[Exact five-party tensor recovery by asymmetric crossing decompositions, v0.2](paper/exact-five-party-recovery-v0.2.md) is the English research draft with its technical appendices and references. Section 4 proves the coefficient 2/3 for a class with two explicit restrictions. Theorems 1 and 6 give upper bounds below 2/3 for unrestricted local linear maps. The comparison in Theorem 7 concerns rate bounds at fixed density after taking the upper limit in the ground-set size.
+[Exact five-party tensor recovery by asymmetric crossing decompositions, v0.6](paper/exact-five-party-recovery-v0.6.pdf) is the current manuscript, with its [LaTeX source](paper/exact-five-party-recovery-v0.6.tex). Theorem 1 gives an upper bound below 0.660081544368 on the leading coefficient for unrestricted local linear maps, and Theorem 6 lowers it below 0.658352970701 with symmetric powers. Section 4 proves the coefficient 2/3 for a class with two explicit restrictions; this is not a lower bound for unrestricted maps. The comparison in Theorem 7 concerns rate bounds at fixed density after taking the upper limit in the ground-set size. The source is self-contained and compiles with pdfLaTeX, run twice.
 
-Appendix C lists the five verification programs for the paper. From the repository root, run `(cd spectral_transactions && shasum -a 256 -c v0.2-sources.sha256)` to verify their [source hashes](spectral_transactions/v0.2-sources.sha256). The separate R64 calculation is archived for reproducibility.
+The earlier [v0.2 draft](paper/exact-five-party-recovery-v0.2.md) is kept for the record.
+
+Appendix C lists the five verification programs for the paper. From the repository root, run `(cd spectral_transactions && shasum -a 256 -c v0.2-sources.sha256)` to verify their [source hashes](spectral_transactions/v0.2-sources.sha256). The programs are unchanged from v0.2. The separate R64 calculation is archived for reproducibility.
 
 ## Results
 
@@ -92,6 +94,8 @@ On macOS run `shasum -a 256 -c SHA256SUMS`. On Linux run `sha256sum -c SHA256SUM
 | Snapshot file | SHA-256 |
 | --- | --- |
 | `exact-five-party-recovery-v0.2.md` | `d7ada4d21162c307bdcb2dfce476102a345f13644570578ba4ea6df1c420b471` |
+| `exact-five-party-recovery-v0.6.tex` | `950f0a3201e00fb3d2ee59406d385e1bf12a6aa3b56ba637671dd23acafc5ae9` |
+| `exact-five-party-recovery-v0.6.pdf` | `928a0d6591a8e185d8711a40fae7d9b85f4f1d3ff8b7890153a9403a20f307ce` |
 | `audit_p2_recovery.py` | `2772c97303bc507fb76cc13bc05d1870f8a7450f3c1c04cf59dc2c7d79366e89` |
 | `verify_long_orbits.py` | `c5fd33d8474189099c8e6874f645250834b2a27a0a43698f6428be4e1eefa23f` |
 | `orbits_n9_m4.csv` | `96e8515b7601aef445ab35174866248fc4f4b6b0959ba420bf88748b85953b06` |
