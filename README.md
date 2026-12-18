@@ -1,10 +1,16 @@
 # Spectral Geometry of Tensor Transactions
 
+[![DOI](https://zenodo.org/badge/github/1498993611.svg)](https://doi.org/10.5281/zenodo.25363297)
+
 This repository archives 64 research scripts and their computational results through R67. The experiments cover tensor prices, three-party benchmarks, Walsh interference and exact five-party recovery.
 
 ## Manuscript
 
-[Exact five-party tensor recovery by asymmetric crossing decompositions, v0.6](paper/exact-five-party-recovery-v0.6.pdf) is the current manuscript, with its [LaTeX source](paper/exact-five-party-recovery-v0.6.tex). Theorem 1 gives an upper bound below 0.660081544368 on the leading coefficient for unrestricted local linear maps, and Theorem 6 lowers it below 0.658352970701 with symmetric powers. Section 4 proves the coefficient 2/3 for a class with two explicit restrictions; this is not a lower bound for unrestricted maps. The comparison in Theorem 7 concerns rate bounds at fixed density after taking the upper limit in the ground-set size. The source is self-contained and compiles with pdfLaTeX, run twice.
+[Coherent label redistribution reduces the GHZ cost of five-party entanglement rewiring, v0.7](paper/exact-five-party-recovery-v0.7.pdf) is the current manuscript, with its [LaTeX source](paper/exact-five-party-recovery-v0.7.tex). Theorem 1 gives an upper bound below 0.660081544368 on the leading coefficient for unrestricted local linear maps, and Theorem 7 lowers it below 0.658352970701 with symmetric powers. Proposition 6 shows that the stronger task, in which every input pair of labels must arrive unchanged, has coefficient at least 1. Section 4 proves the coefficient 2/3 for a class with two explicit restrictions; this is not a lower bound for unrestricted maps. The comparison in Theorem 8 concerns rate bounds at fixed density after taking the upper limit in the ground-set size. The source is self-contained and compiles with pdfLaTeX, run twice.
+
+Release v1.0.0 of this repository is archived on Zenodo as [10.5281/zenodo.25363298](https://doi.org/10.5281/zenodo.25363298); [10.5281/zenodo.25363297](https://doi.org/10.5281/zenodo.25363297) always resolves to the latest release. The v0.7 manuscript cites the v1.0.0 archive.
+
+The earlier [v0.6 manuscript](paper/exact-five-party-recovery-v0.6.pdf), titled *Exact five-party tensor recovery by asymmetric crossing decompositions*, has the same proofs with different theorem numbers (its Theorems 6 and 7 are Theorems 7 and 8 here).
 
 The earlier [v0.2 draft](paper/exact-five-party-recovery-v0.2.md) is kept for the record.
 
@@ -95,6 +101,8 @@ On macOS run `shasum -a 256 -c SHA256SUMS`. On Linux run `sha256sum -c SHA256SUM
 | --- | --- |
 | `exact-five-party-recovery-v0.2.md` | `d7ada4d21162c307bdcb2dfce476102a345f13644570578ba4ea6df1c420b471` |
 | `exact-five-party-recovery-v0.6.tex` | `950f0a3201e00fb3d2ee59406d385e1bf12a6aa3b56ba637671dd23acafc5ae9` |
+| `exact-five-party-recovery-v0.7.tex` | `b76668092e7fe35f5f53dd4aa9fad4f465ef91243d7dba677a3259ffb48f5001` |
+| `exact-five-party-recovery-v0.7.pdf` | `e0f302bfd4886743e9b3d5479475b275e1c33a5f4b4d7e9a2b723ccc2b4d6732` |
 | `exact-five-party-recovery-v0.6.pdf` | `928a0d6591a8e185d8711a40fae7d9b85f4f1d3ff8b7890153a9403a20f307ce` |
 | `audit_p2_recovery.py` | `2772c97303bc507fb76cc13bc05d1870f8a7450f3c1c04cf59dc2c7d79366e89` |
 | `verify_long_orbits.py` | `c5fd33d8474189099c8e6874f645250834b2a27a0a43698f6428be4e1eefa23f` |
