@@ -1,0 +1,2787 @@
+\pdfoutput=1
+% Exact five-party tensor recovery by asymmetric crossing decompositions
+% Version 0.6 (prepared for Physical Review A), 17 December 2026. UTF-8, self-contained, no BibTeX step.
+% Compile with Tectonic, or run pdfLaTeX twice (again if requested).
+% The verification commands and digests in Appendix C are typeset verbatim.
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=26mm,right=26mm,top=27mm,bottom=26mm,headheight=15pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs,array,tabularx}
+\usepackage{xcolor,fancyhdr,needspace}
+\usepackage{fancyvrb}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+
+\definecolor{Ink}{HTML}{172F46}
+\definecolor{Link}{HTML}{145666}
+\definecolor{Rule}{HTML}{98AAB5}
+\hypersetup{
+  pdftitle={Exact five-party tensor recovery by asymmetric crossing decompositions},
+  pdfsubject={Exact tensor restriction and recovery, research manuscript v0.6},
+  colorlinks=true, linkcolor=Link, citecolor=Link, urlcolor=Link,
+  bookmarksopen=true, bookmarksopenlevel=1, pdfdisplaydoctitle=true
+}
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\aboverulesep}{.50ex}
+\setlength{\belowrulesep}{.65ex}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\predisplaypenalty=10000
+\postdisplaypenalty=200
+\frenchspacing
+
+% Section numbers, theorem numbers and equation numbers use separate counters.
+\newtheoremstyle{result}{.85\baselineskip}{.6\baselineskip}
+  {\itshape}{}{\bfseries\color{Ink}}{.}{.45em}{}
+\newtheoremstyle{exposition}{.85\baselineskip}{.6\baselineskip}
+  {\normalfont}{}{\bfseries\color{Ink}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{exposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{example}{Example}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\shorttitle}{Five-party tensor recovery}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Ink}\scshape\shorttitle}
+\fancyhead[R]{\small\color{Ink}\itshape\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\papersection}[2]{%
+  \Needspace{6\baselineskip}%
+  \section{#2}\markboth{#1}{}}
+\newcommand{\papersubsection}[1]{%
+  \Needspace{5\baselineskip}\subsection{#1}}
+\newcommand{\tablehead}[1]{\textbf{\color{Ink}#1}}
+\newcommand{\tableformat}{%
+  \small\setlength{\tabcolsep}{6pt}%
+  \renewcommand{\arraystretch}{1.16}}
+\newenvironment{compacttable}{%
+  \par\medskip\noindent\begin{minipage}{\linewidth}\centering\tableformat
+}{\end{minipage}\par\medskip}
+\newenvironment{codeblock}{%
+  \VerbatimEnvironment
+  \par\smallskip\noindent\begin{minipage}{\linewidth}
+  \begin{Verbatim}[fontsize=\footnotesize]%
+}{\end{Verbatim}
+  \end{minipage}\par\smallskip}
+
+\title{Exact five-party tensor recovery\\by asymmetric crossing decompositions}
+\author{Masamichi Iizumi\\[2pt]
+  {\normalsize Miosync, Inc.\quad
+  \href{mailto:m.iizumi@miosync.email}{\nolinkurl{m.iizumi@miosync.email}}}}
+\date{17 December 2026}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}
+  \noindent{\small\scshape\color{Ink}Research manuscript\enspace\textperiodcentered\enspace Version 0.6}%
+  \hfill{\small\@date}\par
+  \vspace{2pt}\noindent{\color{Rule}\rule{\linewidth}{.5pt}}\par
+  \vspace{1.25em}
+  \begin{center}
+    {\fontsize{22}{26}\selectfont\bfseries\color{Ink}\@title\par}%
+    \ifx\@author\@empty\else\vspace{.65em}{\large\@author\par}\fi
+  \end{center}
+  \vspace{.4em}}
+\makeatother
+
+\begin{document}
+\maketitle
+\pdfbookmark[1]{Abstract}{abstract}
+\begin{abstract}
+Consider five parties in a star network. A central party C shares a maximally entangled pair
+with each of four outer parties A, B, D and E, and two disjoint \(m\)-subsets of an
+\(n\)-element ground set are recorded at A and D and at B and E, respectively. We ask what it
+costs to deliver both subset labels to C while rewiring the four entangled pairs into two
+direct pairs, AE and BD. Only local operations that succeed with nonzero probability (SLOCC)
+are allowed, that is, exact restriction by local linear maps over \(\mathbb C\). The cost is
+the least local dimension \(k\) of an additional five-party GHZ state that makes the conversion
+possible, equivalently the number of direct-sum copies of the input. We study the exponential
+rate of \(k\) as \(n\) grows with a fixed fraction \(t\) of unused positions, and its
+coefficient \(\gamma\) on the scale \(t\log_2(1/t)\) as \(t\) tends to zero. For a restricted
+class of schemes, which caps both the number of matching output labels per summand and the rank
+of the wire matrix at each label, we prove that this coefficient equals \(2/3\). For
+unrestricted local maps we give constructions with coefficient below \(0.660081544368\), and a
+symmetric-power refinement gives \(\gamma<0.658352970701\). The key ingredient is a crossing
+decomposition whose local factors have unequal ranks, one on the pair AB and two on DE, so that
+incorrect wire contributions in individual branches cancel only in the sum. All identities are
+exact at finite size, and the numerical bounds refer to successive limits.
+\end{abstract}
+
+\papersection{The recovery problem}{The recovery problem}\label{sec:problem}
+
+Many tasks in quantum networks transform one pattern of shared entanglement into another.
+Entanglement swapping, for instance, turns two maximally entangled pairs through a relay into
+one pair between the end points. For pure states such transformations are governed by
+stochastic local operations and classical communication (SLOCC). A tensor can be converted into
+another with nonzero probability exactly when the second is obtained from the first by local
+linear maps~\cite{DVC}, which is the restriction preorder of algebraic complexity
+theory~\cite{Str88,CLSW}. Asking how much of a shared GHZ state must be added to make a
+conversion possible turns this qualitative question into a quantitative one.
+
+We study a five-party instance in a star network. A central party C holds a maximally entangled
+pair with each outer party. Two disjoint subsets of a ground set are recorded at A and D and at B
+and E, respectively. The task is to deliver both subsets to C while rewiring the four pairs into
+two direct links AE and BD. Unnormalised maximally entangled states are equality tensors, and
+the recorded subsets are basis labels, so the task is the exact restriction described next. Its
+cost depends on how the central party can combine the subset labels with the wire indices, and
+the crossing between the input links AC, BC, CD, CE and the output links AE, BD is where
+the difficulty lies.
+
+\papersubsection{Inputs, outputs and resources}\label{sec:resources}
+
+Each position is in the first set, in the second set, or unused. Fix the counts of these three
+possibilities to be \(m,m,\ell\), respectively. Thus \(n=2m+\ell\). Write \(p\sim z\) for
+disjoint \(m\)-subsets of \([n]=\{1,\ldots,n\}\). We use
+\begin{equation*}
+ N=\binom nm,\qquad d=\binom{n-m}{m}=\binom{m+\ell}{\ell},
+ \qquad L=2^{n+1}.
+\end{equation*}
+There are \(Nd=\binom n\ell\binom{2m}m\) ordered pairs. All logarithms are binary. All tensors
+are unnormalised over \(\mathbb C\).
+
+The first label initially appears at A and D and the second at B and E. C initially has four
+independent equality wires, one to each other party. Our task is to give C both labels while
+retaining the first at A and the second at B and producing independent equalities on AE and BD.
+In particular the endpoints change from AC, BC, CD, CE to AE, BD. We fix the same width \(L\)
+for each input and output wire to compare schemes at a common capacity. This choice provides
+space for the half-word labels in Section~\ref{sec:asymmetric}. We make no minimality claim for
+the width.
+
+With all wire indices ranging over \([L]\), define
+\begin{equation}\label{eq:tensors}
+\begin{aligned}
+ U&=\sum_{p\sim z}\sum_{u,v,f,e}
+ |p,u\rangle_A|z,v\rangle_B|u,v,f,e\rangle_C|p,f\rangle_D|z,e\rangle_E,\\
+ V&=\sum_{x\sim y}\sum_{i,j}
+ |x,i\rangle_A|y,j\rangle_B|x,y\rangle_C|j\rangle_D|i\rangle_E .
+\end{aligned}
+\end{equation}
+We call \((x,y)\) a flag. The word ``recovery'' refers to generating the tensor \(V\) exactly.
+The summation allows an individual input pair to contribute to different output pairs.
+
+For a decomposition \(\mathcal D\) of length \(b(\mathcal D)\) we require
+\begin{equation}\label{eq:decomposition}
+ V=\sum_{\beta=1}^{b(\mathcal D)}
+ (A_\beta\otimes B_\beta\otimes C_\beta\otimes D_\beta\otimes E_\beta)U .
+\end{equation}
+A summand is called a branch. The five linear maps in a branch are fixed in advance and act
+only on their respective input factors. A branch can contain incorrect terms which cancel in
+the sum. We charge for the number of branches. Matrix description length and coefficient size
+are unrestricted.
+
+Let \(k(n,m)=\min_{\mathcal D} b(\mathcal D)\). Write \(S\preceq T\) if \(S\) is obtained from
+\(T\) by local linear maps~\cite{CLSW}. Restricting a map to each direct summand, or
+concatenating the maps at each site, proves the equivalence of~\eqref{eq:decomposition} to
+\(V\preceq U^{\oplus b(\mathcal D)}\). With the five-party diagonal tensor
+\(\Delta_q^{(5)}=\sum_{a=1}^q |a\rangle^{\otimes5}\), we have
+\begin{equation*}
+ U^{\oplus q}\cong U\otimes\Delta_q^{(5)} .
+\end{equation*}
+Indeed, at each site one identifies the \(a\)-th summand with the original space carrying label
+\(a\). This identity is a local change of coordinates. Thus \(k(n,m)\) is the smallest local
+dimension of an additional shared GHZ tensor permitting the restriction. That resource can be
+consumed. The model imposes no communication during the maps and no quantitative
+success-probability requirement.
+
+Strassen introduced the asymptotic spectrum of tensors in the study of matrix
+multiplication~\cite{Str86,Str88}. The connection to our finite problem follows directly from
+the defining properties of a spectral point~\cite{CVZ}. Every such point \(F\) on five-party
+tensors is monotone under restriction and additive on direct sums. Applying these properties to
+\(V\preceq U^{\oplus k(n,m)}\) gives
+\begin{equation*}
+ F(V)\le k(n,m)F(U).
+\end{equation*}
+This is a lower-bound principle for the exact problem. We do not assume equality after
+optimising over \(F\). In particular, increasing \(n\) changes the prescribed composition and
+the wire width.
+
+\papersubsection{Rates and main results}\label{sec:rates}
+
+For \(0<t<1\), define
+\begin{equation}\label{eq:rates}
+ \Gamma(t)=\limsup_{\substack{n\to\infty\\ \ell/n\to t}}
+       \frac{\log k(n,m)}n,\qquad
+ \gamma=\limsup_{t\downarrow0}\frac{\Gamma(t)}{t\log(1/t)} .
+\end{equation}
+The inner upper limit is over all integer instances \(n=2m+\ell\) approaching the indicated
+density. Equivalently take the supremum of the upper limits over such sequences. Throughout the
+paper statements on the scale of powers of \(d\) use this order of limits. Indeed
+\(\log d=\ell\log(n/\ell)+O(\ell)\) uniformly at small positive densities by the elementary
+binomial bounds.
+
+\Needspace{5\baselineskip}
+\begin{theorem}[asymmetric crossing]\label{thm:asymmetric}
+Put \(h=8192\), \(M=h(h+1)/2\). For the unique positive root \(\alpha_1\) of
+\begin{equation}\label{eq:asymmetric-root}
+ M2^{-38\alpha_1}+h2^{-26\alpha_1}=1,
+\end{equation}
+we have
+\begin{equation*}
+ \gamma\le\alpha_1<0.660081544368<\frac23 .
+\end{equation*}
+\end{theorem}
+
+We use \(H_2(v)=-v\log v-(1-v)\log(1-v)\), with \(0\log 0=0\). The base of the natural
+logarithm is denoted by \(e\) in numerical estimates.
+
+\lead{Where the saving comes from}
+At a fixed output flag, two independent choices of input words can carry
+two indices of size \(K\). A matching colour at the two ends allows the
+central site to keep both sums inside one branch. Finding sufficiently
+many matching flags costs a factor of order \(K\) on the exponential
+scale. The digit identity below uses this asymmetry. Its two types have
+different costs, so the number of digits expanded also depends on the
+path. The proof first realises each path separately and only then adds
+the branch counts.
+
+\lead{Guide to the proofs}
+Sections~\ref{sec:asymmetric} and~\ref{sec:powers} prove
+Theorems~\ref{thm:asymmetric} and~\ref{thm:powers} independently
+of Appendices~\ref{sec:comparison} and~\ref{sec:density}.
+Section~\ref{sec:benchmark} and Appendix~\ref{sec:comparison}
+prove the restricted benchmark (Theorem~\ref{thm:restricted}).
+Proposition~\ref{prop:ratio} gives a separate rank test.
+The fixed-density comparison (Theorem~\ref{thm:comparison})
+uses both appendices. Appendix~\ref{sec:checks} certifies the
+numerical estimates.
+
+\papersubsection{Contributions and assumptions}\label{sec:contributions}
+
+\lead{Assumptions}
+All results concern the exact model of Section~\ref{sec:resources}: unnormalised tensors over
+\(\mathbb C\), arbitrary local linear maps in each branch, no communication between the maps, a
+common wire width \(L=2^{n+1}\), and cost equal to the number of branches. Rates use the
+successive limits in~\eqref{eq:rates}, first in \(n\) at fixed density \(t\) and then
+\(t\downarrow0\).
+
+\lead{Results}
+\begin{enumerate}
+\item An upper bound \(\gamma<0.660081544368\) for unrestricted local maps
+(Theorem~\ref{thm:asymmetric}). It rests on a digit decomposition whose local factors have
+ranks one at AB and two at DE, and on a construction realising every term with local access to
+the subset labels.
+\item The value \(2/3\) of the coefficient for a restricted class \(\mathcal B\) of
+decompositions, with matching lower and upper bounds (Theorem~\ref{thm:restricted}).
+\item A necessary rank ratio for improving \(2/3\) within a second class with explicit index
+spaces (Proposition~\ref{prop:ratio}), and an explanation of how the construction of
+Theorem~\ref{thm:asymmetric} meets it.
+\item A symmetric-power generalisation giving \(\gamma<0.658352970701\)
+(Theorem~\ref{thm:powers}), and an explicit comparison of rate estimates at every fixed density
+\(t\le2^{-16}\) (Theorem~\ref{thm:comparison}).
+\end{enumerate}
+
+\lead{What we do not claim}
+We give no lower bound on \(\gamma\) for unrestricted maps, no optimality of the chosen digit
+widths, and no comparison of optimal branch counts at finite size.
+
+\papersection{Related work}{Related work}\label{sec:related}
+
+We cite the preprints~\cite{ABF,Bul,Diao,OAI,Peng,Pok,Zho} for comparison and attribution. All
+proofs are independent of the results reported in these preprints.
+
+\lead{Exact sums and tensor resources}
+Restriction, degeneration and asymptotic restriction give different transformation
+questions~\cite{CLSW}. Here the representation is an exact sum at each size.
+Diao~\cite[Theorem F.1]{Diao} reports an exact sum complexity with the original five parties
+maintained throughout. For a stabilizer target \(\Gamma_N^{\otimes m}\) the minimum number of
+summands from path resources \(Y_{m,p}\) is \(N^m\), with the parameter \(p\) allowed to vary
+between summands. In~\eqref{eq:decomposition} every summand uses the same disjoint-set tensor
+\(U\), and the target specifies a joint label at C and two equality wires. This places our
+problem within the study of exact sums while imposing a different input and output constraint.
+
+\lead{Symmetric matrix--vector multiplication}
+The bilinear formulation is classical~\cite[Chapter 14]{BCS}. Ye and Lim~\cite[Theorem 10]{YL}
+prove that a symmetric \(h\times h\) matrix--vector product has bilinear complexity
+\(h(h+1)/2\). Their proof uses Hankel matrices. For our purposes the individual factors matter.
+We use the symmetry-preserving algorithm of Solomonik and Demmel~\cite{SD21}.
+Section~\ref{sec:digit} starts from the pairwise sums in their
+report~\cite[\S{}2.1, (2.2)]{SD15} and combines the diagonal contributions as
+in~\cite[slide 11]{Sol}. Section~\ref{sec:powers} also derives the factors in~\eqref{eq:digit}
+from quadratic interpolation on a simplex~\cite[Lemma 3.1]{CCHW}.
+
+\lead{Crossings}
+The two crossing cuts are central to the shifted crossing and common exponent results
+of~\cite[Theorem 4.1 and Corollary 6.2]{OAI}. Peng~\cite[Corollary 2]{Peng} studies restricted
+partition rank. Bulgaru~\cite[Theorem 1.1]{Bul} studies the sum of geometric means of two
+flattening ranks.
+
+Zhou~\cite[Lemma 6.6]{Zho} controls the product of two factorisation lengths for each
+individual crossing piece, whereas Pokutta~\cite[Theorems 1 and 2]{Pok} controls the number of
+rank indices per cut and their fusion across wires. Our construction additionally specifies
+which indices each site can read and counts the direct-sum copies needed to generate the labels
+and both equalities together. The example in Section~\ref{sec:local-form} shows why the two
+flattening ranks alone do not specify the cost of one local term in our construction. It leaves
+open the possibility of reorganising other crossing decompositions for this task.
+
+\lead{Other ingredients}
+The incidence inverse in Appendix~\ref{sec:comparison} is a special case
+of~\cite[Theorem 2.3]{ABF}. Its two successive interpolations use central coefficient
+extraction as in~\cite[Theorem 1]{Dut}, with the second node set conditional on the first
+choice. The matching masks use a complex minrank constraint of the kind discussed
+in~\cite{GRW}. Our contribution is the combination of local access rules, an explicit
+implementation on disjoint subsets, and the cost calculation that gives the two stopping
+weights in~\eqref{eq:asymmetric-root}.
+
+\clearpage
+\papersection{Asymmetric crossing}{Proof of Theorem~\ref{thm:asymmetric}}\label{sec:asymmetric}
+
+Write \(\Delta^{PQ}_I=\sum_{j\in I}|j\rangle_P|j\rangle_Q\) for an
+equality on the index set \(I\). For \(I=[H]\) we use the subscript \(H\).
+Whenever products of tensors have repeated site names, their factors are
+regrouped at each site in the displayed order. In particular the four
+outer sites in a fixed flag of \(V\) carry
+\(T_L=\Delta^{AE}_L\otimes\Delta^{BD}_L\). We first decompose a
+single digit of this tensor. The main issue will be to realise the
+individual terms using only the input data in~\eqref{eq:tensors}.
+
+\papersubsection{A digit with unequal factor ranks}\label{sec:digit}
+
+In the order A, B, D, E, let \(T_{abde}=\delta_{ae}\delta_{bd}\) and
+\(S_{abde}=\delta_{ad}\delta_{be}\), with digit width \(h\). Let \(e_i\) denote the coordinate
+vectors and \(\mathbf 1\) the vector of ones. Use the triples
+\begin{equation*}
+ (v,p,q)=(e_i+e_j,e_i,e_j)\quad(i<j),\qquad
+ (e_i,e_i,2e_i-\mathbf1)\quad(1\le i\le h).
+\end{equation*}
+Then
+\begin{equation}\label{eq:digit}
+ T=\sum_{(v,p,q)}(v\otimes v)_{AB}\otimes
+       (p\otimes q+q\otimes p)_{DE}-S .
+\end{equation}
+To see the origin of the factors, let \(Z\) be symmetric and \(w\) a column vector. In the
+symmetric matrix--vector algorithm~\cite[(2.2)]{SD15} the \(i\)-th output is
+\begin{equation*}
+ (Zw)_i=\sum_j Z_{ij}(w_i+w_j)-w_i\sum_j Z_{ij}.
+\end{equation*}
+Combining the \(j=i\) term with the row-sum correction gives \((2Z_{ii}-\sum_j Z_{ij})w_i\).
+Each remaining unordered pair contributes \(Z_{ij}(w_i+w_j)(e_i+e_j)\) to the output
+vector~\cite[slide 11]{Sol}. Thus the matrices \(vv^\top\) in the displayed list reconstruct
+\(Z\) with coefficients \(Z_{ij}\) for \(i<j\) and \(2Z_{ii}-\sum_j Z_{ij}\) for \(i=j\).
+Substitute \(Z=e_de_e^\top+e_ee_d^\top\). Its \(ab\)-entry is \((T+S)_{abde}\), and the
+coefficient of each \(vv^\top\) is \(p_dq_e+q_dp_e\). Moving \(S\) to the other side
+proves~\eqref{eq:digit}.
+
+Call the \(M\) displayed summands of the sum type X and the single correction \(-S\) type Y. In
+X the AB matrix has rank one and the DE matrix has rank two. For the diagonal correction
+triples its principal minor on \(i\) and any \(j\ne i\) has determinant \(-1\). In Y there are
+independent equalities of size \(h\) on AD and BE. The sign can be applied at C.
+
+\papersubsection{Local form and what the cuts omit}\label{sec:local-form}
+
+\Needspace{5\baselineskip}
+\begin{definition}[local form of a digit term]\label{def:local}
+Fix an integer \(H\ge2\) and the coordinate bases at the four ends.
+An exact digit expansion is an identity
+\[
+ T_H=\sum_{i\in\mathcal I}\sum_{\xi=1}^{M_i}D_{i,\xi}
+\]
+for a finite set of types \(\mathcal I\). For each fixed type \(i\) and
+choice \(\xi\), the term must have the following form with positive
+integers \(K_i,R_i\). We suppress \(i,\xi\) on the right.
+\begin{equation}\label{eq:local}
+ D_{i,\xi}=\sum_{l=1}^{K_i}\sum_{r'=1}^{K_i}\sum_{s=1}^{R_i}
+ c_s\,a_l\otimes b_{r'}\otimes d_{l,s}\otimes e_{r',s},
+ \qquad K_iR_i\le H.
+\end{equation}
+The vectors live at A, B, D, E in that order. The two independent indices \(l,r'\) are called
+histories. The switch \(s\) is common to D and E. All vectors and \(c_s\) may depend on the
+fixed term. C will know the term and \(s\). In particular~\eqref{eq:local} never requires C to
+evaluate an arbitrary coefficient coupling the two histories. In~\eqref{eq:digit} the triples
+\((M_i,K_i,R_i)\) are \((M,1,2)\) and \((1,h,1)\).
+\end{definition}
+
+For an X term, take \(a_1=b_1=v\), let the two ordered pairs on DE be
+\((p,q)\) and \((q,p)\), and take both scalars to be one. For Y put
+\(a_l=d_{l,1}=e_l\) and \(b_{r'}=e_{r',1}=e_{r'}\), with \(c_1=-1\).
+In particular the choice of a Y term is unique even though its expansion
+contains \(h^2\) pairs of indices.
+
+\Needspace{5\baselineskip}
+\begin{example}[equal cut ranks, different local requirements]
+Put \(e=e_1\) and consider
+\begin{equation*}
+ P_1=(ee^\top)_{AB}\otimes I_{DE},\qquad
+ P_2=I_{AB}\otimes(ee^\top)_{DE}.
+\end{equation*}
+The following are ranks of the indicated flattenings for width \(H>1\).
+
+\begin{compacttable}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\tablehead{Piece} & \tablehead{AB versus DE} & \tablehead{AD versus BE} & \tablehead{A alone} & \tablehead{B alone} \\
+\midrule
+\(P_1\) & 1 & \(H\) & 1 & 1 \\
+\(P_2\) & 1 & \(H\) & \(H\) & \(H\) \\
+\bottomrule
+\end{tabular}
+\end{compacttable}
+
+In a single term~\eqref{eq:local} the A and B ranks are each at most \(K_i\). The AD versus BE
+rank is at most \(R_i\) because at fixed switch the two history sums separate. For \(P_1\) take
+\(K_i=1,R_i=H\), using the same coordinate vector on D and E for each switch. A single
+representation of \(P_2\) would require \(K_i\ge H\) and \(R_i\ge H\), incompatible with the
+product budget. This is a distinction for one term. It gives no lower bound on the cost of all
+possible decompositions of \(P_2\).
+\end{example}
+
+
+\papersubsection{The stopping tree}\label{sec:tree}
+
+For a path of \(D\) term choices, with successive types \(i_1,\ldots,i_D\), put
+\begin{equation*}
+ \lambda=D\log H,\quad \theta=\sum_{j=1}^D\log K_{i_j},\quad
+ \sigma=\sum_{j=1}^D\log R_{i_j},\quad W=3\lambda-\theta-\sigma.
+\end{equation*}
+These are totals in bits. The Cartesian products of histories and switches in~\eqref{eq:local}
+have sizes \(K=2^\theta\) on each side and \(R=2^\sigma\) for the common switch. The scalar is
+the product of the digit scalars. Each step adds
+\begin{equation}\label{eq:weight}
+ w_i=\log\frac{H^3}{K_iR_i},\qquad 2\log H\le w_i\le3\log H.
+\end{equation}
+The allocation below explains \(W\). A leaf is a formal term of the expansion. It will
+generally take several branches of~\eqref{eq:decomposition} to realise a leaf.
+
+Write \(B_n=\log(n/\ell)\), \(b=\lfloor B_n\rfloor\), \(j=b-8\) and take \(b\ge24\). Stop at
+the first \(W\ge j(\ell-16)-3\log H\). At each sufficiently large size at fixed small density,
+the threshold is positive and
+\begin{equation*}
+ 2\lambda\le W\le j(\ell-16).
+\end{equation*}
+Indeed each increment is at least \(2\log H\), while the last
+increment is at most \(3\log H\). Thus the tree is finite and
+\(D_{\max}\log H\le j(\ell-16)/2\). As \(j\le B_n\) and
+\(x\log(1/x)\le(\log e)/e\) for \(0<x\le1\), this is at most
+\(n+1=\log L\). Hence \(H^{D_{\max}}\le L\). Use the virtual width
+\begin{equation*}
+ L'=H^{D_{\max}}\lceil L/H^{D_{\max}}\rceil\le 2L .
+\end{equation*}
+The input width stays \(L\). On the output side write each index
+as \(D_{\max}\) base-\(H\) digits followed by one residual index
+in \([L'/H^{D_{\max}}]\). Use the same bijection at all four sites.
+For a path \(\pi=((i_1,\xi_1),\ldots,(i_D,\xi_D))\), put
+\[
+ P_\pi=\bigotimes_{a=1}^D D_{i_a,\xi_a},\qquad
+ B_\pi=L'/H^D,\qquad Y_\pi=P_\pi\otimes T_{B_\pi}.
+\]
+The empty prefix has value one. At an internal vertex \(B_\pi\) is
+divisible by \(H\), and comparison of the first remaining digit on
+each equality gives \(T_{B_\pi}=T_H\otimes T_{B_\pi/H}\). Consequently
+\[
+ Y_\pi=\sum_{i\in\mathcal I}\sum_{\xi=1}^{M_i}
+ P_\pi\otimes D_{i,\xi}\otimes T_{B_\pi/H}
+ =\sum_{\pi'\ {\rm child\ of}\ \pi}Y_{\pi'}.
+\]
+Induction from the leaves gives \(T_{L'}=\sum_{\pi\ {\rm leaf}}Y_\pi\).
+The suffixes of different lengths are interpreted in the same output
+space by the fixed bijection above. Projecting each endpoint onto its
+first \(L\) coordinates sends \(T_{L'}\) to \(T_L\). Projection commutes
+with the sum even when it cuts through a digit block.
+
+We will construct the flag sum of each \(Y_\pi\) before this final
+projection. Use \(l,r',s\) for the three product indices along \(\pi\).
+For example \(a_l\) now denotes the tensor product of the per-digit
+vectors and \(c_s\) the product of per-digit scalars. Distributing the
+tensor products over the sums gives
+\[
+ P_\pi=\sum_{l,r'=1}^{K}\sum_{s=1}^{R}
+ c_s\,a_l\otimes b_{r'}\otimes d_{l,s}\otimes e_{r',s}.
+\]
+The pair \(l,r'\) can vary independently even at a fixed value of \(s\).
+
+\Needspace{5\baselineskip}
+\begin{lemma}[cost of one leaf]\label{lem:leaf}
+For a fixed digit expansion satisfying Definition~\ref{def:local}, all flags, the given digit
+term sequence, and the two remaining suffix equalities of a leaf can be realised using at most
+\begin{equation}\label{eq:leaf}
+ 2^{\theta+O(\ell+b+\sqrt n+\log n)}
+\end{equation}
+branches. The constants are uniform over the leaves and sufficiently small positive densities.
+They may depend on the fixed digit expansion.
+\end{lemma}
+
+\papersubsection{Constructing the word labels}\label{sec:words}
+
+\begin{proof}[Proof of Lemma~\ref{lem:leaf}]
+Use the integers
+\begin{equation*}
+ g_0=\lfloor n/8\rfloor,\quad
+ \zeta=\left\lceil\frac{\theta+2}{2j}\right\rceil,\quad
+ r=\lceil\lambda/j\rceil+4,\quad f_0=r-2\zeta,\quad q=g_0-\zeta .
+\end{equation*}
+Since \(\theta\le\lambda\) and \(j\ge16\), \(2\zeta\le\lambda/j+2/j+2\le r\). Also
+\(2r\le 2\lambda/j+10\le\ell-6\).
+In particular \(f_0\ge0\). At sufficiently small density \(q\ge0\)
+because \(\zeta\le\ell/4\) and \(g_0\ge n/9\) for large \(n\).
+
+Reserve two ordered pools of \(2g_0\) positions each and two disjoint fixed sets of size
+\(f_0\), one for each output. The exterior has
+\(n_0=n-4g_0-2f_0=2m_0+\ell\) positions. Each input word must use \(q\) points per pool, none
+of the fixed positions, and \(m_0+r\) exterior points. The sum is \(m\). Each output word uses
+\(g_0\) per pool, its fixed set and \(m_0\) exterior points. We call one such layout with its
+local tables a cell. A common permutation of positions changes the layout at all sites.
+Explicitly \(m_0=m-2g_0-f_0\) and
+\[
+ 2q+(m_0+r)=2g_0-2\zeta+m_0+r=m,\qquad
+ 2g_0+f_0+m_0=m.
+\]
+The inputs leave \(2\zeta\) unused places in each pool, \(2f_0\) on the
+fixed sets and \(\ell-2r\) outside. The outputs leave all \(\ell\)
+unused places outside. In particular \(n_0\ge n/2-\ell\), so
+\(m_0\ge0\) at the densities considered here.
+
+Write \(p=(p_1,p_2,p_0)\), \(z=(z_1,z_2,z_0)\) for the two pool restrictions and the exterior. Set
+\begin{equation*}
+ P_0=\binom{2g_0}q,\qquad Q=\binom{g_0+\zeta}{2\zeta}.
+\end{equation*}
+A neighbour is a \(q\)-set chosen from the \(2g_0-q\) positions
+outside a given word, which gives the displayed \(Q\). We also need a
+map \(F\) sending a \(q\)-set to a distinct containing \(g_0\)-set.
+In the bipartite inclusion graph, write \(d_L,d_R\) for the two
+constant degrees. Counting all edges gives
+\(P_0 d_L=\binom{2g_0}{g_0}d_R\), hence \(d_L\ge d_R\). For any
+family \(U_0\) of \(q\)-sets, its neighbourhood has size at least
+\(|U_0|d_L/d_R\ge |U_0|\). Hall's theorem~\cite{Hall} gives \(F\).
+Identify the two pools in a fixed order. The anchors \(a=z_1,c=p_2\)
+determine A's pool outputs
+\begin{equation*}
+ (\overline{F(a)},F(c))
+\end{equation*}
+and B's complementary outputs. Either pair of outputs determines both anchors.
+
+Choose one colouring of the common pool alphabet with \(2Q\) colours,
+initially independently and uniformly for each word. In an incidence
+\((a,p_1)\) with \(p_1\sim a\), say that \(p_1\) is private to \(a\)
+if none of its other \(Q-1\) neighbours has the colour of \(a\).
+The probability of privacy is at least
+\(1-(Q-1)/(2Q)\ge1/2\) by the union bound. Fix a colouring with at
+least \(P_0Q/2\) private incidences. If \(g'\) anchors have at least
+\(Q/4\) private neighbours, then
+\[
+ P_0Q/2\le g' Q+(P_0-g')Q/4,\qquad g'\ge P_0/3.
+\]
+Call these anchors good. The elementary bound
+\(\binom vk\ge(v/k)^k\) follows by comparing the factors
+\((v-i)/(k-i)\) with \(v/k\). As \(2\zeta\le\ell/2\),
+\(g_0/(2\zeta)\ge 2n/(9\ell)\ge 2^j\). The definition of \(\zeta\)
+gives \(2\zeta j\ge\theta+2\), so
+\begin{equation*}
+ Q\ge(g_0/(2\zeta))^{2\zeta}\ge 2^{2\zeta j}\ge4K.
+\end{equation*}
+Select and number \(K\) private neighbours at each good anchor.
+Write \(N(a,l)\) for the selected word at index \(l\). Given its
+colour argument \(\chi(a)\) and the word \(N(a,l)\), a lookup
+returns the unique pair \((a,l)\). If the input is absent, the lookup
+fails. Let \(g_c\) be the number of good anchors of colour \(c\).
+The number of ordered same-colour pairs is \(\sum_c g_c^2\), which by
+Cauchy--Schwarz is at least
+\begin{equation}\label{eq:anchors}
+ \frac{(P_0/3)^2}{2Q}=\frac{P_0^2}{18Q}
+\end{equation}
+since \(\sum_c g_c\ge P_0/3\). Use all these pairs. The two tables
+are read independently once the colour is fixed. We thus impose only
+one equality of colours on the ordered pair, even when both lists of
+private neighbours have length \(K\).
+
+\papersubsection{The five local maps}\label{sec:maps}
+
+A deletion index is the index, in a fixed ordering, of a choice of \(r\) elements to remove
+from a word of size \(m_0+r\). A hole \(Z\) is a subset of the exterior of size \(\ell-2r\).
+Define
+\begin{equation*}
+ D_0=\binom{m_0+r}r,\qquad W_0=\binom{n_0}{\ell-2r},
+ \qquad F_0=\left\lfloor\frac L{\max(D_0,W_0(2Q)R)}\right\rfloor .
+\end{equation*}
+Use the following fields within the four input indices. Positions are numbered from zero to
+\(F_0-1\).
+
+\begin{compacttable}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\tablehead{Wire} & \tablehead{Fields besides the position} & \tablehead{Number of field choices} \\
+\midrule
+AC, BC separately & deletion index & \(D_0\) \\
+CD, CE separately & hole, colour, common switch & \(W_0(2Q)R\) \\
+\bottomrule
+\end{tabular}
+\end{compacttable}
+
+For example, represent \(u\) by a deletion number and a position
+\(t_A\). Write the other three positions as \(t_B,t_D,t_E\). The
+field tuple and position are encoded by a fixed injection into \([L]\).
+Such an injection exists because the product of the corresponding
+field count and \(F_0\) is at most \(L\). The fields on CD and CE are
+two independent inputs. Their agreement will be checked at C.
+
+All unused coordinates, invalid types, failed table lookups and failed tests map to zero.
+Tables and the ordering of the output intervals are fixed before applying the maps. A tag is a
+fixed injective encoding of a half-word and an anchor. The first tag contains the first half of
+\(p_0\) and \(a\). The second contains the second half of \(z_0\) and \(c\). Either half has
+length at most \(\lceil n_0/2\rceil\), so independent of the flag both tag alphabets have size
+at most \(2^{n/2+1}\). Indeed each anchor can be written in \(2g_0\)
+bits and \(\lceil n_0/2\rceil+2g_0\le n/2-f_0+1\). The first and
+second halves are a fixed partition of the exterior positions, used by
+both words. Encode tags by consecutive integers starting at zero.
+
+For each of AE and BD choose a suffix interval of length at most \(|\mathcal S|\), where
+\(\mathcal S\subseteq\{0,\ldots,\lfloor F_0/2\rfloor-1\}\) has no nonconstant three-term
+arithmetic progression. Section~\ref{sec:leaf-count} bounds its size and shows
+\(2^{n/2+1}<F_0/2\). Index the interval with a subset of \(\mathcal S\) common to its two
+endpoints. Use the same reflection constant \(s_{\max}=\max\mathcal S\) also for short
+intervals. At tag \(\tau\), the first endpoint accepts position \(\tau+s_1\) and the other
+accepts \(\tau+s_{\max}-s_2\), with \(s_1,s_2\) in their interval's subset. Each endpoint
+outputs the corresponding suffix index. Thus all positions fit.
+
+Fix a leaf \(\pi\), a cell and a pair of nonempty suffix intervals
+\(I,J\subseteq[B_\pi]\). Denote by \(\mathcal F_\beta\) the flags
+assigned to this cell by the cover in Section~\ref{sec:leaf-count}.
+This set is fixed before the maps act. For each interval fix a
+bijection from its indices to the selected subset of \(\mathcal S\).
+At a first endpoint subtract its tag from the position and invert the
+bijection. At the reflected endpoint subtract the position from the
+tag plus \(s_{\max}\) and do the same. A failed inversion gives zero.
+Each test and each output below depends only on the indicated basis
+input and on this fixed branch data. Extend the maps by linearity.
+
+
+The following table specifies the data read by each map on a basis input. A guessed anchor is
+used locally wherever the actual one has not yet been identified. The four digit vectors refer
+to the tensor products of~\eqref{eq:local} over the path.
+
+\begin{compacttable}
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}lc>{\raggedright\arraybackslash}X@{}}
+\toprule
+\tablehead{Map} & \tablehead{Input} & \tablehead{Action} \\
+\midrule
+\textbf{A} & \(p,u\) & Look up \((\hat a,l)\) from \(p_1\) and the colour of \(c=p_2\). Form
+the pool outputs using \((\hat a,c)\), include A's fixed set and delete from \(p_0\) using
+\(u\). Use \((p_0^{(1)},\hat a)\) for the first AE position. Emit the resulting word, \(a_l\)
+and the AE suffix. \\
+\addlinespace[.55em]
+\textbf{B} & \(z,v\) & Look up \((\hat c,r')\) from \(z_2\) and the colour of \(a=z_1\). Use
+the complementary pool outputs for \((a,\hat c)\), B's fixed set and the deletion from \(z_0\).
+Use \((z_0^{(2)},\hat c)\) for the first BD position. Emit the resulting word, \(b_{r'}\) and
+the BD suffix. \\
+\addlinespace[.55em]
+\textbf{D} & \(p,f\) & Check the colour of \(c\) against \(f\), check \(p_0\cap Z=\varnothing\)
+and obtain \(l\) as at A. Predict \(z_0\) by complementing \(p_0\) outside \(Z\). Use the
+predicted second half and \(c\) for the reflected BD position. Emit \(d_{l,s}\) and the BD
+suffix. \\
+\addlinespace[.55em]
+\textbf{E} & \(z,e\) & Check the colour of \(a\) against \(e\), check \(z_0\cap Z=\varnothing\)
+and obtain \(r'\) as at B. Predict \(p_0\) by complementing \(z_0\) outside \(Z\). Use the
+predicted first half and \(a\) for the reflected AE position. Emit \(e_{r',s}\) and the AE
+suffix. \\
+\addlinespace[.55em]
+\textbf{C} & \(u,v,f,e\) & Check agreement of holes, colours and switches. Decode both tags
+from positions, reconstruct the exterior inputs, apply the deletion indices and check the
+completion and cell assignment below. Emit the flag with coefficient \(c_s\). \\
+\bottomrule
+\end{tabularx}
+\end{compacttable}
+
+\lead{Composition, step 1. The two lookups}
+Expand \(U\) in its given basis. Call an input tuple
+\((p,z,u,v,f,e)\) accepted if it passes all five sets of tests.
+For such a tuple the two copies of the colour at C agree. The D and E
+checks identify them with \(\chi(c)\) and \(\chi(a)\), respectively.
+A's successful lookup makes \(p_1\) private to \(\hat a\). Since
+\(p_1\sim a\) and \(\chi(a)=\chi(\hat a)\), we have \(\hat a=a\).
+The same argument gives \(\hat c=c\). In particular, A and D use the
+same \(l\), and B and E the same \(r'\). D and E use the same \(s\).
+
+\lead{Step 2. Complementation and tags}
+Write \(\mathcal E\) for the exterior. The checks at C, D and E
+give a common \(Z\). Both inputs avoid \(Z\) and they are disjoint.
+Since \(2(m_0+r)=n_0-|Z|\), they satisfy
+\[
+ z_0=\mathcal E\setminus(Z\cup p_0),\qquad
+ p_0=\mathcal E\setminus(Z\cup z_0).
+\]
+Thus D and E can make their predictions using only their respective
+input words and the hole. The tags at A and E coincide, as do those
+at B and D. No comparison of the words by the outer sites is needed.
+
+\lead{Step 3. Recovering the two suffixes}
+For the AE pair let the endpoint tests have returned elements
+\(s_1,s_2\) in the assigned subset of \(\mathcal S\). With their
+common tag \(\tau\), C computes
+\[
+ \widehat\tau=\frac{t_A+t_E-s_{\max}}2
+  =\tau+\frac{s_1-s_2}{2},\qquad
+ t_A-\widehat\tau=\frac{s_1+s_2}{2}.
+\]
+C requires an integer tag in the specified image and a difference in
+the assigned subset. Thus \(s_1,(s_1+s_2)/2,s_2\) belong to
+\(\mathcal S\), forcing \(s_1=s_2\). Conversely equality passes these
+tests and gives \(\widehat\tau=\tau\). This proves equality of the
+two suffix indices. Replacing \((t_A,t_E,I)\) by \((t_B,t_D,J)\)
+proves the BD assertion.
+
+\lead{Step 4. The map at C}
+The tags give C the two anchors, \(p_0^{(1)}\) and \(z_0^{(2)}\).
+On the first half C complements \(p_0^{(1)}\) outside \(Z\) to obtain
+\(z_0^{(1)}\). On the second half it complements \(z_0^{(2)}\)
+outside \(Z\) to obtain \(p_0^{(2)}\). It checks the sizes, hole
+avoidance and the anchor and colour conditions. The deletions in
+\(u,v\) now give the same exterior outputs as at A and B. The two
+anchors determine the two pool outputs, and the fixed sets are known.
+C checks membership of the resulting flag in \(\mathcal F_\beta\).
+
+There can be many exterior input pairs completing a flag. Here C accepts a single one. Among
+the \(\ell\) exterior positions outside both output words, assign the first \(r\) to the first
+input and the next \(r\) to the second, in the fixed exterior order. The rest form the hole.
+Appendix~\ref{sec:comparison} instead sums all completions of
+a prescribed split type.
+
+\lead{Step 5. Counting preimages and summing vectors}
+Let \(\alpha\in I\), \(\gamma'\in J\) be suffix indices and
+\(i=(x,y)\in\mathcal F_\beta\). There is a bijection
+\[
+ \{\text{accepted input tuples}\}
+ \ \longleftrightarrow\
+ \mathcal F_\beta\times I\times J\times[K]\times[K]\times[R].
+\]
+The forward map was just described. For the inverse, recover \(a,c\)
+from the pool outputs. Given \(l,r'\), set
+\[
+ (p_1,p_2)=(N(a,l),c),\qquad (z_1,z_2)=(a,N(c,r')) .
+\]
+These pool words are disjoint on each pool. The canonical completion
+of \(x_0,y_0\) determines \(p_0,z_0,Z\) and the two deletion indices.
+The common colour and the supplied switch \(s\) fix the remaining
+fields. Each suffix index fixes its own element of \(\mathcal S\),
+so the two tags determine all four positions. These choices pass the
+tests, and every choice was forced. This bijection concerns test
+outcomes, even if a particular vector in the expansion is zero.
+
+For clarity write \(|i\rangle_{\rm lab}=|x\rangle_A|y\rangle_B
+|x,y\rangle_C\), using only the label registers. Let \(V_\beta'\)
+denote the branch output before the common projection. Reindexing the
+basis sum in~\eqref{eq:tensors} by the bijection gives
+\[
+\begin{aligned}
+ V_\beta'
+ &=\sum_{i\in\mathcal F_\beta}|i\rangle_{\rm lab}\otimes
+   \left(\sum_{l,r'=1}^K\sum_{s=1}^R
+           c_s\,a_l\otimes b_{r'}\otimes d_{l,s}\otimes e_{r',s}\right)
+       \otimes\Delta_I^{AE}\otimes\Delta_J^{BD}\\
+ &=\sum_{i\in\mathcal F_\beta}|i\rangle_{\rm lab}\otimes
+       P_\pi\otimes\Delta_I^{AE}\otimes\Delta_J^{BD}.
+\end{aligned}
+\]
+All mismatched label blocks vanish. The \(K^2R\) summands in
+parentheses arise from one application of the five maps. Summing over
+interval pairs restores \(T_{B_\pi}\) on the suffixes. Summing over
+the cells restores each flag once. Finally summing over \(\pi\)
+restores the two equalities of width \(L'\) by the tree identity.
+In symbols, if \(\Pi\) is the common projection on the four wire
+registers and the identity on all label registers, then
+\[
+ \sum_\beta \Pi V'_\beta
+ =\Pi\left(\sum_{i\ {\rm flag}}|i\rangle_{\rm lab}\otimes
+                    \sum_{\pi\ {\rm leaf}}Y_\pi\right)
+ =\sum_{i\ {\rm flag}}|i\rangle_{\rm lab}\otimes T_L=V .
+\]
+The four factors of \(\Pi\) can be composed into the four outer
+maps, so this is a decomposition of the form~\eqref{eq:decomposition}.
+
+\Needspace{19\baselineskip}
+\begin{example}[one cell and one Y digit]
+We give a small instance of the routing, independent of the asymptotic
+allocation rule. Take \(H=h=2\), \(n=15,m=5,\ell=5\), with two
+four-point pools and a seven-point exterior. Number positions locally
+within each part. Set \(g_0=2,\zeta=1,q=1,r=2,f_0=0,m_0=1\).
+For Y we need \(K=2,R=1\). Set \(F(\{i\})=\{i,i+1\}\) with indices
+taken cyclically on four points. Give \(\{1\}\) a unique colour and
+use only \(a=c=\{1\}\) in this cell. The selected neighbours
+\(\{2\},\{3\}\) give histories 1 and 2 independently on each side.
+Here \(D_0=3,W_0=7,Q=3\), so \(F_0=\lfloor 2^{16}/42\rfloor=1560\).
+
+The general estimate \(Q\ge4K\) was a sufficient condition for
+finding many good anchors. In this example the two selected
+neighbours of the single anchor are private by inspection.
+For \(x_0=\{1\}, y_0=\{2\}\) the completion is
+\(p_0=\{1,3,4\},z_0=\{2,5,6\},Z=\{7\}\). Cut the exterior after
+position 4. Encode a half by setting bit \(j-1\) for its \(j\)-th
+position, with the zero-based anchor index in higher bits. The two
+tags are \(13\) and \(3\). Use intervals of length three on both wires
+and index them in order by \(\mathcal S=\{0,1,3\}\).
+Choosing elements \(1\) on AE and \(3\) on BD gives
+\[
+ (t_A,t_E)=(14,15),\qquad (t_B,t_D)=(6,3).
+\]
+C reads \((14+15-3)/2=13\) and \((6+3-3)/2=3\).
+Keeping this flag and these suffixes fixed leaves the four possible
+history pairs. Their sum on the digit is
+\(-\sum_{l,r'=1}^2 |l,r',l,r'\rangle_{ABDE}=-S\).
+The minus sign is supplied once at C. The other eight pairs of
+suffix indices give the same four-term sum on their respective
+coordinates.
+\end{example}
+
+\papersubsection{Counting the branches of a leaf}\label{sec:leaf-count}
+
+\lead{Field widths}
+For \(1\le u\le\min(v,\ell)\) and \(v\le n\), write
+\[
+ \log\binom vu\le u\log(ev/u)
+ \le ub+u(B_n-b)+u\log(e\ell/u)\le ub+3\ell.
+\]
+For the last step \(B_n-b<1\) and
+\(x\log(e/x)\le\log e\) on \([0,1]\). The bound also holds for
+\(u=0\). From the ceiling definitions,
+\[
+ 0\le rj-\lambda\le5j,\qquad
+ 2\le2\zeta j-\theta\le2+2j.
+\]
+Adding \(8r\) and \(16\zeta\) respectively and using \(2r\le\ell\)
+and \(2\zeta\le r\) gives \(rb=\lambda+O(\ell+b)\) and
+\(2\zeta b=\theta+O(\ell+b)\). Thus
+\[
+ \log D_0\le\lambda+O(\ell+b),\quad
+ \log(2Q)\le\theta+O(\ell+b),\quad
+ \log W_0\le(\ell-2r)b+3\ell.
+\]
+The field count on either CD or CE therefore has logarithm at most
+\begin{equation*}
+ (\ell-2r)b+\theta+\sigma+O(\ell+b)
+ =\lambda+\ell b-W+O(\ell+b).
+\end{equation*}
+Here \(0\le\ell b-W\le 8\ell+16j+3\log H\). The two deletions reduce the hole cost by about
+\(2\lambda\), and the digit prefix frees another \(\lambda\) bits of suffix capacity. Balancing
+those three contributions against the colour and switch costs explains~\eqref{eq:weight}. The
+maximum of the field counts controls the common position alphabet because each of the four
+wires has its own width \(L\).
+
+\lead{Positions and suffix intervals}
+The larger field count is at most \(2^{\lambda+C(\ell+b)}\)
+for a fixed constant \(C\). As \(\lambda/n\le (\ell/n)B_n/2\),
+we can choose a small density threshold so that, at each fixed
+density below it and for large \(n\), \(\lambda+C(\ell+b)<n/3\).
+Taking the floor in \(F_0\) then loses at most a factor two. This gives
+\(F_0\ge L\,2^{-\lambda-O(\ell+b)}\) and \(F_0/2>2^{n/2+1}\).
+We adapt Behrend's sphere construction~\cite[p. 331]{Beh}. Let
+\(d_0=\lfloor\sqrt{\log(F_0/2)}\rfloor\). Use \(d_0\) digits in base \(2^{d_0}\), each strictly
+less than half the base. Among equal squared Euclidean norm classes choose one of largest
+cardinality. There are at most \(1+d_0 2^{2d_0}\) classes. The integers lie in the first half
+of the position alphabet. Addition of two such digit vectors and doubling introduce no carries.
+A midpoint of two vectors of the same norm has that norm only for identical endpoints. We
+obtain \(2^{d_0(d_0-1)}\) vectors before selecting a class. Since
+\(d_0^2\le\log(F_0/2)<(d_0+1)^2\), the most numerous class satisfies
+\[
+ |\mathcal S|\ge\frac{2^{d_0(d_0-1)}}{1+d_0 2^{2d_0}}
+       \ge F_0\,2^{-O(\sqrt n)} .
+\]
+One suffix has length \(B_\pi=L'2^{-\lambda}\). Partition it into
+intervals of size \(|\mathcal S|\), except possibly the last. The
+number of pairs of intervals is bounded by
+\[
+ \left\lceil\frac{B_\pi}{|\mathcal S|}\right\rceil^2
+ \le \left(1+\frac{2L\,2^{-\lambda}}
+ {L\,2^{-\lambda-O(\ell+b+\sqrt n)}}\right)^2
+ =2^{O(\ell+b+\sqrt n)} .
+\]
+In particular the two interval partitions do not contribute a factor
+of \(2^\theta\) each.
+
+\lead{Covering flags}
+Every same-colour pair gives distinct pool outputs. Every disjoint
+pair of exterior \(m_0\)-sets admits the canonical completion because
+\(2r\le\ell\). Thus by~\eqref{eq:anchors} a cell covers at least
+\begin{equation*}
+ \Omega=\frac{P_0^2}{18Q}\binom{n_0}{\ell}\binom{2m_0}{m_0}
+\end{equation*}
+flags. To bound the ratio \(Nd/\Omega\), use \(P_0\ge 2^{2g_0-\zeta}/(2g_0+1)\). This follows
+from the central layer bound, since the successive ratios in moving \(\zeta\le\ell/4\) layers
+down are at least \(1/2\) at the densities under consideration. Also
+\begin{equation*}
+ \binom n\ell/\binom{n_0}\ell\le4^\ell,\qquad
+ \binom{2m}m/\binom{2m_0}{m_0}\le(2m_0+1)2^{4g_0+2f_0}.
+\end{equation*}
+For the first bound use \(n_0-\ell+1\ge n/4\), and for the second use \(2m-2m_0=4g_0+2f_0\).
+Consequently
+\[
+ \frac{Nd}{\Omega}
+ \le 18Q(2g_0+1)^2(2m_0+1)\,4^\ell 2^{2\zeta+2f_0}
+ \le 2^{\theta+O(\ell+b+\log n)} .
+\]
+The first inequality cancels \(2^{4g_0}\) between numerator and
+denominator. The final estimate uses \(2\zeta+2f_0\le2r\) and the
+field bound for \(2Q\).
+
+The permutation group of \([n]\) acts transitively on flags. A random
+permutation of the cell therefore covers any given flag with
+probability at least \(p_*=\Omega/(Nd)\). With
+\(m_*'=\lceil(2n+1)/p_*\rceil\) independent permutations, the expected
+number missed is at most
+\[
+ Nd(1-p_*)^{m_*'}\le Nd\exp(-m_*'p_*)\le 3^n\exp(-2n-1)<1.
+\]
+Here the three states of each position bound \(Nd\) by \(3^n\).
+Fix a cover with no missed flag. Assign every flag to the first
+covering cell, a test made solely by C. For each leaf the number of
+branches is at most
+\[
+ m_*'\left\lceil B_\pi/|\mathcal S|\right\rceil^2
+ \le 2^{\theta+O(\ell+b+\sqrt n+\log n)} .
+\]
+All estimates used the same bounds on \(\lambda,\theta,\sigma\)
+over the stopped tree, proving the required uniformity.
+\end{proof}
+
+\papersubsection{Summing variable depths}\label{sec:depths}
+
+Choose \(\alpha>0\) so that
+\begin{equation}\label{eq:root}
+ \sum_i M_i K_i\,2^{-\alpha w_i}=1.
+\end{equation}
+For the expansions used here the left side starts above one and decreases strictly to zero.
+Give the root mass one. Each individual child of type \(i\) takes
+the fraction \(K_i2^{-\alpha w_i}\) of its parent's mass. There are
+\(M_i\) such children. Thus~\eqref{eq:root} makes the sum of child
+masses equal to the parent mass. The mass of a path is the product
+\[
+ p_\pi=\prod_{a=1}^D K_{i_a}2^{-\alpha w_{i_a}}
+      =2^{\theta_\pi-\alpha W_\pi}.
+\]
+Replacing an internal vertex by its children preserves total mass, so
+\(\sum_{\pi\ {\rm leaf}}p_\pi=1\) even when the depths vary.
+Multiplying each leaf mass by \(2^{\alpha W_\pi}\) gives
+\[
+ \sum_{\pi\ {\rm leaf}}2^{\theta_\pi}
+   =\sum_{\pi\ {\rm leaf}}p_\pi 2^{\alpha W_\pi}
+   \le 2^{\alpha j(\ell-16)}.
+\]
+The cost in Lemma~\ref{lem:leaf} is incurred at the leaves alone.
+With \(E_n=\ell+b+\sqrt n+\log n\), one constant \(C'\) suffices
+to bound the sum of all costs by
+\[
+ k(n,m)\le\sum_{\pi\ {\rm leaf}}2^{\theta_\pi+C'E_n}
+          \le 2^{\alpha j(\ell-16)+C'E_n}.
+\]
+Taking logs, dividing by \(n\), and using \(j\le B_n\) gives
+\(\Gamma(t)\le\alpha t\log(1/t)+C't\). Indeed, \(b\) is bounded
+as \(n\to\infty\) at fixed positive \(t\), and \(E_n/n\to t\).
+The remaining error after division by \(t\log(1/t)\) is at most
+\(C'/\log(1/t)\), which tends to zero. This proves \(\gamma\le\alpha\).
+
+For~\eqref{eq:digit} use \(H=h=2^{13}\). The two factors in
+the mass calculation can be read separately.
+\begin{compacttable}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+\tablehead{Type} & \(M_i\) & \(K_i\) & \(R_i\) & \(w_i=3\log H-\log(K_iR_i)\) &
+\tablehead{Total mass fraction}\\
+\midrule
+X & \(33\,558\,528\) & \(1\) & \(2\) & \(39-1=38\) & \(M2^{-38\alpha}\)\\
+Y & \(1\) & \(8192\) & \(1\) & \(39-13=26\) & \(h2^{-26\alpha}\)\\
+\bottomrule
+\end{tabular}
+\end{compacttable}
+The single power of \(h\) on the Y row comes from covering flags with
+same-colour pairs. The independent histories at the endpoints have
+already been summed within each branch. Thus~\eqref{eq:root}
+becomes~\eqref{eq:asymmetric-root}. The numerical certificate in
+Appendix~\ref{sec:checks} completes the proof of
+Theorem~\ref{thm:asymmetric}.\qed
+
+\papersection{The two-thirds benchmark}{Scope of the two-thirds benchmark}\label{sec:benchmark}
+
+\papersubsection{A restricted minimum}\label{sec:restricted}
+
+At a flag \(i=(x,y)\), select the word \(x\) at A, the word \(y\) at B and the entire output
+label \((x,y)\) at C. Leave all four output wire indices free. Write \(T_{\beta,i}\) for this
+four-way block of a branch \textbf{after} summing its internal indices. We use one fixed
+flattening in each rank argument.
+
+For each branch choose an even number \(b_0\) of reserved positions, with complementary output
+words on them, and put \(n_0=n-b_0=2m_0+\ell\). Require \(m_0\ge0\), \(0\le2r\le\ell\) with
+integral \(r\). Define
+\begin{equation*}
+ E_0=\binom{n_0}{\ell}\binom{2m_0}{m_0},\quad
+ G=\binom{\ell}r\binom{\ell-r}r,\quad
+ D_0=\binom{m_0+r}r,\quad W_0=\binom{n_0}{\ell-2r}.
+\end{equation*}
+Here \(E_0\) counts \emph{balanced} exterior flags, with \(m_0\)
+points on each side. Choose the \(\ell\) unused exterior positions,
+then the \(m_0\) positions of the first word among the other \(2m_0\).
+The second word is forced. Adding \(r\) of the unused positions to
+the first word and a disjoint \(r\) to the second gives \(G\)
+completions. Their deletion counts on the two sides are \(D_0,D_0\),
+and \(W_0\) counts possible holes over the whole exterior.
+
+Complementarity on the reserved set by itself need not give balance.
+For example, when \(n=6,m=2,b_0=2\), the exterior word sizes may be
+\((0,2),(1,1),(2,0)\), giving \(6,12,6\) exterior pairs,
+respectively. Only the middle count equals \(E_0\). In general the
+count for any fixed reserved assignment with \(a\) points on the
+first side is at most
+\(\binom{n_0}{\ell}\binom{2m_0}{m-a}\le E_0\), by central
+maximality (with impossible binomials zero). The two bounds below
+are explicit requirements on matching blocks. In particular we use
+\(D_0,W_0,G\) as numerical parameters of the rank bound. Our
+construction for the upper bound uses complementary half-sets on
+the reserved positions.
+
+Let \(\mathcal B\) consist of decompositions in which each branch has such a layout and
+satisfies both caps
+\begin{equation}\label{eq:caps}
+ \#\{i:T_{\beta,i}\ne0\}\le2^{b_0}E_0,\qquad
+ \operatorname{rank}_{AB|DE} T_{\beta,i}
+    \le L^2G/\max(D_0,W_0)^2\quad\text{for every }i .
+\end{equation}
+Only matching blocks are counted. Layouts and parameters may vary from branch to branch. Let
+\(k_{\mathcal B}(n,m)\) be the minimum of \(b(\mathcal D)\) in this class, with the empty
+minimum taken as infinity. Define \(\Gamma_{\mathcal B}\) and \(\gamma_{\mathcal B}\)
+by~\eqref{eq:rates} using \(k_{\mathcal B}\). Since \(k\le k_{\mathcal B}\), a lower bound on
+\(k_{\mathcal B}\) does not transfer to \(k\).
+
+\Needspace{5\baselineskip}
+\begin{theorem}[restricted benchmark]\label{thm:restricted}
+As \(t\downarrow0\), with \(H_2\) denoting binary entropy,
+\begin{equation}\label{eq:benchmark}
+ \Gamma_{\mathcal B}(t)=\frac23 t\log(1/t)+
+ \left(\frac{2\log e-H_2(2/3)}3-\frac23\right)t+o(t).
+\end{equation}
+In particular \(\gamma_{\mathcal B}=2/3\).
+\end{theorem}
+
+\begin{proof}
+For a fixed flag the target maps \((i,j)\) to \((j,i)\) across
+AB versus DE. Its matrix is a permutation of \(L^2\) coordinates.
+Projecting~\eqref{eq:decomposition} onto this flag commutes with addition.
+Apply rank subadditivity for that flag and sum over the \(Nd\) flags.
+In each branch the first cap bounds the number of terms so obtained,
+and the second bounds the size of each contribution. This gives
+\begin{equation}\label{eq:rank-sum}
+ Nd L^2\le\sum_{\beta,i}\operatorname{rank}_{AB|DE}T_{\beta,i}
+ \le b(\mathcal D)L^2
+ \max_\beta\frac{2^{b_0}E_0G}{\max(D_0,W_0)^2}.
+\end{equation}
+Cancelling \(L^2\) gives a finite lower bound valid even if the
+maximising layout changes with \(n\). To complete the argument,
+Appendix~\ref{sec:lower} first constructs admissible branches and then
+minimises the logarithmic lower bound from~\eqref{eq:rank-sum}.
+Specifically, with \(B=\log(1/t)\), both estimates have the form
+\[
+ \frac{2tB}{3}
+ +t\left(\frac{2\log e-H_2(2/3)}{3}-\frac23\right)+o(t).
+\]
+The loss from using actual anchor counts in the construction instead
+of \(2^{b_0}\) is \(o(t)\) at the parameters chosen there. This
+squeezes \(\Gamma_{\mathcal B}\) to~\eqref{eq:benchmark}.
+\end{proof}
+
+\papersubsection{A separate test with explicit index spaces}\label{sec:rank-test}
+
+A second calculation uses the AD versus BE flattening. It does not assume the second cap
+of~\eqref{eq:caps}. We specify its hypotheses separately.
+
+\begin{enumerate}
+\item In each branch use two pools of even sizes summing to \(b_0\) and an exterior as above.
+Pool outputs on the two sides are complementary half-sets. With \(p,z\) as in
+Section~\ref{sec:words} the anchors are \(z_1,p_2\). The output exterior words \(x_0,y_0\)
+arise from deleting \(r\) points from each of \(p_0,z_0\).
+The following common-space condition is imposed before projecting onto
+a particular pool label. For fixed \(p_0,x_0\), A uses an AC index
+space \(U_A(p_0,x_0)\) of dimension at most \(L/D_0\), common to all
+neighbour choices and all second words. More explicitly, for input
+pool word \(w_A\) the A output with exterior part \(x_0\) is supplied
+by one linear map
+\[
+ A_{w_A,p_0,x_0}:U_A(p_0,x_0)\longrightarrow
+      \mathbb C^{\{\text{A pool labels}\}}\otimes\mathbb C^L .
+\]
+This bounds the full A image for that word, including all its pool
+labels together. Impose the analogous condition on BC at B.
+For a fixed completion the hole \(Z\) is determined. The CD and CE
+indices used in its contraction range over common spaces \(U_D(Z)\)
+and \(U_E(Z)\), each of dimension at most \(L/W_0\). These are
+conditions on the surviving contraction. In a coordinate construction,
+one can restrict each sum to the indicated slots once the exterior
+data are fixed.
+\item At a fixed exterior flag the remaining output label can be read from either output word
+and from C. A matching label fixes the actual anchors \(z_1,p_2\) in its contributing inputs.
+Assume a bound \(P'_0\le2^{b_0}\) on both the number of labels and the number of possible input
+pool words on either side. With the exterior inputs and the anchors fixed, the two remaining
+neighbour sums separate over AD and BE before acting on the central
+matrix. Precisely, after selecting a matching label \(i\), the AD
+versus BE matrix for one completion factors as
+\[
+       L_{AD}\,C_i\,L_{BE}^{\top}.
+\]
+The rows of \(C_i\) are indexed by a basis of \(U_A\otimes U_D\),
+and its columns by one of \(U_B\otimes U_E\). The matrices on the
+two sides sum the corresponding pairs of endpoint maps over their
+own neighbours. For example, if these maps are \(L_p,R_z\), the
+separation is the identity
+\[
+ \sum_{p,z}L_p C_i R_z^{\top}
+  =\left(\sum_p L_p\right)C_i\left(\sum_z R_z\right)^{\top}
+\]
+over a Cartesian product of admissible neighbour sets. The hypothesis
+requires that this representation be available.
+\item First assume the output labels within a branch match across A,B,C. Wire coordinates may
+disagree. Appendix~\ref{sec:mismatch} permits mismatched pool labels with an explicit extra
+factor.
+\end{enumerate}
+
+At a nonzero matching block let \(a_i,b_i,z_i\) be the ranks across A alone, B alone, and AD
+versus BE, respectively. Set \(\nu=\max(1,\max_i z_i/(a_i b_i))\) at the given branch and
+exterior flag, with value one if there are no nonzero blocks.
+
+\Needspace{5\baselineskip}
+\begin{proposition}[necessary rank ratio]\label{prop:ratio}
+Under these hypotheses, with \(V_0=\binom\ell r\),
+\begin{equation}\label{eq:ratio}
+ b(\mathcal D)^3\max_{\beta,\,\mathrm{exterior\ flag}}
+ (2^{4r}V_0^2\nu)\ \ge\
+ \frac{\left(\binom n\ell\right)^2}{(2m+1)^3}.
+\end{equation}
+In particular \(b(\mathcal D)\le d^{2/3-\eta+o(1)}\) for fixed \(\eta>0\) requires
+\(\max\nu\ge d^{3\eta-o(1)}\) in the successive limits.
+\end{proposition}
+
+\begin{proof}
+Fix a branch and an exterior flag. In a matching block \(i\)
+the actual anchors are fixed. For one of the \(G\) completions,
+multiplication on the two sides cannot increase the rank of \(C_i\).
+Its number of rows is at most
+\(\dim U_A\dim U_D\le L^2/(D_0W_0)\). Sum over the completions to get
+\begin{equation*}
+ z_i\le G L^2/(D_0W_0).
+\end{equation*}
+Now keep the exterior flag fixed and retain \emph{all} its pool
+labels at once. The first input \(p_0\) adds \(r\) of the \(\ell\)
+unused points to \(x_0\), with at most \(V_0\) choices. Each has at
+most \(P'_0\) pool words. Regardless of the second input, the column
+space of the A flattening is contained in
+\[
+ \sum_{p_0,w_A}\operatorname{im} A_{w_A,p_0,x_0}.
+\]
+Its dimension is bounded by \(V_0 P'_0 L/D_0\).
+Rows carry the A label and columns carry the C label. Since both read
+the same index, permuting rows and columns makes the matrix a direct
+sum. Its rank is therefore \(\sum_i a_i\). Counting the image before
+using the direct sum avoids charging for the pool label twice.
+Repeating at B gives
+\begin{equation*}
+ \sum_i a_i,\ \sum_i b_i\ \le P'_0 V_0 L/D_0 .
+\end{equation*}
+Write \(Z_*=\sum_i z_i/L^2\). The direct estimate uses the
+number \(P'_0\) of possible labels. A second estimate uses
+\(z_i\le\nu a_i b_i\) together with the completion bound, giving
+\[
+ \sum_i z_i
+ \le L\sqrt{\frac{\nu G}{D_0W_0}}\sum_i\sqrt{a_i b_i}
+ \le L\sqrt{\frac{\nu G}{D_0W_0}}
+       \sqrt{\Big(\sum_i a_i\Big)\Big(\sum_i b_i\Big)}.
+\]
+After dividing by \(L^2\) the two estimates are
+\begin{equation*}
+ Z_*\le\frac{P'_0 G}{D_0W_0},\qquad
+ Z_*\le\frac{P'_0 V_0}{D_0}\sqrt{\frac{\nu G}{D_0W_0}} .
+\end{equation*}
+Multiplying the first estimate by the square of the second yields
+\begin{equation*}
+ Z_*^3\le\frac{(P'_0)^3 G^2 V_0^2\nu}{D_0^4 W_0^2}.
+\end{equation*}
+Across AD versus BE each target flag again has rank \(L^2\).
+Summing the rank bounds over flags first and then over branches yields
+\[
+ Nd\le\sum_\beta\sum_{\text{exterior flags}} Z_*
+   \le b(\mathcal D)\max_{\beta,\,\text{exterior flag}} (E_0 Z_*).
+\]
+Here the half-set assumption ensures that all exterior flags are
+balanced. Count the same completions in two ways. Starting from
+the outputs gives \(E_0G\). Starting from the inputs, choose the hole
+in \(W_0\) ways and split the other \(2m_0+2r\) positions into equal
+input words. Each input admits \(D_0\) deletions, independently.
+The assignments in these two counts are inverse to one another, so
+\begin{equation}\label{eq:counting}
+ E_0G=D_0^2 W_0\binom{2m_0+2r}{m_0+r}.
+\end{equation}
+Put \(C_*=\binom{2m_0+2r}{m_0+r}\). Substitution of
+\((E_0G)^2=D_0^4W_0^2 C_*^2\) gives
+\[
+\begin{aligned}
+ (E_0 Z_*)^3
+ &\le (P'_0)^3 E_0 C_*^2 V_0^2\nu\\
+ &\le 2^{3b_0}\binom n\ell 2^{2m_0}
+          2^{4m_0+4r} V_0^2\nu
+ = \binom n\ell 2^{6m}2^{4r}V_0^2\nu .
+\end{aligned}
+\]
+We used \(P'_0\le2^{b_0}\), the definition of \(E_0\), the binomial
+bound \(C_*\le2^{2m_0+2r}\), and \(2m=2m_0+b_0\).
+On the other hand
+\[
+ (Nd)^3=\binom n\ell^3\binom{2m}m^3
+ \ge \binom n\ell^3\,2^{6m}/(2m+1)^3.
+\]
+Cubing the branch bound and cancelling the common factors
+proves~\eqref{eq:ratio}. Finally \(2^{4r}V_0^2\le2^{4\ell}\).
+The ratios of \(4\ell+3\log(2m+1)\) and of \(\log\binom n\ell\)
+to \(\log d\) tend respectively to zero and one in the successive
+limits. Taking logarithms base \(d\) in~\eqref{eq:ratio} gives
+\(3\log_d b(\mathcal D)+\log_d\max\nu\ge2-o(1)\), as claimed.
+\end{proof}
+
+\papersubsection{What the all-X and all-Y leaves do}\label{sec:extreme-leaves}
+
+To apply Proposition~\ref{prop:ratio} to Section~\ref{sec:asymmetric}, absorb both fixed sets
+into the first pool. Its half-size becomes \(g_0+f_0\) and its input still has \(q=g_0-\zeta\)
+points. Do not allow inputs to use the fixed positions. Adjoin B's fixed set to \(F(a)\) so its
+complement contains A's fixed set. The two deficits are \(\zeta+f_0,\zeta\), with sum \(r\).
+The product of the original pool word counts bounds both the label and input counts. The
+decoding in Section~\ref{sec:maps} ensures correct flags and the separate neighbour sums.
+Indeed a fixed deletion selects at most \(F_0\le L/D_0\)
+positions on AC or BC. Fixing the hole leaves at most
+\(F_0(2Q)R\le L/W_0\) positions on CD or CE. With the anchors and
+exterior fixed, \(p_1=N(a,l)\) affects only AD and
+\(z_2=N(c,r')\) only BE. The colour, hole and central tests do
+not couple the two histories. This verifies the factorisation above.
+
+
+Take \(h=H=8192\). For large sizes \(H^{D_{\max}}\) divides \(L\), so no final truncation
+occurs. Fix an active cell and interval pair of lengths \(I,J\), a matching flag, and a leaf
+with \(x\) X digits and \(y\) Y digits. Matrix ranks multiply on tensor products. An X digit
+contributes ranks \((1,1,2)\) to A, B and AD. A Y digit contributes \((h,h,1)\), and the suffix
+equalities contribute \((I,J,IJ)\). Thus
+\begin{equation*}
+ (a_i,b_i,z_i)=(h^y I,h^y J,2^x IJ),\qquad
+ \nu=\max(1,2^{x-26y}).
+\end{equation*}
+
+\lead{All X}
+Here \(38x=j(\ell-16)+O(1)\), because the overshoot at the
+stopping step is bounded and every increment is 38. To make the
+limits explicit, use \(d=\binom{m+\ell}{\ell}\) and the bounds
+\[
+ \ell\log\frac{m+\ell}{\ell}
+ \le\log d\le\ell\log\frac{e(m+\ell)}{\ell}.
+\]
+Since \((m+\ell)/n\in[1/2,1]\), we have
+\(\log d=\ell B_n+O(\ell)\). Also \(j=B_n+O(1)\).
+With \(y=0\), \(\log\nu=x\), hence
+\[
+ \log_d\nu=\frac{j(\ell-16)+O(1)}{38[\ell B_n+O(\ell)]}
+ \longrightarrow\frac1{38}
+\]
+in the successive limits. This exceeds \(2-3\alpha_1\),
+approximately \(0.01975537\), as required for consistency with~\eqref{eq:ratio}. Large \(\nu\)
+is a necessary test only. The upper bound comes from the full expansion.
+
+\lead{All Y}
+Here \(26y=j(\ell-16)+O(1)\), so
+\(r=\lceil13y/j\rceil+4=\ell/2+O(1)\). Each suffix has width
+\(L/h^y\) and is partitioned into \(2^{O(\ell+b+\sqrt n)}=d^{o(1)}\)
+intervals. Choose the longest interval on each side and a cell
+with an assigned flag. Then \(I,J\ge(L/h^y)d^{-o(1)}\). Every Y
+digit has AB versus DE rank \(h^2\). Hence
+\begin{equation*}
+ \operatorname{rank}_{AB|DE}T_{\beta,i}=h^{2y}IJ\ge L^2d^{-o(1)} .
+\end{equation*}
+For the deletion field, \(m_0+r=m-2g_0+2\zeta\) lies between
+\(n/8\) and \(n\) at sufficiently small density and large \(n\).
+The same binomial bounds therefore give
+\[
+ \log D_0=r\log((m_0+r)/r)+O(r)
+   =\tfrac12\ell B_n+O(\ell+B_n).
+\]
+Thus \(D_0=d^{1/2+o(1)}\). Each unused point can go to either
+input or remain unused, so \(G\le3^\ell=d^{o(1)}\).
+The second cap in~\eqref{eq:caps} is at most \(L^2d^{-1+o(1)}\). Hence this branch exceeds its own
+layout's rank cap. The example identifies the failing condition for that layout. The strict
+separation of the two optimised coefficients follows from Theorems~\ref{thm:asymmetric}
+and~\ref{thm:restricted}.
+
+These arguments use different leaves for different questions. The proof never sums the smaller
+of the two crossing ranks on a branch-by-branch basis.
+
+\clearpage
+\papersection{Symmetric powers and fixed densities}{Symmetric powers and fixed densities}\label{sec:powers}
+
+\Needspace{5\baselineskip}
+\begin{theorem}[symmetric powers]\label{thm:powers}
+Fix integers \(P\ge1,h\ge2\), and put \(S_j=\binom{h+j-1}j,\ H=S_P\). For \(0\le u\le P\), let
+\begin{equation*}
+ M_u=S_{2u},\qquad K_u=S_{P-u},\qquad R_u=\binom{2u}u .
+\end{equation*}
+If \(K_uR_u\le H\) for all \(u\), the root \(\alpha_P\) of~\eqref{eq:root} with these
+parameters satisfies \(\gamma\le\alpha_P\). The sufficient condition \(h\ge4P\) follows from
+\(H/K_u\ge(h/P)^u\ge4^u\ge R_u\). In particular
+\begin{equation*}
+ \alpha_2<0.659130202983\quad(h=46325),\qquad
+ \alpha_{10}<0.658352970701\quad(h=2282018).
+\end{equation*}
+We make no optimality claim for the choices of \(h\).
+\end{theorem}
+
+\begin{proof}
+\emph{The output spaces.}
+Use \(h\) commuting variables at each of the four outer sites, denoted
+by \(a,b,d,e\). A polynomial of degree \(P\) in each group is a tensor
+in the four monomial bases. For a multi-index \(\eta\) let
+\(|\eta|=\sum_j\eta_j\), \(\eta!=\prod_j\eta_j!\),
+\(a^\eta=\prod_j a_j^{\eta_j}\) and
+\(\binom{P}{\eta}=P!/\eta!\) when \(|\eta|=P\). The \(S_P\)
+monomials of degree \(P\) are indexed by weak compositions of \(P\).
+All pairings are bilinear. With \(T=(a\cdot e)(b\cdot d)\) and
+\(S=(a\cdot d)(b\cdot e)\), the multinomial theorem gives
+\[
+ T^P=\sum_{|\eta|=|\tau|=P}
+ \binom P\eta\binom P\tau\,a^\eta b^\tau d^\tau e^\eta .
+\]
+Let \(\mathcal N_a\) divide the coefficient of \(a^\eta\) by
+\(\binom P\eta\), and define \(\mathcal N_b\) analogously. After
+\(\mathcal N_a\otimes\mathcal N_b\) acts on A and B, respectively,
+the coefficients are one exactly on the equality pairs AE and BD.
+We apply these same maps to every summand below.
+
+\lead{Isolating the crossed pairing}
+In \((a\cdot d+v\,a\cdot e)^u(b\cdot d+v\,b\cdot e)^u\),
+choose \(i\) occurrences of \(v\) in the first power. To obtain
+degree \(u\) in \(v\) one needs \(u-i\) in the second. There are
+\(\binom ui\binom u{u-i}=\binom ui^2\) ways to make these choices.
+The remaining factors are \(T^iS^{u-i}\), so
+\begin{equation*}
+ X_u=[v^u](a\cdot(d+ve))^u(b\cdot(d+ve))^u
+     =\sum_{i=0}^u\left(\binom ui\right)^2 T^i S^{u-i}.
+\end{equation*}
+In \(\sum_{u=0}^{P} c_u S^{P-u}X_u\), the coefficient multiplying
+\(T^i S^{P-i}\) is a sum over \(u\ge i\). To select \(T^P\), solve
+\begin{equation*}
+ \sum_{u=i}^P c_u\left(\binom ui\right)^2=\mathbf1_{i=P}
+\end{equation*}
+by backward substitution. Each diagonal entry is one. First set
+\(c_P=1\), then \(c_i=-\sum_{u=i+1}^P c_u\binom ui^2\).
+This gives
+\[
+ T^P=\sum_{u=0}^P c_u S^{P-u}X_u.
+\]
+For instance \(X_0=1,\ X_1=T+S,\ X_2=T^2+4TS+S^2\), whence
+\(T^2=X_2-4SX_1+3S^2\).
+
+\lead{Producing the common switch}
+We use the principal lattice of a simplex. For background on multivariate Lagrange
+interpolation see~\cite{Nic,CY}. The explicit nodal basis in~\cite[Lemma 3.1, p. 1052]{CCHW},
+credited there to Nicolaides~\cite{Nic}, gives the following homogeneous formula. For each weak
+composition \(\kappa\) of \(2u>0\) into \(h\) parts define
+\begin{equation*}
+ L_\kappa(x)=\frac1{\prod_i\kappa_i!}
+ \prod_i\prod_{j=0}^{\kappa_i-1}\left(x_i-\frac{j}{2u}\sum_l x_l\right).
+\end{equation*}
+On the hyperplane \(\sum_i x_i=2u\), the barycentric coordinates are \(\xi_i=x_i/(2u)\). The
+nodes in these coordinates are \(\kappa/(2u)\), and
+\(L_\kappa(2u\xi)=\prod_i\binom{2u\xi_i}{\kappa_i}\), with each binomial interpreted as a
+falling factorial divided by \(\kappa_i!\). Replacing \(x_i-j\) by \(x_i-j(\sum_l x_l)/(2u)\)
+gives the displayed polynomial on the entire vector space. No division by \(\sum_l x_l\) is
+needed.
+
+At \(x=\kappa\) the polynomial \(L_\kappa\) equals one. At any different node one coordinate is
+smaller and a factor vanishes. The number of nodes equals the dimension of the homogeneous
+polynomial space of degree \(2u\), since both are counted by \(S_{2u}\).
+The node evaluations give an identity matrix, so these polynomials
+form a basis. In particular
+\[
+ (a\cdot x)^u(b\cdot x)^u
+ =\sum_{|\kappa|=2u}(a\cdot\kappa)^u(b\cdot\kappa)^u L_\kappa(x).
+\]
+Index the factors of \(L_\kappa\) by
+\(\mathcal J_\kappa=\{(i,j):1\le i\le h,\ 0\le j<\kappa_i\}\).
+Write \(F_{ij}(x)=x_i-j\sum_l x_l/(2u)\). Since
+\(F_{ij}(d+ve)=F_{ij}(d)+vF_{ij}(e)\), picking the \(u\) factors
+that supply \(v\) yields
+\[
+ [v^u]L_\kappa(d+ve)=\frac1{\kappa!}
+ \sum_{\substack{J\subseteq\mathcal J_\kappa\\ |J|=u}}
+ \prod_{\tau\in\mathcal J_\kappa\setminus J}F_\tau(d)
+ \prod_{\tau\in J}F_\tau(e).
+\]
+The sum is over indexed subsets. Even coincident linear factors must
+be counted with their multiplicities. There are \(R_u\) choices and
+both D and E must use the same \(J\).
+
+To recover~\eqref{eq:digit} from this formula, take \(u=1\). Write \(\sigma(x)=\sum_l x_l\) and
+denote the coordinate vectors here by \(\varepsilon_i\). For \(i<j\) the node
+\(\varepsilon_i+\varepsilon_j\) has polynomial \(x_i x_j\) and contributes
+\((a_i+a_j)(b_i+b_j)(d_i e_j+d_j e_i)\) to the coefficient of \(v\). The node
+\(2\varepsilon_i\) has polynomial \(x_i(x_i-\sigma(x)/2)/2\) and interpolation value
+\(4a_i b_i\). Its contribution is
+\begin{equation*}
+ a_i b_i\bigl(4d_i e_i-d_i\sigma(e)-e_i\sigma(d)\bigr),
+\end{equation*}
+which is the diagonal term of Section~\ref{sec:digit} with \(q=2\varepsilon_i-\mathbf 1\).
+Together the nodes give \(X_1=T+S\). The triangular system for \(P=1\) subtracts \(S\), exactly
+as in~\eqref{eq:digit}.
+
+\lead{Identifying the four local vectors}
+Fix \(u,\kappa\). The remaining factor expands as
+\[
+ S^{P-u}=\sum_{|\lambda|=|\mu|=P-u}
+ \binom{P-u}{\lambda}\binom{P-u}{\mu}
+ a^\lambda b^\mu d^\lambda e^\mu .
+\]
+Here \(\lambda,\mu\) are local multi-indices, unrelated to the bit
+counts of Section~\ref{sec:tree}. There are \(K_u\) choices of each,
+independent of \(\kappa,J\). Reading coefficients in the degree-\(P\)
+monomial bases now gives four vectors.
+\[
+\begin{aligned}
+ A_\lambda&=\mathcal N_a\!\left[
+    \binom{P-u}{\lambda}a^\lambda(a\cdot\kappa)^u\right],&
+ B_\mu&=\mathcal N_b\!\left[
+    \binom{P-u}{\mu}b^\mu(b\cdot\kappa)^u\right],\\
+ D_{\lambda,J}&=d^\lambda
+      \prod_{\tau\in\mathcal J_\kappa\setminus J}F_\tau(d),&
+ E_{\mu,J}&=e^\mu\prod_{\tau\in J}F_\tau(e).
+\end{aligned}
+\]
+Each polynomial is fixed by the displayed indices. Its coefficient
+vector can therefore be specified on the corresponding input basis
+vectors and extended linearly. In particular the product of polynomial
+factors here requires no multiplication of unknown input amplitudes.
+The whole contribution of this node is
+\[
+ D_{u,\kappa}
+ =\sum_{\lambda,\mu}\ \sum_{\substack{J\subseteq\mathcal J_\kappa\\|J|=u}}
+ \frac{c_u}{\kappa!}\,
+ A_\lambda\otimes B_\mu\otimes D_{\lambda,J}\otimes E_{\mu,J}.
+\]
+The scalar \(c_u/\kappa!\) is placed at C exactly once, including
+its sign. It does not depend on either history. For \(u=0\) take
+the sole node \(0\), the empty switch and constant factors one.
+The product and empty-set conventions then give \(c_0S^P\) before
+normalisation. Summing the normalised terms over all \(u,\kappa\)
+gives \(T_H\), as required by Definition~\ref{def:local}.
+
+\lead{A degree-two check of the indices}
+For \(P=2,u=1\) choose \(\kappa=\varepsilon_i+\varepsilon_j\)
+with \(i<j\). Here \(c_1=-4,\ \kappa!=1\). Write
+\(\lambda=\varepsilon_m,\ \mu=\varepsilon_q\). Before normalising
+at A and B, this pair of histories contributes
+\[
+ -4\,a_m(a_i+a_j)b_q(b_i+b_j)
+       \big[(d_m d_i)(e_q e_j)+(d_m d_j)(e_q e_i)\big].
+\]
+The two products inside the bracket use the two choices of \(J\).
+Changing \(m\) changes A and D, and changing \(q\) changes B and E.
+For instance the A monomial \(a_m a_i\) is divided by two if
+\(m\ne i\) and by one if \(m=i\). Thus even repeated local
+variables have the prescribed normalisation. Before normalisation, summing
+over \(m,q\) supplies \(S\). Applying the same two linear maps
+after summing over all nodes gives the normalised contribution of \(-4SX_1\), including the
+diagonal nodes computed above.
+
+\lead{Cost}
+The node is the term choice, the two multi-indices are the histories,
+and the subset is the switch. If \(h\ge4P\), then
+\[
+ \frac{H}{K_u}
+ =\prod_{j=P-u+1}^P\frac{h+j-1}{j}
+ \ge(h/P)^u\ge4^u\ge\binom{2u}{u}.
+\]
+Whenever the product condition holds, Lemma~\ref{lem:leaf} and the
+tree calculation apply with
+\[
+ \sum_{u=0}^P S_{2u}S_{P-u}
+ \left(\frac{S_{P-u}\binom{2u}u}{S_P^3}\right)^{\alpha_P}=1 .
+\]
+For \(P=1\) this gives the two types of~\eqref{eq:digit}.
+For \(P=2\), the triples in increasing order of \(u\) are
+\((1,H,1),(S_2,h,2),(S_4,1,6)\). The numerical enclosures are in
+Appendix~\ref{sec:checks}.
+\end{proof}
+
+\Needspace{5\baselineskip}
+\begin{theorem}[comparison at fixed density]\label{thm:comparison}
+For each fixed \(0<t\le2^{-16}\), after taking the upper limit over integer instances with
+\(\ell/n\to t\), the baseline estimate of Appendix~\ref{sec:comparison} and the degree-ten
+estimate of Appendix~\ref{sec:density} satisfy
+\begin{equation}\label{eq:comparison}
+ \Gamma(t)\le U_{\mathrm{sym}}(t)<U_{\mathrm{base}}(t)-0.02217t .
+\end{equation}
+\end{theorem}
+The proof in Appendix~\ref{sec:density} uses its own stopping rule. The difference compares
+explicit upper bounds. It determines neither a gap between optimal costs nor the first finite
+size at which one construction uses fewer branches. Theorem~\ref{thm:asymmetric} is independent
+of this comparison.
+
+\papersection{Outlook}{Outlook}\label{sec:outlook}
+
+The construction counts the common switch separately at every digit. It remains to determine
+how much of this cost can be shared when the output is restricted to subspaces invariant under
+permutations of several digits. Any such comparison must account for the output dimension
+retained by the restriction.
+
+\section*{Data availability}
+\addcontentsline{toc}{section}{Data availability}
+The verification programs, their recorded outputs and the source manifest described in
+Appendix~\ref{sec:checks} are available under the MIT licence at
+\textbf{[archive DOI to be added before submission]}. No other data were generated.
+
+\section*{Conflicts of interest}
+\addcontentsline{toc}{section}{Conflicts of interest}
+The author declares no competing interests.
+
+\section*{AI Use Disclosure}
+\addcontentsline{toc}{section}{AI Use Disclosure}
+% CHECK BEFORE SUBMISSION: APS asks for the name and version of each tool, how it assisted,
+% and how the author directed and verified its output.
+AI tools were used substantively in this work. The author posed the problem, directed every
+stage and is responsible for all content.
+\begin{itemize}
+\item \textbf{OpenAI Codex} (model GPT6 Astra). Under the author's direction it proposed
+constructions, proofs and the verification programs of Appendix~\ref{sec:checks}.
+\item \textbf{OpenAI ChatGPT} (model GPT6 Astra). It translated the author's Japanese draft
+into English.
+\item \textbf{Anthropic Claude} (Claude Opus 5.5). It independently re-derived parts of the
+arguments, ran and audited the verification programs on separate installations, and reviewed
+the manuscript.
+\end{itemize}
+The author directed the AI output and verified it as follows. Each proposed result was
+re-derived independently by a second tool and checked by exact computation; the numerical
+constants are certified by rational interval arithmetic in Appendix~\ref{sec:checks}; the
+programs were rerun and their outputs compared byte for byte; deliberately faulty variants were
+run to confirm that the checks detect errors; and the author checked the cited sources. Results
+that failed these checks were removed or corrected before submission.
+
+\clearpage
+\appendix
+\numberwithin{equation}{section}
+\renewcommand{\theHequation}{app.\Alph{section}.\arabic{equation}}
+
+\papersection{Appendix A. The comparison class}{The comparison class and the proof of Theorem~\ref{thm:restricted}}\label{sec:comparison}
+
+In these appendices \(B=\log(1/t)\), \(H_2\) is binary entropy, \(J(x,y)=xH_2(y/x)\) with
+continuous boundary values, and \([v]_+=\max(v,0)\). Use the actual density \(\ell/n\) when
+choosing the continuous parameters at each size, then pass to the limit. The symbols
+\(\lambda,\theta,\sigma\) denote the totals in Section~\ref{sec:asymmetric}. We work with the
+rates
+\begin{equation*}
+ (\bar\lambda,\bar\theta,\bar\sigma)=(\lambda,\theta,\sigma)/n,\qquad S=\bar\theta+\bar\sigma .
+\end{equation*}
+Here \(S\) denotes a rate, distinct from the correction tensor in~\eqref{eq:digit}. All three
+rates are zero in the baseline. In the following formulas an inactive sector contributes zero
+to the rates and one choice to any count. The following construction is also used with crossing
+digits in Appendix~\ref{sec:density}.
+
+The argument has three steps. We first sum over the two pools in
+each sector. We then sum over all compatible exterior completions
+of one flag, gaining two extra equality tensors. Finally we count
+the intervals and cells. With no digits this proves the upper
+bound for the comparison class. With digits it gives a bound for
+each leaf separately. Only the first use requires membership in
+\(\mathcal B\).
+
+\lead{Uniform estimates}
+For integers \(0\le b\le a\le n\) we use
+\[
+ \frac{2^{J(a,b)}}{a+1}\le\binom ab\le 2^{J(a,b)}.
+\]
+For \(0<b<a\), the mass at \(b\) in the binomial distribution
+with success probability \(b/a\) is \(\binom ab 2^{-J(a,b)}\).
+The ratio of consecutive masses from \(k\) to \(k+1\) is
+\((a-k)b/((k+1)(a-b))\). It crosses one at the mode \(b\),
+whose mass lies between \(1/(a+1)\) and one. The endpoints are
+immediate. Also
+\[
+ J(a,b)=a\log a-b\log b-(a-b)\log(a-b)
+\]
+with \(0\log0=0\). Each term changes by \(O(\log(n+1))\) under
+bounded changes of the arguments, including changes at zero.
+Thus rounding costs \(O(\log(n+1)/n)\) in each normalised
+logarithm below. We write \(t=\ell/n\) throughout the finite
+construction. Limits along admissible sequences are taken afterwards.
+
+\papersubsection{Two pairs of pools}\label{sec:pools}
+
+Reserve fractions \(\delta_h,\delta_i\) of the coordinates, leaving \(g=1-\delta_h-\delta_i\).
+Each active sector \(v\in\{h,i\}\) has two pools of size \(2l_v\) each, with
+\(l_v=\lfloor n\delta_v/4\rfloor\). Use \(l_v-z_v\) input points on each side of each pool and
+\(l_v\) output points, with the complementary outputs and the injection of
+Section~\ref{sec:asymmetric}. Let \(r=2(z_h+z_i)\), \(s_v=2z_v/n\),
+\(s_{\mathrm{act}}=r/n=s_h+s_i\). We prescribe \(r\) by the even
+rounding rule of Section~\ref{sec:exterior} before distributing it
+between the sectors. The two anchors in sector \(v\) are chosen
+independently from alphabets of size \(P_v=\binom{2l_v}{l_v-z_v}\).
+Consequently \(n^{-1}\log P_v^2\) equals
+\begin{equation*}
+ j_v=\delta_v H_2(1/2-s_v/\delta_v)
+\end{equation*}
+up to \(O(\log n/n)\). Omit unused sectors. The number \(z_v\) is a pool deficit. All four
+pools together use \(2(l_h+l_i)-r\) input points per side, so the exterior must contain
+\(m_0+r\) input points on each side, with \(m_0=m-2(l_h+l_i)\).
+
+\lead{Sector \(h\) supplies the two histories}
+Set \(K=2^{n\bar\theta}\). For \(K>1\) choose the least integer
+\(0\le z_h\le r/2\) such that \(Q(z_h)=\binom{l_h+z_h}{2z_h}\ge4K\).
+Section~\ref{sec:capacity} verifies existence whenever this sector
+is used. Apply Section~\ref{sec:words} in these pools with
+\(Q=Q(z_h)\). The alphabet has \(C_h=2Q\) colours. Since
+\(Q(0)=1\) and
+\[
+ \frac{Q(z+1)}{Q(z)}
+  =\frac{(l_h+z+1)(l_h-z)}{(2z+2)(2z+1)},
+\]
+the first value at least \(4K\) is at most \(4K(n+1)^2\). In
+particular \(\log C_h=n\bar\theta+O(\log n)\). The same-colour
+pairs with private neighbours number at least \(P_h^2/(18Q)\)
+by the argument of Section~\ref{sec:words}. For \(K=1\) take
+\(z_h=0,C_h=1\). Every anchor then has a unique complementary
+neighbour and all pairs are allowed. In either case the rate of
+available pairs is at least \(j_h-\bar\theta-O(\log n/n)\).
+
+Set \(z_i=r/2-z_h\). We require \(0\le z_v\le l_v\). In the
+baseline only sector \(i\) is present and \(2s<\delta_i\) below
+ensures this for large \(n\). In Appendix~\ref{sec:density} both
+fractions are at least \(\sqrt t\), while \(r/2\le nt/4\).
+
+\lead{Sector \(i\) retains all anchor pairs}
+
+In sector \(i\), allow A and B to guess the anchor on the opposite side. The pool subscripts in
+the next two paragraphs refer only to this sector. Write \(q=l_i-z_i\) and
+\(M[p,a]=\mathbf1_{p\sim a}\) on the \(q\)-subsets of a \(2l_i\)-set. The matrix is invertible.
+Indeed for \(v_I(p)=\mathbf1_{I\subseteq p}\), \(|I|\le q\),
+\begin{equation*}
+ Mv_I=\binom{2l_i-q-|I|}{q-|I|}\sum_{J\subseteq I}(-1)^{|J|}v_J .
+\end{equation*}
+Indeed the number of \(q\)-sets containing \(I\) and disjoint
+from \(p\) is zero if \(p\cap I\ne\varnothing\). Otherwise choose
+\(q-|I|\) further points outside \(p\cup I\). The sum on the
+right is \(\prod_{j\in I}(1-\mathbf1_{j\in p})\), exactly the
+required indicator. The coefficient of \(v_I\) is nonzero since
+\(2l_i-q-|I|\ge q-|I|\). Starting with \(I=\varnothing\),
+subtract the terms for proper subsets already in the image and
+divide by this coefficient. This places every \(v_I\) in the
+image. For \(|I|=q\) these are the coordinate vectors, proving
+invertibility. See also~\cite[Theorem 2.3]{ABF}.
+
+\lead{Order of the sums}
+In these two pools \(a=z_1\) and \(c=p_2\) are the true anchors.
+A uses a sum over \(\hat a\) with coefficient \(M^{-1}[\hat a,p_1]\),
+and B a sum over \(\hat c\) with coefficient \(M^{-1}[\hat c,z_2]\).
+They use their guesses in both the output words and the tags.
+D ignores \(p_1\) in this sector and uses \(c\). E ignores \(z_2\)
+and uses \(a\).
+
+Fix the guesses, true anchors, exterior words, other sector and
+all physical wire indices. Write \(\Phi(\hat a,\hat c)\) for the
+remaining tensor contribution, including zero for a failed test.
+It may contain an incorrectly decoded flag. Its value is independent
+of \(p_1,z_2\) because A and B have replaced them by guesses and
+C sees only the physical indices. Thus for each pair of guesses,
+\[
+\begin{aligned}
+ &\sum_{p_1\sim a,\ z_2\sim c} M^{-1}[\hat a,p_1]M^{-1}[\hat c,z_2]
+            \Phi(\hat a,\hat c)\\
+ &\quad=(M^{-1}M)[\hat a,a]\,(M^{-1}M)[\hat c,c]\,\Phi(\hat a,\hat c)
+   =\delta_{\hat a,a}\delta_{\hat c,c}\Phi(\hat a,\hat c).
+\end{aligned}
+\]
+The sum over guesses is now \(\Phi(a,c)\). Only at this point
+may we use matching endpoint tags to analyse the position tests.
+The argument works with the interpolation vectors below already
+included in \(\Phi\).
+
+\papersubsection{Exterior interpolation}\label{sec:exterior}
+
+Let \(n_0=n-4l_h-4l_i=2m_0+\ell\). For a prescribed real \(\rho\in[0,1/2]\) put \(s=\rho t\)
+and use
+\begin{equation*}
+ r=2\lfloor\rho\ell/2\rfloor,\qquad
+ \ell_1=\lfloor\ell/2\rfloor,\quad m_1=\lfloor m_0/2\rfloor,\quad
+ \ell_2=\ell-\ell_1,\quad m_2=m_0-m_1.
+\end{equation*}
+Here \(\rho\) and \(s\) are continuous choices. The realised parameters are
+\(\rho_{\mathrm{act}}=r/\ell\) and \(s_{\mathrm{act}}=r/n\), with \(0\le \rho\ell-r<2\). The
+two exterior parts have sizes \(2m_j+\ell_j\). Each side has \(m_j+r/2\) inputs and \(m_j\)
+outputs there. The hole has size \(\ell_j-r\ge0\) even at the endpoint. The extra type
+constraints cost \(O(\log n)\) bits, by the uniform binomial estimate. Indeed the two part
+sizes and all relevant subset counts differ from half of their respective totals by \(O(1)\),
+and \(\log\binom{a}{b}=J(a,b)+O(\log(n+1))\) uniformly for \(0\le b\le a\le n\). Changes by
+\(O(1)\) cost \(O(\log n)\) even at an endpoint.
+
+\lead{Physical indices and recovery at C}
+Use the \emph{unsplit} field alphabets \(D_0,W_0\) of
+Section~\ref{sec:restricted}. At A and B a deletion is still a
+single \(r\)-subset of the whole exterior input word. Reject it
+unless it deletes \(r/2\) points in each part. D and E use a
+hole in the whole exterior, requiring \(\ell_j-r\) holes in part
+\(j\). C checks the same types. No new field is needed to
+describe the split. With \(R=2^{n\bar\sigma}\) use
+\[
+ F_{\rm pos}=\left\lfloor\frac L{\max(D_0,W_0 C_h R)}\right\rfloor
+\]
+positions on each wire. Inactive fields have one value. Use the
+progression-free set of Section~\ref{sec:maps} with \(F_{\rm pos}\)
+in place of \(F_0\).
+
+The AE tag consists of the first part of \(p_0\) and all first
+anchors. The BD tag consists of the second part of \(z_0\) and
+all second anchors. For part \(j\) the length in bits is at most
+\[
+ 2m_j+\ell_j+2(l_i+l_h)=n_0/2+2(l_i+l_h)+O(1)=n/2+O(1).
+\]
+After the inverse sums, the two endpoints of each pair use the
+same tag. The position tests return equal position labels as
+in Section~\ref{sec:maps}. From the hole and the two tags C
+complements within each part to recover both exterior inputs.
+C then applies the deletions, verifies the anchor and cell tests
+and computes the output flag. For an assigned flag retain all
+exterior completions of the prescribed split type.
+
+\lead{What varies at a fixed flag}
+In part \(j\) let the two output words be \(x,y\), and let
+\(\Omega\) be the \(\ell_j\) positions outside their union.
+Write \(p,z\) for the exterior inputs in this part alone. They are
+\[
+ p=x\cup X,\qquad z=y\cup Y,\qquad
+ X,Y\subseteq\Omega,\quad |X|=|Y|=b_*=r/2,\quad X\cap Y=\varnothing .
+\]
+The deletions are exactly \(X,Y\) and the local hole is
+\(\Omega\setminus(X\cup Y)\). The first choice has
+\(V_j=\binom{\ell_j}{b_*}\) values, the second has
+\(\Delta_j=\binom{\ell_j-b_*}{b_*}\) values conditional on the first,
+in either order. Put \(A_j=\lceil V_j/2\rceil\) and
+\(B_j=\lceil\Delta_j/2\rceil\).
+
+\lead{Nodes fixed before the flag}
+Fix injective node assignments on the full input alphabets of
+each part, for instance
+\[
+ \xi_p=1+\sum_{a\in p}2^{a-1},\qquad
+ \eta_z=2+\sum_{a\in z}2^{a-1}
+\]
+using the fixed numbering of positions in the part. A knows \(p\)
+and E predicts it from \(z\) and the hole. B knows \(z\) and D
+predicts it from \(p\) and the hole. These rules require no
+knowledge of the other output word. Only C restricts the nodes
+to a flag and computes weights on that restriction.
+
+For example, take six positions with \(p=\{1,4\},z=\{2,5\}\)
+and \(x=\{1\}\). For \(y=\{2\}\) the point \(4\) is second
+in \(\Omega\), whereas for \(y=\{5\}\) it is third. A sees
+the same \(p\) and deletion in both cases. An encoding by that
+rank could demand information unavailable at A. The global node
+\(\xi_p\) is the same in both cases.
+
+\lead{First part, with \(p\) chosen first}
+Let \(\mathcal P\) be the \(V_1\) possible \(p\)'s and
+\(\mathcal Z(p)\) the \(\Delta_1\) possible \(z\)'s. For distinct
+nodes in a set \(T\) define
+\[
+ \mathcal L_{\tau,T}(X)=\prod_{\nu\in T\setminus\{\tau\}}
+                       \frac{X-\nu}{\tau-\nu}.
+\]
+For \(0\le k<|T|\), the polynomials \(X^k\) and
+\(\sum_{\tau\in T}\tau^k\mathcal L_{\tau,T}(X)\) agree at
+every node and have degree below \(|T|\). Hence
+\[
+ \sum_{\tau\in T}\tau^k[X^d]\mathcal L_{\tau,T}(X)=\delta_{kd}.
+\]
+This central coefficient extraction also works for a singleton
+by the empty product convention. See~\cite[Theorem 1]{Dut}.
+
+Set \(T=\{\xi_p:p\in\mathcal P\}\) and
+\(T_p=\{\eta_z:z\in\mathcal Z(p)\}\). C multiplies the switch
+coefficient by \(w_p w_{z\mid p}\), where
+\[
+ w_p=[X^{A_1-1}]\mathcal L_{\xi_p,T}(X),\qquad
+ w_{z\mid p}=[X^{B_1-1}]\mathcal L_{\eta_z,T_p}(X).
+\]
+A and E append vectors with entries \(\xi_p^a,\xi_p^{A_1-1-a'}\),
+where \(0\le a,a'<A_1\). B and D append vectors with entries
+\(\eta_z^b,\eta_z^{B_1-1-b'}\), where \(0\le b,b'<B_1\).
+Fixing the four new coordinates gives the coefficient
+\[
+\begin{aligned}
+ &\sum_{p\in\mathcal P} w_p \xi_p^{A_1-1+a-a'}
+   \sum_{z\in\mathcal Z(p)} w_{z\mid p}\eta_z^{B_1-1+b-b'}\\
+ &\quad=\delta_{bb'}\sum_{p\in\mathcal P} w_p \xi_p^{A_1-1+a-a'}
+       =\delta_{bb'}\delta_{aa'} .
+\end{aligned}
+\]
+Indeed the inner exponent lies between zero and
+\(2B_1-2\le\Delta_1-1\), and the outer one between zero and
+\(2A_1-2\le V_1-1\). This gives equality of width \(A_1\)
+on AE and \(B_1\) on BD. The inner identity holds for every
+\(p\) even though its node set varies.
+
+\lead{Second part and the joint output}
+Enumerate \(z\) first, and then \(p\) conditional on \(z\).
+Use the same formula for \(\widetilde w_z,\widetilde w_{p\mid z}\)
+with nodes \(\eta_z,\xi_p\) and degrees \(A_2-1,B_2-1\),
+respectively. This time B and D have width \(A_2\), A and E
+width \(B_2\). In the corresponding ranges the coefficient is
+\[
+ \sum_z \widetilde w_z\eta_z^{A_2-1+b-b'}
+     \sum_{p\mid z}\widetilde w_{p\mid z}\xi_p^{B_2-1+a-a'}
+ =\sum_z\widetilde w_z\eta_z^{A_2-1+b-b'}\delta_{aa'}
+ =\delta_{bb'}\delta_{aa'} .
+\]
+C uses the product of the two parts' weights. For fixed anchors,
+histories, switch and position labels, each pair of completions
+specifies exactly one hole, two deletion indices and the required
+positions. Conversely these data recover those completions. All
+other factors in the sum are constant in the completions. Thus
+the two identities multiply, and the history and switch sums
+give precisely the digit contribution from Section~\ref{sec:maps}.
+
+Write \(N_{\rm pos}=|\mathcal S|\) for the available position
+labels. In a fixed ordering of the product indices the two new
+suffix widths are
+\[
+ I_{\max}=N_{\rm pos} A_1 B_2,\qquad
+ J_{\max}=N_{\rm pos} B_1 A_2 .
+\]
+The appended vectors only enlarge the local outputs. The physical
+indices at the input remain those counted by \(F_{\rm pos}\).
+For a shorter interval choose the corresponding initial segment
+of the product ordering and project at both endpoints. The equality
+tensor restricts to equality on that segment, since exactly its
+diagonal entries survive. No conditional node set is needed at
+an endpoint for this projection.
+
+\papersubsection{Rates and the lower bound}\label{sec:lower}
+
+Write
+\begin{equation*}
+ f=J((g-t)/2+s,s),\quad w=J(g,t-2s),\quad
+ G_* =t[H_2(2\rho)+2\rho].
+\end{equation*}
+\lead{From counts to rates}
+In a layout of exterior fraction \(g\) the three sizes
+\(n_0,m_0,r\) are \(ng,n(g-t)/2,ns\), respectively, up to
+bounded rounding. The uniform estimate at the start of this appendix
+gives
+\[
+\begin{aligned}
+ \log D_0&=nf+O(\log n),&\log W_0&=nw+O(\log n),\\
+ \log E_0&=n[J(g,t)+g-t]+O(\log n),&
+ \log (Nd)&=n[H_2(t)+1-t]+O(\log n).
+\end{aligned}
+\]
+Choosing the \(2r\) extra points together and then the first \(r\)
+gives \(G=\binom\ell{2r}\binom{2r}r\), whence
+\(\log G=n[tH_2(2\rho)+2s]+O(\log n)=nG_*+O(\log n)\).
+The last binomial in~\eqref{eq:counting} has rate \(g-t+2s\).
+Equating the two sides gives
+\[
+ \underbrace{J(g,t)+g-t+G_*}_{\text{flags and completions}}
+ =\underbrace{2f+w+g-t+2s}_{\text{deletions, holes and input pairs}},
+ \qquad
+ 2f+w=J(g,t)+tH_2(2\rho).
+\]
+These identities between continuous rates follow equivalently by
+expanding \(J\) into three logarithms.
+
+\lead{Width on each wire}
+In part \(j\) write \(G_j=V_j\Delta_j\). The two parts have
+the same parameters up to one unit, and each is a rounded half
+of the whole. Homogeneity of \(J\) gives
+\[
+ \log V_j=\tfrac12\log\binom\ell r+O(\log n),\qquad
+ \log\Delta_j=\tfrac12\log\binom{\ell-r}r+O(\log n).
+\]
+Replacing \(V_j,\Delta_j\) by \(A_j,B_j\) loses at most one bit
+per factor. Thus \(\log(A_1 B_2)\) and \(\log(B_1 A_2)\)
+are both \(nG_*/2+O(\log n)\). The charge on the input wires is
+\[
+ \log\max(D_0,W_0 C_hR)
+  = n\max(f,w+\bar\theta+\bar\sigma)+O(\log n)
+  = n m_*+O(\log n)
+\]
+where \(m_*=\max(f,w+S)\). In the applications \(m_*<1/2\).
+Indeed \(f,w\le H_2(t)\) by increasing the first argument of
+\(J\) to one and then increasing the second to \(t<1/2\).
+The baseline has \(S=0\), and Appendix~\ref{sec:density} has
+\(S\le tB/2+O(1/n)\) at \(t\le2^{-16}\).
+Since \(\log L=n+1\), there are \(n(1-m_*)+O(\log n)\) bits
+for the physical position. In particular the tags fit in half
+the range for large \(n\). Section~\ref{sec:leaf-count} loses
+\(O(\sqrt n)\) further bits in choosing \(\mathcal S\), so
+\[
+ \frac{\log I_{\max}}n,\ \frac{\log J_{\max}}n
+    =1-m_*+G_*/2+o(1)
+\]
+where the estimate holds for each of the two widths.
+
+\lead{Cover and intervals}
+Every anchor pair determines distinct pool outputs by the
+inclusion injection. The exterior contributes
+\(\prod_{j=1}^2\binom{2m_j+\ell_j}{\ell_j}\binom{2m_j}{m_j}\)
+flags, of logarithm \(\log E_0+O(\log n)\). If \(D_{\rm cell}\)
+is the number of flags realised by one cell, it follows that
+\[
+ \frac{\log D_{\rm cell}}n\ge
+ j_h+j_i-\bar\theta+J(g,t)+g-t-o(1).
+\]
+Apply the permutation cover of Section~\ref{sec:leaf-count}
+with \(p_*=D_{\rm cell}/(Nd)\). Taking
+\(\lceil(2n+1)Nd/D_{\rm cell}\rceil\) cells suffices.
+The factor \(2n+1\) has zero rate. Subtracting the last
+display from the full rate bounds the cover rate by
+\[
+ \bar\theta+H_2(t)-J(g,t)+(1-g)-j_h-j_i+o(1)
+ =\bar\theta+C_g+o(1),
+\]
+where \(1-g=\delta_h+\delta_i\) and \(C_g\) is defined below.
+
+On either wire the suffix has \(\log B_\pi=n-\lambda+O(1)\)
+bits by the common padding rule. For the baseline take \(B_\pi=L\).
+The number of interval pairs is
+\(\lceil B_\pi/I_{\max}\rceil\lceil B_\pi/J_{\max}\rceil\).
+For any \(x>0\),
+\(\max(1,x)\le\lceil x\rceil\le2\max(1,x)\).
+Each interval count therefore has rate
+\([1-\bar\lambda-(1-m_*+G_*/2)]_++o(1)\).
+Multiplying the cover size by both counts gives
+\begin{equation}\label{eq:leaf-rate}
+\begin{gathered}
+ \frac{\log b_{\mathrm{leaf}}}n\le
+ \bar\theta+C_g+2[m_*-\bar\lambda-G_*/2]_++o(1),\\
+ C_g=H_2(t)-J(g,t)+\sum_v(\delta_v-j_v).
+\end{gathered}
+\end{equation}
+The factor \(2\) in front of the positive part charges the two interval partitions. Here
+\(b_{\mathrm{leaf}}\) is the branch count for one leaf including the cover and interval
+partitions. All error bounds are uniform over leaves for fixed \(t\). The finitely many
+binomial estimates cost \(O(\log n/n)\), and the progression-free set costs \(O(n^{-1/2})\).
+The projection onto shorter intervals is local at both endpoints.
+
+\lead{Membership in the comparison class, before limits}
+For the baseline take only sector \(i\) of fraction \(\delta\),
+with no crossing digits. Put \(j=j_i,\ g=1-\delta\).
+Each branch uses one layout with \(b_0=4l_i\). Its number of
+matching flags is at most \(P_i^2 E_0\le 2^{b_0}E_0\). Indeed
+there are only \(P_i^2\) anchor pairs, and the split exterior
+flags form a subset of the balanced flags counted by \(E_0\).
+
+On a nonzero matching block the preceding calculation gives
+two equality tensors on intervals of lengths \(I,J'\).
+Their \(AB|DE\) rank is \(IJ'\), since after reordering the
+columns the matrix is an identity on those coordinates. Here
+\(C_h=R=1\), so the unsplit physical fields give
+\[
+\begin{aligned}
+ IJ'&\le F_{\rm pos}^2 A_1B_2 B_1A_2
+ \le F_{\rm pos}^2 V_1\Delta_1 V_2\Delta_2\\
+ &\le F_{\rm pos}^2 G
+ \le L^2 G/\max(D_0,W_0)^2 .
+\end{aligned}
+\]
+The third inequality holds because forgetting the split sends
+each pair of split completions injectively to a completion of
+the whole flag. This proves both caps in~\eqref{eq:caps} with
+their exact integer counts. Projection of the last intervals
+can only reduce the product.
+
+\lead{Removing the positive part for the baseline}
+Take \(t\) small, \(g>3t\), \(0\le2s<\delta\) and
+\(0\le s\le t/2\). The maximum of \(H_2(v)+v\) on \([0,1]\)
+is \(\log3\) at \(v=2/3\), by differentiation. Thus
+\(G_*/2\le t\log(3)/2\).
+For \(s\ge t/3\), \(f\ge tJ(4/3,1/3)\) by increasing
+\(s\) from \(t/3\) and \(g\) from \(3t\).
+For \(s<t/3\), \(w\ge tJ(3,1/3)\), since
+\(t/3<t-2s\le t<g/2\). Both lower bounds exceed
+\(t\log(3)/2\). Consequently~\eqref{eq:leaf-rate} simplifies
+using
+\[
+\begin{aligned}
+ C_g+2\max(f,w)-G_*
+ &= H_2(t)+\delta-j-J(g,t)+2f+2[w-f]_+-G_*\\
+ &= H_2(t)+\delta-j-w-2s+2[w-f]_+ ,
+\end{aligned}
+\]
+where \(J(g,t)+G_*=2f+w+2s\). We obtain the upper estimate
+\begin{equation}\label{eq:baseline}
+ U(g,s;t)=H_2(t)-w-2s+\delta-j+2[w-f]_+ .
+\end{equation}
+Let \(U_{\mathrm{base}}(t)\) be the infimum of~\eqref{eq:baseline} over these admissible
+parameters. For any fixed admissible choice the strict inequalities
+remain true along all sufficiently close densities, keeping
+\(\delta,\rho\) fixed. The construction followed by the infimum
+therefore gives \(\Gamma_{\mathcal B}(t)\le U_{\mathrm{base}}(t)\).
+
+\lead{Lower bound allowing different branch layouts}
+For the maximising branch in~\eqref{eq:rank-sum} put
+\(\delta=b_0/n,\ g=1-\delta,\ s=r/n\). Cancel \(L^2\), take
+logarithms and divide by \(n\). The lower bound on
+\(n^{-1}\log b(\mathcal D)\), up to \(O(\log n/n)\), is
+\[
+\begin{aligned}
+ &H_2(t)+1-t-\delta-[J(g,t)+g-t]-G_*+2\max(f,w)\\
+ &\quad=H_2(t)-J(g,t)-G_*+2\max(f,w)\\
+ &\quad=H_2(t)-w-2s+2[w-f]_+ .
+\end{aligned}
+\]
+For the fixed baseline layout, replacing \(2^{b_0}\) by \(P_i^2\)
+in the flag cap restores the term \(\delta-j\) and gives the same
+rate as~\eqref{eq:baseline} for that sharper cap. For the class
+as defined we keep the relaxed count. Thus
+\begin{equation*}
+ \Gamma_{\mathcal B}(t)\ge\inf_{\substack{t\le g\le1\\0\le s\le t/2}}
+ F(g,s;t),\qquad F(g,s;t)=H_2(t)-w-2s+2[w-f]_+ .
+\end{equation*}
+Indeed the error term is uniform over the branch chosen.
+For any converging sequence of densities take a subsequence
+attaining the lower limit of the rates, then a subsequence on
+which \(g,s\) converge. The limit belongs to the displayed compact
+domain, and all entropy terms are continuous there. This proves
+the lower estimate even with size-dependent branch parameters.
+
+\lead{Minimising the relaxed bound}
+For \(g\le3t\), \(w\le g\le3t\) and \(2s\le t\), so
+\(F\ge H_2(t)-4t\). Suppose \(g>3t\) and put
+\(a=(g-t)/2,\ y=t-2s\). On \(0<s<t/2\) differentiation gives
+\[
+\begin{aligned}
+ f_s&=\log((a+s)/s)>0,& f_g&=\tfrac12\log((a+s)/a)>0,\\
+ w_s&=-2\log((g-y)/y)<-2,& w_g&=\log(g/(g-y))>0.
+\end{aligned}
+\]
+At \(s=0\) one has \(f=0<w\), and at \(s=t/2\) one has
+\(w=0<f\). Thus \(f=w\) has one solution \(s_*(g)\).
+The derivative of \(F\) is \(w_s-2-2f_s<0\) for \(f<w\)
+and \(-w_s-2>0\) for \(f>w\). The minimum occurs at the root.
+
+Along the root \(s_*'=(w_g-f_g)/(f_s-w_s)\). Using
+\(F=H_2(t)-w-2s_*\) on this curve gives
+\[
+\begin{aligned}
+ \frac{d}{dg}F(g,s_*(g);t)
+ &=-w_g-(w_s+2)\frac{w_g-f_g}{f_s-w_s}\\
+ &=\frac{-(f_s+2)w_g+(w_s+2)f_g}{f_s-w_s}<0 .
+\end{aligned}
+\]
+Hence the relaxed minimum over \(g>3t\) uses \(g=1\).
+We will see below that it is less than \(H_2(t)-4t\)
+for small \(t\).
+
+\lead{Approximating the boundary with feasible pools}
+For \(g\ge 1/2\) and small \(t\), \(f_g,w_g=O(t)\)
+uniformly in \(s\), by the displayed logarithms.
+Both \((f_s+2)/(f_s-w_s)\) and
+\((-w_s-2)/(f_s-w_s)\) lie in \([0,1]\).
+The derivative along the root is therefore \(O(t)\).
+Moving to \(g=1-\delta\) costs \(O(t\delta)\).
+Take \(\delta=\sqrt t\), so \(2s_*(g)\le t<\delta\).
+The additional term in~\eqref{eq:baseline} is
+\[
+ \delta-j=\delta[1-H_2(1/2-s_*(g)/\delta)]
+          =O(s_*(g)^2/\delta)=O(t^{3/2})
+\]
+by Taylor's formula at \(1/2\). Thus the feasible upper estimate
+and the relaxed value at \(g=1\) differ by at most \(O(t^{3/2})\).
+
+\lead{The first two terms}
+For \(0<y<x\), integration gives
+\[
+ J(x,y)=y\log(e/y)+\int_0^y\log(x-v)\,dv .
+\]
+For \(y\le x/2\), subtracting \(y\log x\) from the integral
+leaves \(O(y^2/x)\), since
+\(-\ln(1-v/x)\le 2v/x\). In particular
+\(J(x,y)=y\log(ex/y)+O(y^2/x)\).
+With \(s=\rho t\), \(g=1-\delta\) and
+\(\delta\in\{0,\sqrt t\}\), this gives uniformly near \(1/3\)
+\begin{equation*}
+ (f-w)/t=(3\rho-1)B+\rho\log(e/(2\rho))
+ -(1-2\rho)\log(e/(1-2\rho))+O(t+\delta).
+\end{equation*}
+Denote the two terms after \((3\rho-1)B\), excluding the
+error, by \(D(\rho)\). They are smooth near \(1/3\), with
+\(D(1/3)=(\log(3e/2)-\log(3e))/3=-1/3\).
+At \(1/3\) plus and minus any sufficiently small fixed distance
+the leading terms have opposite signs for large \(B\). Thus the
+root tends to \(1/3\). First the root equation gives
+\(\rho-1/3=O(1/B)\). Substituting this into \(D\) gives
+\[
+ 3B(\rho-1/3)=1/3+O(1/B),\qquad
+ \rho=1/3+1/(9B)+O(B^{-2}).
+\]
+Only convergence is needed for the linear term. At \(g=1\) the
+counting identity at \(f=w\) becomes
+\(3w=H_2(t)+tH_2(2\rho)\), so
+\[
+\begin{aligned}
+ F(1,s_*(1);t)
+ &=H_2(t)-\tfrac13[H_2(t)+tH_2(2\rho)]-2\rho t\\
+ &=\tfrac23 H_2(t)-\tfrac13t H_2(2/3)-\tfrac23t+o(t).
+\end{aligned}
+\]
+Since \(H_2(t)=tB+t\log e+O(t^2)\), this is less than
+\(H_2(t)-4t\) for sufficiently large \(B\), as required.
+The lower and upper bounds now both have expansion
+\begin{equation*}
+ \tfrac23 tB+\left[(2\log e-H_2(2/3))/3-2/3\right]t+o(t).
+\end{equation*}
+This proves~\eqref{eq:benchmark}.\qed
+
+\Needspace{16\baselineskip}
+\papersubsection{Mismatched labels in the second test}\label{sec:mismatch}
+
+Keep the explicit slots and the actual-anchor hypothesis of Proposition~\ref{prop:ratio} at
+matching blocks. At a fixed exterior output, let \(\mu_A\) be the least rank over \(\mathbb C\)
+of a matrix with diagonal one and zeros at every mismatched A,C label pair surviving the
+internal sum within the branch. Leave other entries free. This is a minrank
+constraint~\cite{GRW}. Define \(\mu_B\) similarly. Write \(M_A\)
+for the A flattening at the given exterior flag. Choose a minimum
+rank mask \(H=\sum_{j=1}^{\mu_A}u_j v_j^{\top}\) and let
+\(\ell_A,\ell_C\) read the labels of the row and column
+respectively. Then the masked matrix is
+\[
+ \widehat M_A=\sum_{j=1}^{\mu_A}
+   \operatorname{diag}(u_j\circ\ell_A)\, M_A\,
+   \operatorname{diag}(v_j\circ\ell_C),\qquad
+ \operatorname{rank}\widehat M_A\le\mu_A\operatorname{rank}M_A .
+\]
+Any mismatched A,C entry remaining in the branch sum has been
+set to zero. Equal labels have multiplier one. Keeping only B and C matches is now a column
+projection, since both labels occur on the column side. The
+result is a direct sum over labels, of rank \(\sum_i a_i\).
+Thus the A rank sum in Proposition~\ref{prop:ratio} acquires
+a factor \(\mu_A\), and the B rank sum a factor \(\mu_B\).
+The matching AD bound is unchanged. Multiplying the three bounds
+in that proof replaces \(\nu\) in~\eqref{eq:ratio} by
+\(\nu\mu_A\mu_B\) before taking the maximum over branches and
+exterior flags. For correct labels the all-ones mask works,
+so both mask ranks are one.
+
+For example, if there are two labels and both off-diagonal
+A,C pairs survive, their mask must be the \(2\times2\) identity.
+Its rank is two. If only the pair \((1,2)\) survives, the
+admissible masks are lower triangular with unit diagonal and
+still have rank two. If no mismatch survives, both off-diagonal
+entries are free and setting them to one gives rank one. Thus
+only mismatches remaining after the internal sum impose zeros.
+
+For clarity, the intermediate estimates in the general case are
+\[
+\begin{aligned}
+ \sum_i a_i&\le\mu_A P'_0 V_0 L/D_0,&
+ \sum_i b_i&\le\mu_B P'_0 V_0 L/D_0,\\
+ Z_*&\le\frac{P'_0G}{D_0W_0},&
+ Z_*&\le\frac{P'_0V_0}{D_0}
+          \sqrt{\frac{\nu\mu_A\mu_B G}{D_0W_0}}.
+\end{aligned}
+\]
+Squaring the second estimate for \(Z_*\) and multiplying by
+the first introduces \(\mu_A\mu_B\) to the first power. There
+is no third mask, since the AD bound is applied to individual
+matching blocks from the outset.
+
+\clearpage
+\papersection{Appendix B. Fixed densities}{Proof of Theorem~\ref{thm:comparison} for \texorpdfstring{\(B\ge16\)}{B >= 16}}\label{sec:density}
+
+Use degree ten in Section~\ref{sec:powers} with \(h=2282018\) and let \(\alpha_{10}\) denote
+its root. Define
+\begin{equation*}
+ a_0=1+H_2(2/3)/2,\qquad T_0=H_2(t)-a_0t,\qquad t_0=2^{-16}.
+\end{equation*}
+We must check two different statements. For every leaf, the
+history alphabet must fit and the suffix intervals must cost
+zero additional rate. After that, the costs of \emph{all} leaves
+must be added. Sections~\ref{sec:deletions} and~\ref{sec:capacity}
+handle the first statement. Section~\ref{sec:counting} handles
+the sum. As in Appendix~\ref{sec:comparison}, \(t\) in a finite
+construction is its actual density.
+
+Since \(t\le-\ln(1-t)\le t/(1-t)\),
+\[
+ (1-t)\log e\le\frac{H_2(t)-tB}{t}
+   =-\frac{1-t}{t}\log(1-t)\le\log e.
+\]
+Subtracting \(a_0\) gives \(t(B-.017)<T_0<tB\) throughout the
+range, since \((1-t_0)\log e-a_0>-.017\) and
+\(\log e-a_0<0\).
+
+Use the tree of Section~\ref{sec:tree} with a new stopping rule.
+Stop a path the first time \(W\ge nT_0\). The step bounds
+in~\eqref{eq:weight} give
+\[
+ nT_0\le W\le nT_0+3\log H,\qquad
+ W/n=3\bar\lambda-S,\qquad
+ 0\le\bar\theta\le S\le\bar\lambda\le W/(2n).
+\]
+In particular \(\bar\theta\le T_0/2+O(1/n)\).
+The largest \(D\log H\) is at most \(nT_0/2+(3/2)\log H\),
+less than \(\log L\) for large \(n\). Thus \(L'\le2L\) and
+the same expansion and final projection apply. The earlier
+threshold involving \(j\) is not used here.
+
+\papersubsection{Choosing the deletion rate}\label{sec:deletions}
+
+Take \(\delta_i=\sqrt t\) and use \(\delta_h\) from the row
+of the leaf in Section~\ref{sec:counting}. In every row
+\(g=1-\delta_i-\delta_h\ge 1-1/256-.75>3t\).
+Write \(s=\rho t\). By the derivatives in
+Section~\ref{sec:lower}, \(f-w\) increases strictly on
+\(1/3\le\rho\le1/2\). At \(1/3\) the second argument of both
+\(J\)'s is \(t/3\), while the first is smaller in \(f\).
+At \(1/2\) we have \(w=0\) and
+\(f=J(g/2,t/2)=J(g,t)/2\).
+Recall that \(m_*=\max(f,w+S)\) and we need
+\(m_*\le\bar\lambda+G_*/2\).
+
+\lead{Case \(S\le J(g,t)/2\)}
+Choose the unique \(\rho\) with \(f-w=S\), so \(m_*=f\).
+The counting identity of Section~\ref{sec:lower} gives
+\[
+\begin{aligned}
+ 3(f-G_*/2)-S
+ &=2f+w-\tfrac32 G_*\\
+ &=J(g,t)+tH_2(2\rho)-\tfrac32t[H_2(2\rho)+2\rho]\\
+ &=J(g,t)-t[H_2(2\rho)/2+3\rho]\le T_0.
+\end{aligned}
+\]
+The bracket is concave and its endpoint values are \(a_0,3/2\).
+It is at least \(a_0\), and \(J(g,t)\le J(1,t)=H_2(t)\).
+Since \(T_0\le3\bar\lambda-S\), adding \(S\) and dividing by
+three gives the desired inequality.
+
+\lead{Case \(S>J(g,t)/2\)}
+Choose \(\rho=1/2\). Then \(w=0\) and \(f<S\), so
+\(m_*=S\le\bar\lambda\). Thus the positive part
+in~\eqref{eq:leaf-rate} vanishes at the continuous choice in
+both cases. Rounding \(r\) down to the nearest even integer
+changes the rate by \(O(\log n/n)\) at most. For example, if
+\(\ell=6,\rho=1/2\), then \(r=2\), with one deletion per part
+on each side.
+
+\lead{An upper bound for the cell cost in each row}
+First use \(J_x(x,t)=-\log(1-t/x)\) and
+\(-\ln(1-u)\le u/(1-u)\) to obtain
+\[
+\begin{aligned}
+ H_2(t)-J(g,t)
+ &=\int_g^1 -\log(1-t/x)\,dx\\
+ &\le t(\log e)\int_g^1\frac{dx}{x-t}
+ =t\log\frac{1-t}{g-t}\le -t\log(g-t).
+\end{aligned}
+\]
+For \(x\in[1/4,3/4]\),
+\(|H_2''(x)|/2=(\log e)/(2x(1-x))\le(8/3)\log e<4\).
+Since \(H_2'(1/2)=0\), Taylor's formula gives
+\(1-H_2(1/2-u)\le4u^2\) for \(|u|\le1/4\).
+Here \(0\le s_v/\delta_v\le t/(2\sqrt t)\le1/4\).
+Using \(s_h+s_i=r/n\le t/2\) and
+\(\delta_h,\delta_i\ge\sqrt t\) we get
+\[
+ \sum_v(\delta_v-j_v)\le4\sum_v\frac{s_v^2}{\delta_v}
+   \le\frac{4(s_h+s_i)^2}{\sqrt t}\le t^{3/2}.
+\]
+In particular \(C_g\) is at most the row-dependent quantity
+\[
+ C_{\rm row}=t[-\log(g-t)+\sqrt t].
+\]
+This bound is independent of the exact split between the two
+sectors, as required for the summation over leaves.
+
+\papersubsection{Counting every leaf}\label{sec:counting}
+
+Group the leaves by \(\bar\theta/T_0\) using the following intervals with endpoints \(c,d\).
+Assign boundary points once and extend the last interval by the bounded overshoot divided by
+\(nT_0\).
+
+\begin{compacttable}
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\tablehead{\(c\)} & \tablehead{\(d\)} & \tablehead{\(\delta_h\)} & \tablehead{\(r_0\)} & \tablehead{\(\beta\)} & \tablehead{\(\epsilon\)} \\
+\midrule
+0 & .2 & \(t^{2/5}\) & \(1/3\) & 0 & 0 \\
+.2 & .32 & .18 & .393 & .27 & .028 \\
+.32 & .4 & .40 & .437 & .39 & .059 \\
+.4 & .454 & .57 & .465 & .48 & .092 \\
+.454 & .5 & .75 & --- & .53 & .112 \\
+\bottomrule
+\end{tabular}
+\end{compacttable}
+
+\lead{A separate mass calculation for each row}
+Fix one row, and use its \(\beta,\epsilon\) on the entire tree.
+For each individual child of type \(u\) assign the fraction
+\(K_u^{1+\beta}(K_uR_u/H^3)^{\alpha_{10}+\epsilon}\)
+of its parent's mass. The sum over all children
+\begin{equation*}
+ \sum_{u=0}^{10} M_u K_u^{1+\beta}
+       (K_uR_u/H^3)^{\alpha_{10}+\epsilon}
+\end{equation*}
+is at most one. By~\eqref{eq:root} it is one in the first row.
+The other four sums are less than \(.720,.846,.766,.977\),
+respectively, by the enclosures in Section~\ref{sec:certificates}.
+The multiplicity \(M_u\) is included once in the sum above.
+With unit mass at the root, replacing any internal node by all
+its children cannot increase the total mass. Thus at the leaves
+\[
+ \omega_\pi=2^{(1+\beta)n\bar\theta-(\alpha_{10}+\epsilon)W},
+ \qquad \sum_{\pi\ {\rm leaf}}\omega_\pi\le1 .
+\]
+This formula uses the path totals of \(\pi\). Restrict the sum
+to leaves in the chosen row only now. Each satisfies
+\(\bar\theta\ge c T_0\), hence
+\[
+\begin{aligned}
+ 2^{n\bar\theta}
+ &=\omega_\pi\,2^{(\alpha_{10}+\epsilon)W-\beta n\bar\theta}\\
+ &\le\omega_\pi\,2^{n(\alpha_{10}+\epsilon-\beta c)T_0+
+                  3(\alpha_{10}+\epsilon)\log H}.
+\end{aligned}
+\]
+Summing this inequality gives
+\begin{equation*}
+ \sum_{\mathrm{row}} 2^{n\bar\theta}\le
+ 2^{n(\alpha_{10}+\epsilon-\beta c)T_0+O(1)} .
+\end{equation*}
+\lead{From masses to the branch count}
+By~\eqref{eq:leaf-rate} and Section~\ref{sec:deletions}, every
+leaf in this row can be implemented using at most
+\(2^{n(C_{\rm row}+o(1))}2^{n\bar\theta}\) branches, subject
+to the capacity check below. The \(o(1)\) is uniform in the row.
+Writing \(b_\pi\) for this count we have
+\[
+\begin{aligned}
+ \sum_{\pi\ {\rm in\ row}} b_\pi
+ &\le 2^{n(C_{\rm row}+o(1))}\sum_{\rm row}2^{n\bar\theta}\\
+ &\le 2^{n[(\alpha_{10}+\epsilon-\beta c)T_0+C_{\rm row}+o(1)]}.
+\end{aligned}
+\]
+For each of the last four rows put \(g_-=1-\delta_h-1/256\).
+Here \(\beta c-\epsilon>0\), \(g\ge g_-\) and \(T_0/t>15.98\).
+The difference \(((\beta c-\epsilon)T_0-C_{\rm row})/t\)
+is therefore bounded below by
+\begin{equation*}
+ (\beta c-\epsilon)15.98+\log(g_--t_0)-1/256
+\end{equation*}
+which exceeds \(.118,.301,.363,.028\), respectively.
+These four rows each have rate at most \(\alpha_{10}T_0\).
+The first has \(\beta=\epsilon=0\), \(\delta_h=t^{2/5}\).
+Every leaf belongs to exactly one row. Adding the five counts
+costs at most \(\log(5)/n\) above their maximum rate. Using the
+first row's bound gives \(\Gamma(t)\le U_{\rm sym}(t)\), where
+\begin{equation}\label{eq:symmetric}
+ U_{\mathrm{sym}}(t)=\alpha_{10}T_0+
+ t[-\log(1-t^{2/5}-\sqrt t-t)+\sqrt t].
+\end{equation}
+
+\papersubsection{History capacity}\label{sec:capacity}
+
+To complete the construction, we verify that the least acceptable
+\(z_h\) in Section~\ref{sec:pools} exists. It suffices to test
+the largest allowed \(z_h=r/2\). Before rounding its rate is
+\[
+ q_h(s)=J(\delta_h/4+s/2,s),\qquad
+ \log Q(r/2)=nq_h(s)+O(\log n).
+\]
+Indeed \(l_h+r/2=n(\delta_h/4+s/2)+O(1)\) and
+\(2z_h=r=ns+O(1)\). Here \(s\le t/2<\delta_h/6\), so
+\(s\) is below half of the first argument. Both partial
+derivatives of \(J\) are positive in the interior of this region.
+Thus a lower bound on \(s\) gives a lower bound on \(q_h(s)\).
+We prove \(q_h(s)>\bar\theta\) with a positive margin depending
+only on the fixed density and the row. We use
+\begin{equation*}
+ y\log(e(x-y)/y)\le J(x,y)\le y\log(ex/y),
+\end{equation*}
+obtained by bounding the integral in Section~\ref{sec:lower}
+between the two endpoint values times \(y\).
+
+\lead{First row}
+Use \(\rho\ge1/3\). For \(s=t/3\), the difference between
+the two arguments of \(J\) is \(\delta_h/4-t/6\), at least
+\((\delta_h-t)/4\). Hence
+\begin{equation*}
+ q_h(t/3)/t\ge [B+\log(3e(\delta_h-t)/4)]/3>.2B
+\end{equation*}
+because \(\delta_h-t=t^{2/5}(1-t^{3/5})\ge t^{2/5}(1-1/256)\)
+and \(3e(1-1/256)/4>1\). The coefficient of \(B\) after
+substitution is \((1-2/5)/3=.2\). This suffices since
+\(\bar\theta/t\le .2T_0/t\le .2B\).
+
+\lead{Middle three rows}
+We first show that the chosen \(\rho\) exceeds the tabulated
+\(r_0\). Set \(z=1-2r_0\). At \(\rho=r_0\) the first argument
+in \(f\) is at most \((1-\delta_h)/2\), and the difference
+between the arguments in \(w\) is at least \(g_--t_0\). Therefore
+\[
+ \frac f t\le r_0\!\left[B+\log\frac{e(1-\delta_h)}{2r_0}\right],
+ \qquad
+ \frac w t\ge z\!\left[B+\log\frac{e(g_--t_0)}{z}\right].
+\]
+Subtracting gives \((f-w)/t\le(3r_0-1)B+C_0\), where
+\begin{equation*}
+ C_0=r_0\log(e(1-\delta_h)/(2r_0))-z\log(e(g_--t_0)/z).
+\end{equation*}
+The difference \(c(B-.017)-(3r_0-1)B-C_0\) has slope
+\(c-3r_0+1\), respectively \(.021,.009,.005\), and exceeds
+\(.463,.209,.203\) at \(B=16\). Thus
+\[
+ (f-w)/t<c(B-.017)\le cT_0/t\le\bar\theta/t\le S/t .
+\]
+Since \(f-w\) increases with \(\rho\), either the solution of
+\(f-w=S\) or the endpoint \(1/2\) is above \(r_0\).
+At \(s=r_0t\), the difference between the two arguments of
+\(q_h\) is at least \((\delta_h-t_0)/4\). Applying the lower
+bound for \(J\) gives
+\begin{equation*}
+ q_h(r_0t)/t-dB\ge(r_0-d)B+r_0\log(e(\delta_h-t_0)/(4r_0)).
+\end{equation*}
+The slopes \(r_0-d\) are \(.073,.037,.011\). The right sides
+exceed \(.506,.292,.053\) at \(B=16\), respectively, and
+\(\bar\theta/t\le dB\). This proves the required margin.
+
+\lead{Last row}
+Here \(\delta_h=.75\) and \(g\le.25\). At a solution of
+\(f-w=S\),
+\[
+ \delta_h/4+s/2>(g-t)/2+s,\qquad
+ q_h(s)> f=w+S\ge\bar\theta .
+\]
+The first inequality follows from \(\delta_h/4>g/2\) and
+\(s\le t/2\). The difference \(q_h(s)-f\) is positive and
+continuous on the compact interval \(t/3\le s\le t/2\), so
+its minimum is positive for fixed \(t\). If the endpoint is
+used instead,
+\[
+ q_h(t/2)/t\ge\tfrac12[B+\log(e(.75-t_0)/2)]>B/2 ,
+ \qquad \bar\theta/t\le B/2+O(1/(nt)).
+\]
+
+\lead{Rounding and the endpoint density}
+For fixed \(t\) take the minimum of the positive margins over
+the five rows. The resulting linear excess in \(\log Q(r/2)\)
+absorbs the \(O(\log n)\) rounding error, the bounded overshoot
+and the two bits needed for \(Q\ge4K\). Thus the preceding
+counts apply to every leaf for large \(n\). If integer densities
+converge to \(t_0\) from above, all the strict margin tests at
+\(t_0\) persist in a neighbourhood by continuity. For estimates
+involving \(1/256\) or \(t_0\) as upper bounds, the actual
+\(\sqrt t,t\) then differ from those bounds by \(o(1)\).
+The resulting rate error tends to zero. This gives the same
+upper limit along such sequences.
+
+\papersubsection{Comparison}\label{sec:rate-comparison}
+
+For any admissible baseline choice, put \(v=2\rho\).
+If \(w\le f\), then \(w\le(2f+w)/3\). If \(w>f\), then
+\((2f+w)/3-(2f-w)=4(w-f)/3>0\).
+Thus \(w-2[w-f]_+\le(2f+w)/3\) in both cases. Using
+\(\delta-j\ge0\), \(2s=vt\) and the counting identity yields
+\[
+\begin{aligned}
+ U(g,s;t)&\ge H_2(t)-(2f+w)/3-vt\\
+ &= H_2(t)-J(g,t)/3-t[H_2(v)+3v]/3\\
+ &\ge \tfrac23 H_2(t)-t[H_2(v)+3v]/3 .
+\end{aligned}
+\]
+The derivative of the bracket is \(\log((1-v)/v)+3\).
+The concave function takes its maximum \(\log9\) at \(v=8/9\).
+Taking the infimum over the baseline gives
+\begin{equation*}
+ U_{\mathrm{base}}\ge \tfrac23H_2(t)-t\log(9)/3.
+\end{equation*}
+Subtract~\eqref{eq:symmetric}, substitute \(T_0=H_2(t)-a_0t\)
+and divide by \(t\). This gives
+\[
+\begin{aligned}
+ \frac{U_{\mathrm{base}}-U_{\mathrm{sym}}}{t}
+ &\ge(2/3-\alpha_{10})\frac{H_2(t)}{t}
+    +\alpha_{10}a_0-\tfrac13\log9\\
+ &\quad+\log(1-t^{2/5}-\sqrt t-t)-\sqrt t .
+\end{aligned}
+\]
+Since \(2/3-\alpha_{10}>0\), replace \(H_2(t)/t\) by its lower
+bound \(B+(1-t_0)\log e\). The last line decreases with \(t\),
+so its value at \(t_0\) is a lower bound as well. We obtain
+\[
+\begin{aligned}
+ \frac{U_{\mathrm{base}}-U_{\mathrm{sym}}}{t}
+ &\ge (2/3-\alpha_{10})[B+(1-t_0)\log e]
+       +\alpha_{10}a_0-\tfrac13\log9\\
+ &\quad+\log(1-t_0^{2/5}-\sqrt{t_0}-t_0)-\sqrt{t_0}.
+\end{aligned}
+\]
+This affine lower bound increases with \(B\) and exceeds \(0.02217\) at 16. At \(t_0\),
+\(U_{\mathrm{sym}}/t_0<10.549638\) and \(U_{\mathrm{base}}/t_0>10.571814\). We give a
+sufficient range. We do not locate the first crossing or compare optimal branch counts at a
+given finite size. This proves~\eqref{eq:comparison}.\qed
+
+\clearpage
+\papersection{Appendix C. Numerical certificates}{Numerical certificates and reproducibility}\label{sec:checks}
+
+\papersubsection{Numerical bounds}\label{sec:certificates}
+
+For~\eqref{eq:root}, every exponent \(w_i\) is positive. It suffices to show that the sum at
+the lower endpoint exceeds one and that at the upper endpoint it is less than one. The
+independently certified intervals are open.
+
+\begin{compacttable}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\tablehead{Degree \(P\)} & \tablehead{Width parameter \(h\)} & \tablehead{Lower endpoint} & \tablehead{Upper endpoint} \\
+\midrule
+1 & 8192 & 0.66008154436715309 & 0.66008154436715310 \\
+2 & 46325 & 0.65913020298263211 & 0.65913020298263212 \\
+10 & 2282018 & 0.65835297070040694 & 0.65835297070040695 \\
+\bottomrule
+\end{tabular}
+\end{compacttable}
+
+The rate audit uses rational arithmetic with outward rounding. For \(1\le x\le 2\), set
+\(v=(x-1)/(x+1)\). The remainder after the first 46 terms of the odd-power series for \(\ln x\)
+lies in \([0,2v^{93}/(93(1-v^2))]\). Scale other positive arguments into this interval by a
+power of two. For the reduced exponential argument in \([0,1]\), the remainder after degree 37
+is bounded by \(3/38!\). In Appendix~\ref{sec:density} we widen the root interval to
+\([0.658352970700,0.658352970701]\), use its lower endpoint for upper bounds on child masses
+and enclose the whole interval for the comparison. The affine bound of
+Section~\ref{sec:rate-comparison} exceeds \(0.02217712113\) at \(B=16\). The audit also
+tests~\eqref{eq:counting} on 17,081 integer instances.
+
+\papersubsection{Exact small instances}\label{sec:small}
+
+The degree-one test checks~\eqref{eq:digit} by the 15 possible equality patterns of its four
+indices at \(h=8192\). It also tests a mixed-depth \(h=4\) example, including the five-site
+routing and deliberately incorrect signs, switches and histories. Equality patterns compress
+the large test to representative inputs.
+
+The degree-two test uses \(h=4,H=10\). This lies outside the sufficient range \(h\ge4P\), but
+the exact products \(K_uR_u=(10,8,6)\) all satisfy Definition~\ref{def:local}. The test cell
+has \(n=32,m=11\) and a small, explicitly selected set of anchors. This cell tests the local
+maps, independently of the small-density allocation. It gives 1,716 flags and 27,456 flag and
+suffix signatures at representative full and short intervals. The contraction groups identical
+input multiplicities and checks all \(10^4\) digit coefficients. On a test signature the three
+faulty choices of reversing a sign, conflating the two histories, and copying the factors
+instead of assigning complementary factors yield 292, 240 and 6,568 wrong entries,
+respectively. The correct maps give zero errors. The tests also cover false tags in inverse
+summation, exterior interpolation and 3,072 rounding cases.
+
+The separate two-depth test uses a threshold of seven bits. Its integer stopping criterion on a
+path of length \(D\) is
+\begin{equation*}
+ H^{3D}\ge 2^7\prod_{j=1}^D K_{i_j}R_{i_j}.
+\end{equation*}
+The numbers of node choices are \(1,10,35\). Only type 2 stops immediately. There are 35 formal
+leaves at depth one and \(11\cdot46=506\) at depth two. Direct enumeration checks \textbf{541
+formal leaves} and the distinct history-weighted sum
+\begin{equation*}
+ \sum_{\mathrm{leaves}}\prod_jK_{i_j}=35+(10+40)(10+40+35)=4285 .
+\end{equation*}
+Neither number is the final branch count in~\eqref{eq:decomposition}. The code checks the
+multiplicities of all stopped type sequences. The coefficient test then sums the nodes of each
+type before contracting each distinct sequence once. It checks the projected identity of width
+128 after padding to 200.
+
+For degree ten the separate binary-form test uses eleven values in each of four dehomogenised
+variables. The \(11^4\) grid verifies the polynomial identities by the degree bound in each
+variable. The large five-party instance is justified by Theorem~\ref{thm:powers}, without
+exhaustive generation of its matrices.
+
+\papersubsection{Running the checks}\label{sec:reproduction}
+
+The verification programs and the source manifest are unchanged from version 0.2. The test
+environment used Python 3.12.4. The three audit programs and the degree-one verification use
+the standard library. The independent Arb cross-check in the last program uses python-flint
+0.9.0. Run the following in the directory containing the five programs and the source manifest.
+The block runs each program twice, compares the exact standard-output bytes and prints the
+digest of the normal run.
+
+\begin{codeblock}
+set -eu
+shasum -a 256 -c v0.2-sources.sha256
+work=$(mktemp -d)
+for file in audit_p2_recovery.py audit_recovery_rates.py \
+            audit_asymmetric_crossing.py verify_asymmetric_crossing.py \
+            verify_symmetric_power_crossing.py
+do
+    python3 -B "$file" > "$work/$file.stdout"
+    python3 -BO "$file" > "$work/$file.optimised"
+    cmp "$work/$file.stdout" "$work/$file.optimised"
+    shasum -a 256 "$work/$file.stdout"
+done
+\end{codeblock}
+
+The two runs of every listed program agreed byte for byte. Independent runs reproduced all
+five standard-output digests: four under Python 3.10.12 with python-flint 0.9.0, and that of
+\texttt{audit\_p2\_recovery.py} under Python 3.13.18. The following SHA-256 digests use
+raw file bytes, including final newlines. The source manifest is relative to its own directory.
+
+\begin{codeblock}
+audit_p2_recovery.py
+  source  2772c97303bc507fb76cc13bc05d1870f8a7450f3c1c04cf59dc2c7d79366e89
+  stdout  9d5a42334b211f9f0f3334b39ff38ee38a42bee26981a61af6a7e3cfbab06b75
+audit_recovery_rates.py
+  source  a128317c70f0a9abafac657e9a86d22d220b10584eabd919be486655fba3896d
+  stdout  5365920b6547290b41f24e66ab403cd82ddf0c3af8dd0d376ff205514b7c6589
+audit_asymmetric_crossing.py
+  source  2b594f59d6385e695f054b7ab631e181e71d4a63afb9c92b116d00dbf96ea02e
+  stdout  2f109f7730f45efb5d0310185f01bb166e282972bf7c9bc7316f6bc36e8bc3aa
+verify_asymmetric_crossing.py
+  source  92caf2bf82f0fd3749a633fd2703fa1fd334bfa2daacdf0b350a82f0d99f98d4
+  stdout  6b0ed551ae0a7e4798c6de7eff5eaa2faec94b3e717c3d7c4e23d24f1f85f3cb
+verify_symmetric_power_crossing.py
+  source  fb81eab9515adc85e11cc504745372030ba439e1bbe4cc7cfefa1671af69b089
+  stdout  2fec3d29d94b655755bd7c7ae33167d65d55f13017d71dc0826146ace83e8fa8
+\end{codeblock}
+
+% Bibliography keys are the stable short labels used in the manuscript.
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\markboth{References}{}
+\begingroup
+\begin{thebibliography}{CCHW}
+\raggedright
+\markboth{References}{}
+\setlength{\itemsep}{.75em plus .1em minus .1em}
+\setlength{\parskip}{0pt}
+
+\bibitem[ABF]{ABF}
+A. Azimi, R. B. Bapat and M. Farrokhi Derakhshandeh Ghouchan.
+\href{https://arxiv.org/pdf/2305.12929\#page=3}{\emph{Moore-Penrose inverse of incidence matrices}}.
+Preprint, arXiv:2305.12929, 2023. Theorem 2.3.
+
+\bibitem[Beh]{Beh}
+F. A. Behrend.
+\href{https://doi.org/10.1073/pnas.32.12.331}{\emph{On sets of integers which contain no three terms in arithmetical progression}}.
+Proceedings of the National Academy of Sciences 32 (1946), 331--332. See the digit and norm
+conditions (i)--(ii) on p. 331.
+
+\bibitem[Bul]{Bul}
+C. Bulgaru.
+\href{https://hexagonmath.org/pdf/2612.00814v2\#page=1}{\emph{Rank costs of the tensor swap and its secant loci}}.
+Preprint, Hexagon 2612.00814v2, 2026. Theorem 1.1.
+
+\bibitem[BCS]{BCS}
+P. B\"urgisser, M. Clausen and M. A. Shokrollahi.
+\href{https://doi.org/10.1007/978-3-662-03338-8}{\emph{Algebraic Complexity Theory}}.
+Grundlehren der mathematischen Wissenschaften 315, Springer, 1997. Chapter 14, Multiplicative
+and Bilinear Complexity, pp. 351--374.
+
+\bibitem[CCHW]{CCHW}
+C. Chen, L. Chen, X. Huang and H. Wei.
+\href{https://doi.org/10.4208/cicp.OA-2023-0249}{\emph{Geometric decomposition and efficient implementation of high order face and edge elements}}.
+Communications in Computational Physics 35 (2024), 1045--1072.
+\href{https://www.math.uci.edu/~chenlong/Papers/HdivHcurlhighorderChen2024.pdf\#page=8}{Lemma 3.1, p. 1052}.
+
+\bibitem[CLSW]{CLSW}
+M. Christandl, V. Lysikov, V. Steffan, A. H. Werner and F. Witteveen.
+\href{https://doi.org/10.22331/q-2024-12-11-1560}{\emph{The resource theory of tensor networks}}.
+Quantum 8 (2024), 1560. \href{https://arxiv.org/pdf/2307.07394\#page=11}{arXiv:2307.07394v3},
+equations (4)--(8).
+
+\bibitem[CVZ]{CVZ}
+M. Christandl, P. Vrana and J. Zuiddam.
+\href{https://doi.org/10.1090/jams/996}{\emph{Universal points in the asymptotic spectrum of tensors}}.
+Journal of the American Mathematical Society 36 (2023), 31--79.
+\href{https://arxiv.org/pdf/1709.07851\#page=3}{arXiv:1709.07851v3}, pp. 3--4.
+
+\bibitem[CY]{CY}
+K. C. Chung and T. H. Yao.
+\href{https://doi.org/10.1137/0714050}{\emph{On lattices admitting unique Lagrange interpolations}}.
+SIAM Journal on Numerical Analysis 14 (1977), 735--743.
+
+\bibitem[Diao]{Diao}
+Z. Diao.
+\href{https://hexagonmath.org/pdf/2612.01744v1\#page=29}{\emph{The tensor spectrum of stabilizer states and the failure of cancellation}}.
+Preprint, Hexagon 2612.01744v1, 2026. Appendix F.3, Theorem F.1.
+
+\bibitem[Dut]{Dut}
+S. Dutta, M. Fahim, F. Haddadpour, H. Jeong, V. Cadambe and P. Grover.
+\href{https://doi.org/10.1109/TIT.2019.2929328}{\emph{On the optimal recovery threshold of coded matrix multiplication}}.
+IEEE Transactions on Information Theory 66 (2020), 278--301.
+\href{https://arxiv.org/pdf/1801.10292\#page=4}{arXiv:1801.10292v2}, Theorem 1 and the MatDot
+construction.
+
+\bibitem[DVC]{DVC}
+W. D\"ur, G. Vidal and J. I. Cirac.
+\href{https://doi.org/10.1103/PhysRevA.62.062314}{\emph{Three qubits can be entangled in two inequivalent ways}}.
+Physical Review A 62 (2000), 062314.
+
+\bibitem[GRW]{GRW}
+A. Golovnev, O. Regev and O. Weinstein.
+\href{https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2017.46}{\emph{The minrank of random graphs}}.
+APPROX/RANDOM 2017, LIPIcs 81, 46:1--46:13.
+\href{https://arxiv.org/pdf/1607.04842\#page=7}{arXiv:1607.04842v2}, Definition 1.
+
+\bibitem[Hall]{Hall}
+P. Hall. \href{https://doi.org/10.1112/jlms/s1-10.37.26}{\emph{On representatives of subsets}}.
+Journal of the London Mathematical Society 10 (1935), 26--30.
+
+\bibitem[Nic]{Nic}
+R. A. Nicolaides.
+\href{https://doi.org/10.1137/0709039}{\emph{On a class of finite elements generated by Lagrange interpolation}}.
+SIAM Journal on Numerical Analysis 9 (1972), 435--445.
+
+\bibitem[OAI]{OAI}
+OpenAI with community contributions.
+\href{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf\#page=17}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}.
+Preprint, version dated 10 December 2026. Theorem 4.1 and Corollary 6.2.
+
+\bibitem[Peng]{Peng}
+X. Peng.
+\href{https://hexagonmath.org/pdf/2611.01470v1\#page=3}{\emph{Restricted partition rank of products of diagonal tensors}}.
+Preprint, Hexagon 2611.01470v1, 2026. Corollary 2.
+
+\bibitem[Pok]{Pok}
+S. Pokutta.
+\href{https://lemmata.iol.berlin/energy-shell-crossings}{\emph{Exact-energy crossing decompositions and balanced fusion}}.
+Preprint, Lemmata, v1, 27 November 2026. Theorems 1--2.
+
+\bibitem[Sol]{Sol}
+E. Solomonik.
+\href{https://relate.cs.illinois.edu/course/cs598evs-f24/f/lectures/03-lecture.pdf\#page=11}{\emph{Bilinear algorithms}}.
+CS 598 EVS, Tensor Computations, University of Illinois Urbana-Champaign, Fall 2024. Slide 11.
+
+\bibitem[SD15]{SD15}
+E. Solomonik and J. W. Demmel.
+\href{https://doi.org/10.3929/ethz-a-010345741}{\emph{Contracting symmetric tensors using fewer multiplications}}.
+ETH Z\"urich working paper, January 2015.
+\href{https://www.research-collection.ethz.ch/server/api/core/bitstreams/0f5051ab-0282-4c01-91e5-cc5ff2959749/content\#page=4}{Section 2.1, equation (2.2), p. 3}.
+
+\bibitem[SD21]{SD21}
+E. Solomonik and J. Demmel.
+\href{https://doi.org/10.1515/cmam-2019-0075}{\emph{Fast bilinear algorithms for symmetric tensor contractions}}.
+Computational Methods in Applied Mathematics 21 (2021), 211--231.
+
+\bibitem[Str86]{Str86}
+V. Strassen.
+\href{https://doi.org/10.1109/SFCS.1986.52}{\emph{The asymptotic spectrum of tensors and the exponent of matrix multiplication}}.
+Proceedings of the 27th Annual Symposium on Foundations of Computer Science, IEEE, 1986,
+49--54.
+
+\bibitem[Str88]{Str88}
+V. Strassen.
+\href{https://doi.org/10.1515/crll.1988.384.102}{\emph{The asymptotic spectrum of tensors}}.
+Journal f\"ur die reine und angewandte Mathematik 384 (1988), 102--152.
+
+\bibitem[YL]{YL}
+K. Ye and L.-H. Lim.
+\href{https://doi.org/10.1007/s10208-016-9332-x}{\emph{Fast structured matrix computations: tensor rank and Cohn--Umans method}}.
+Foundations of Computational Mathematics 18 (2018), 45--95.
+\href{https://galton.uchicago.edu/~lekheng/work/struct.pdf\#page=38}{Theorem 10}.
+
+\bibitem[Zho]{Zho}
+H. Zhou.
+\href{https://arxiv.org/pdf/2611.38525v3\#page=104}{\emph{Asymptotic spectral geometry and the complexity of tensors}}.
+Preprint, arXiv:2611.38525v3, 2026. Lemma 6.6, pages 104--105.
+\end{thebibliography}
+\endgroup
+\end{document}
